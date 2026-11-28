@@ -6,7 +6,7 @@ msgstr ""
 
 #: openpilot/selfdrive/ui/sunnypilot/layouts/settings/device.py
 msgid " (Default)"
-msgstr ""
+msgstr " (기본값)"
 
 #: openpilot/selfdrive/ui/layouts/settings/device.py
 msgid " Steering torque response calibration is complete."
@@ -82,7 +82,7 @@ msgstr "추가"
 
 #: openpilot/selfdrive/ui/sunnypilot/layouts/settings/trips.py
 msgid "ALL TIME"
-msgstr ""
+msgstr "전체 시간"
 
 #: openpilot/system/ui/widgets/network.py
 msgid "APN Setting"
@@ -142,7 +142,7 @@ msgstr ""
 
 #: openpilot/selfdrive/ui/sunnypilot/layouts/settings/device.py
 msgid "Always On"
-msgstr ""
+msgstr "항상 켜짐"
 
 #: openpilot/selfdrive/ui/layouts/settings/toggles.py
 msgid "Always-On Driver Monitoring"
@@ -150,7 +150,7 @@ msgstr "운전자 모니터링 항상 켜짐"
 
 #: openpilot/selfdrive/ui/sunnypilot/layouts/settings/sunnylink.py
 msgid "Are you sure you want to backup your current sunnypilot settings?"
-msgstr ""
+msgstr "현재 sunnypilot 설정을 백업하시겠습니까?"
 
 #: openpilot/selfdrive/ui/sunnypilot/layouts/settings/device.py
 msgid "Are you sure you want to enter Always Offroad mode?"
@@ -178,7 +178,7 @@ msgstr "정말 보정을 재설정하시겠습니까?"
 
 #: openpilot/selfdrive/ui/sunnypilot/layouts/settings/sunnylink.py
 msgid "Are you sure you want to restore the last backed up sunnypilot settings?"
-msgstr ""
+msgstr "마지막으로 백업했던 sunnypilot 설정을 복원하시겠습니까?"
 
 #: openpilot/selfdrive/ui/layouts/settings/software.py
 msgid "Are you sure you want to uninstall?"
@@ -186,7 +186,7 @@ msgstr "정말 제거하시겠습니까?"
 
 #: openpilot/selfdrive/ui/sunnypilot/layouts/settings/cruise_sub_layouts/speed_limit_settings.py
 msgid "Assist"
-msgstr ""
+msgstr "보조"
 
 #: openpilot/selfdrive/ui/sunnypilot/layouts/settings/cruise_sub_layouts/speed_limit_settings.py
 msgid "Assist: Adjusts the vehicle's cruise speed based on the current road's speed limit when operating the +/- buttons."
@@ -221,11 +221,11 @@ msgstr "뒤로"
 
 #: openpilot/selfdrive/ui/sunnypilot/layouts/settings/sunnylink.py
 msgid "Backup Failed"
-msgstr ""
+msgstr "백업 실패"
 
 #: openpilot/selfdrive/ui/sunnypilot/layouts/settings/sunnylink.py
 msgid "Backup Settings"
-msgstr ""
+msgstr "설정 백업"
 
 #: openpilot/selfdrive/ui/widgets/prime.py
 msgid "Become a comma prime member at connect.comma.ai"
@@ -349,11 +349,11 @@ msgstr ""
 
 #: openpilot/selfdrive/ui/sunnypilot/layouts/settings/models.py
 msgid "Clear Cache"
-msgstr ""
+msgstr "캐시 정리"
 
 #: openpilot/selfdrive/ui/sunnypilot/layouts/settings/models.py
 msgid "Clear Model Cache"
-msgstr ""
+msgstr "모델 캐시 정리"
 
 #: openpilot/selfdrive/ui/widgets/pairing_dialog.py
 msgid "Click \"add new device\" and scan the QR code on the right"
@@ -430,7 +430,7 @@ msgstr ""
 
 #: openpilot/selfdrive/ui/sunnypilot/layouts/settings/osm.py
 msgid "DELETE"
-msgstr ""
+msgstr "삭제"
 
 #: openpilot/selfdrive/ui/sunnypilot/layouts/sidebar.py
 msgid "DISABLED"
@@ -442,7 +442,7 @@ msgstr "다운로드"
 
 #: openpilot/selfdrive/ui/sunnypilot/layouts/settings/osm.py
 msgid "Database Update"
-msgstr ""
+msgstr "데이터베이스 업데이트"
 
 #: openpilot/selfdrive/ui/layouts/onboarding.py
 msgid "Decline"
@@ -450,13 +450,13 @@ msgstr "거부"
 
 #: openpilot/selfdrive/ui/layouts/onboarding.py
 msgid "Decline, uninstall sunnypilot"
-msgstr ""
+msgstr "거부, sunnypilot 제거"
 
 #: openpilot/selfdrive/ui/sunnypilot/layouts/settings/device.py
 #: openpilot/selfdrive/ui/sunnypilot/layouts/settings/display.py
 #: openpilot/selfdrive/ui/sunnypilot/layouts/settings/steering_sub_layouts/torque_settings.py
 msgid "Default"
-msgstr ""
+msgstr "기본값"
 
 #: openpilot/selfdrive/ui/sunnypilot/layouts/settings/device.py
 msgid "Default: Device will boot/wake-up normally & will be ready to engage."
@@ -492,7 +492,7 @@ msgstr ""
 
 #: openpilot/selfdrive/ui/sunnypilot/layouts/settings/software.py
 msgid "Disable Updates"
-msgstr ""
+msgstr "업데이트 비활성화"
 
 #: openpilot/selfdrive/ui/sunnypilot/layouts/settings/cruise.py
 msgid "Disable the sunnypilot Longitudinal Control (alpha) toggle to allow Intelligent Cruise Button Management."
@@ -528,7 +528,7 @@ msgstr ""
 
 #: openpilot/selfdrive/ui/sunnypilot/layouts/settings/settings.py
 msgid "Display"
-msgstr ""
+msgstr "화면"
 
 #: openpilot/selfdrive/ui/sunnypilot/layouts/settings/visuals.py
 msgid "Display Metrics Below Chevron"
@@ -571,15 +571,15 @@ msgstr "다운로드"
 
 #: openpilot/selfdrive/ui/sunnypilot/layouts/settings/osm.py
 msgid "Downloaded Maps"
-msgstr ""
+msgstr "지도 다운로드됨"
 
 #: openpilot/selfdrive/ui/sunnypilot/layouts/settings/osm.py
 msgid "Downloading Map"
-msgstr ""
+msgstr "지도 다운로드 중"
 
 #: openpilot/selfdrive/ui/sunnypilot/layouts/settings/osm.py
 msgid "Downloading Maps..."
-msgstr ""
+msgstr "지도 다운로드 중..."
 
 #: openpilot/selfdrive/ui/layouts/settings/device.py
 msgid "Driver Camera"
@@ -587,7 +587,7 @@ msgstr "운전자 카메라"
 
 #: openpilot/selfdrive/ui/sunnypilot/layouts/settings/device.py
 msgid "Driver Camera Preview"
-msgstr ""
+msgstr "운전자 카메라 미리보기"
 
 #: openpilot/selfdrive/ui/sunnypilot/layouts/settings/trips.py
 msgid "Drives"
@@ -595,7 +595,7 @@ msgstr ""
 
 #: openpilot/selfdrive/ui/sunnypilot/layouts/settings/vehicle/brands/hyundai.py
 msgid "Dynamic"
-msgstr ""
+msgstr "동적"
 
 #: openpilot/system/ui/widgets/network.py
 msgid "EDIT"
@@ -635,11 +635,11 @@ msgstr "ADB 사용"
 
 #: openpilot/selfdrive/ui/sunnypilot/layouts/settings/device.py
 msgid "Enable Always Offroad"
-msgstr ""
+msgstr "항상 오프로드 활성화"
 
 #: openpilot/selfdrive/ui/sunnypilot/layouts/settings/steering_sub_layouts/torque_settings.py
 msgid "Enable Custom Tuning"
-msgstr ""
+msgstr "사용자 지정 튜닝 활성화"
 
 #: openpilot/selfdrive/ui/layouts/settings/toggles.py
 msgid "Enable Lane Departure Warnings"
@@ -659,7 +659,7 @@ msgstr ""
 
 #: openpilot/selfdrive/ui/sunnypilot/layouts/settings/visuals.py
 msgid "Enable Tesla Rainbow Mode"
-msgstr ""
+msgstr "테슬라 무지개 모드 활성화"
 
 #: openpilot/system/ui/widgets/network.py
 msgid "Enable Tethering"
@@ -675,7 +675,7 @@ msgstr ""
 
 #: openpilot/selfdrive/ui/sunnypilot/layouts/settings/sunnylink.py
 msgid "Enable sunnylink"
-msgstr ""
+msgstr "sunnylink 활성화"
 
 #: openpilot/selfdrive/ui/sunnypilot/layouts/settings/sunnylink.py
 msgid "Enable sunnylink uploader (infrastructure test)"
@@ -1151,11 +1151,11 @@ msgstr ""
 #: openpilot/selfdrive/ui/sunnypilot/layouts/settings/vehicle/brands/tesla.py
 #: openpilot/selfdrive/ui/sunnypilot/layouts/settings/visuals.py
 msgid "Off"
-msgstr ""
+msgstr "끄기"
 
 #: openpilot/selfdrive/ui/sunnypilot/layouts/settings/cruise_sub_layouts/speed_limit_settings.py
 msgid "Off: Disables the Speed Limit functions."
-msgstr ""
+msgstr "끄기: 속도 제한 기능이 비활성화됩니다."
 
 #: openpilot/selfdrive/ui/sunnypilot/layouts/settings/steering_sub_layouts/torque_settings.py
 msgid "Offline Only"
@@ -1199,7 +1199,7 @@ msgstr "PANDA"
 
 #: openpilot/selfdrive/ui/sunnypilot/layouts/settings/trips.py
 msgid "PAST WEEK"
-msgstr ""
+msgstr "지난 주"
 
 #: openpilot/selfdrive/ui/layouts/settings/device.py
 msgid "PREVIEW"
@@ -1215,7 +1215,7 @@ msgstr "장치 페어링"
 
 #: openpilot/selfdrive/ui/sunnypilot/layouts/settings/sunnylink.py
 msgid "Pair GitHub Account"
-msgstr ""
+msgstr "GitHub 계정 페어링"
 
 #: openpilot/selfdrive/ui/widgets/setup.py
 msgid "Pair device"
@@ -1466,7 +1466,7 @@ msgstr ""
 
 #: openpilot/selfdrive/ui/sunnypilot/layouts/settings/network.py
 msgid "Scan"
-msgstr ""
+msgstr "검색"
 
 #: openpilot/system/ui/sunnypilot/widgets/sunnylink_pairing_dialog.py
 msgid "Scan the QR code to login to your GitHub account"
@@ -1482,7 +1482,7 @@ msgstr "Wi‑Fi 네트워크 검색 중..."
 
 #: openpilot/selfdrive/ui/sunnypilot/layouts/settings/network.py
 msgid "Scanning..."
-msgstr ""
+msgstr "검색 중…"
 
 #: openpilot/selfdrive/ui/sunnypilot/layouts/settings/display.py
 msgid "Screen Off"
@@ -1490,15 +1490,15 @@ msgstr ""
 
 #: openpilot/selfdrive/ui/sunnypilot/layouts/settings/display.py
 msgid "Screen Saver"
-msgstr ""
+msgstr "화면 보호기"
 
 #: openpilot/selfdrive/ui/sunnypilot/layouts/settings/display.py
 msgid "Screen Saver Duration"
-msgstr ""
+msgstr "화면 보호기 지속 시간"
 
 #: openpilot/system/ui/sunnypilot/widgets/tree_dialog.py
 msgid "Search"
-msgstr ""
+msgstr "검색"
 
 #: openpilot/selfdrive/ui/sunnypilot/layouts/settings/vehicle/platform_selector.py
 msgid "Search your vehicle"
@@ -1514,7 +1514,7 @@ msgstr ""
 
 #: openpilot/selfdrive/ui/sunnypilot/layouts/settings/models.py
 msgid "Select a Model"
-msgstr ""
+msgstr "모델을 선택하십시오"
 
 #: openpilot/selfdrive/ui/layouts/settings/software.py
 #: openpilot/selfdrive/ui/sunnypilot/layouts/settings/software.py
@@ -1527,11 +1527,11 @@ msgstr "언어 선택"
 
 #: openpilot/selfdrive/ui/sunnypilot/layouts/settings/models.py
 msgid "Select a non-Default model to use Blendful."
-msgstr ""
+msgstr "Blendful을 사용하려면 기본(Default)이 아닌 다른 모델을 선택하세요."
 
 #: openpilot/selfdrive/ui/sunnypilot/layouts/settings/vehicle/platform_selector.py
 msgid "Select a vehicle"
-msgstr ""
+msgstr "차량을 선택하세요"
 
 #: openpilot/selfdrive/ui/sunnypilot/layouts/settings/vehicle/platform_selector.py
 msgid "Select vehicle to force fingerprint manually."
@@ -1560,7 +1560,7 @@ msgstr ""
 
 #: openpilot/selfdrive/ui/sunnypilot/layouts/settings/sunnylink.py
 msgid "Settings restored. Confirm to restart the interface."
-msgstr ""
+msgstr "설정이 복원되었습니다. 인터페이스를 다시 시작하려면 확인을 누르세요."
 
 #: openpilot/selfdrive/ui/sunnypilot/layouts/settings/cruise.py
 msgid "Short Press Increment"
@@ -1572,11 +1572,11 @@ msgstr ""
 
 #: openpilot/selfdrive/ui/sunnypilot/layouts/settings/visuals.py
 msgid "Show Blind Spot Warnings"
-msgstr ""
+msgstr "사각지대 경고 표시"
 
 #: openpilot/selfdrive/ui/sunnypilot/layouts/settings/display.py
 msgid "Show a screen saver when the device is offroad and idle, instead of turning the screen off."
-msgstr ""
+msgstr "기기가 오프로드(시동 꺼짐) 및 유휴 상태일 때 화면을 끄는 대신 화면 보호기를 표시합니다."
 
 #: openpilot/selfdrive/ui/sunnypilot/layouts/settings/visuals.py
 msgid "Show a timer on the HUD when the car is at a standstill."
@@ -1609,28 +1609,28 @@ msgstr ""
 
 #: openpilot/selfdrive/ui/sunnypilot/layouts/settings/visuals.py
 msgid "Speed"
-msgstr ""
+msgstr "속도"
 
 #: openpilot/selfdrive/ui/sunnypilot/layouts/settings/cruise.py
 #: openpilot/selfdrive/ui/sunnypilot/layouts/settings/cruise_sub_layouts/speed_limit_settings.py
 msgid "Speed Limit"
-msgstr ""
+msgstr "속도 제한"
 
 #: openpilot/selfdrive/ui/sunnypilot/layouts/settings/cruise_sub_layouts/speed_limit_settings.py
 msgid "Speed Limit Offset"
-msgstr ""
+msgstr "속도 제한 오프셋"
 
 #: openpilot/selfdrive/ui/sunnypilot/layouts/settings/cruise_sub_layouts/speed_limit_policy.py
 msgid "Speed Limit Source"
-msgstr ""
+msgstr "제한 속도 출처"
 
 #: openpilot/selfdrive/ui/sunnypilot/layouts/settings/visuals.py
 msgid "Speedometer: Always Display True Speed"
-msgstr ""
+msgstr "속도계: 항상 실제 속도 표시"
 
 #: openpilot/selfdrive/ui/sunnypilot/layouts/settings/visuals.py
 msgid "Speedometer: Hide from Onroad Screen"
-msgstr ""
+msgstr "속도계: 주행 화면에서 숨기기"
 
 #: openpilot/selfdrive/ui/sunnypilot/layouts/settings/sunnylink.py
 msgid "Sponsor Status"
@@ -1646,7 +1646,7 @@ msgstr "표준"
 
 #: openpilot/selfdrive/ui/sunnypilot/layouts/settings/osm.py
 msgid "Start Download"
-msgstr ""
+msgstr "다운로드 시작"
 
 #: openpilot/selfdrive/ui/sunnypilot/layouts/settings/cruise.py
 #: openpilot/selfdrive/ui/sunnypilot/layouts/settings/steering.py
