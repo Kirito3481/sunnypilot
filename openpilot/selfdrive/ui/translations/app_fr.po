@@ -329,6 +329,7 @@ msgstr "Suivez les instructions pour terminer le processus d'association"
 #: openpilot/selfdrive/ui/layouts/settings/toggles.py
 msgid "Following Distance"
 msgstr ""
+
 msgid "Forget"
 msgstr "Oublier"
 
@@ -363,6 +364,7 @@ msgstr "Adresse IP"
 #: system/ui/sunnypilot/widgets/sunnylink_pairing_dialog.py
 msgid "If sponsorship status was not updated, please contact a moderator on the community forum at https://community.sunnypilot.ai"
 msgstr "Si le statut de parrainage n'a pas été mis à jour, veuillez contacter un modérateur sur le forum communautaire à https://community.sunnypilot.ai"
+
 #: openpilot/selfdrive/ui/layouts/settings/toggles.py
 msgid "Initial Max Speed"
 msgstr ""
@@ -799,9 +801,11 @@ msgstr "maintenant"
 #: openpilot/selfdrive/ui/layouts/settings/developer.py
 msgid "openpilot Longitudinal Control (Alpha)"
 msgstr "Contrôle longitudinal openpilot (Alpha)"
+
 #: openpilot/selfdrive/ui/onroad/alert_renderer.py
 msgid "openpilot Unavailable"
 msgstr "openpilot indisponible"
+
 #: openpilot/selfdrive/ui/layouts/settings/device.py
 msgid "openpilot requires the device to be mounted within 4° left or right and within 5° up or 9° down."
 msgstr "openpilot exige que l'appareil soit monté à moins de 4° à gauche ou à droite et à moins de 5° vers le haut ou 9° vers le bas."
