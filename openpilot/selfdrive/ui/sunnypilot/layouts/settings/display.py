@@ -6,7 +6,9 @@ See the LICENSE.md file in the root directory for more details.
 """
 from enum import IntEnum
 
-from openpilot.system.ui.widgets import Widget
+from openpilot.system.ui.lib.application import gui_app
+from openpilot.system.ui.widgets import DialogResult, Widget
+from openpilot.system.ui.widgets.confirm_dialog import ConfirmDialog
 from openpilot.system.ui.lib.multilang import tr
 from openpilot.system.ui.widgets.scroller_tici import Scroller
 from openpilot.system.ui.sunnypilot.widgets.list_view import toggle_item_sp, option_item_sp
@@ -75,14 +77,39 @@ class DisplayLayout(Widget):
       value_change_step=60,
       label_callback=lambda value: f"{int(value/60)} m"
     )
+    self._high_frame_rate_toggle = toggle_item_sp(
+      param="ScreenHighFrameRate",
+      title=lambda: tr("60 FPS Screen"),
+      description=lambda: tr("Draw the screen at 60 frames per second instead of 20, for smoother scrolling and animations. " +
+                             "The device uses more power and runs warmer.<br><b>This requires a reboot to take effect.</b>"),
+      callback=self._on_high_frame_rate_toggled,
+    )
+    # only where the screen normally runs below 60 FPS (comma 3X)
+    self._high_frame_rate_toggle.set_visible(gui_app.high_frame_rate_available())
     items = [
       self._onroad_brightness,
       self._onroad_brightness_timer,
       self._interactivity_timeout,
       self._screensaver_toggle,
       self._screensaver_timeout,
+      self._high_frame_rate_toggle,
     ]
     return items
+
+  @staticmethod
+  def _on_high_frame_rate_toggled(_enabled: bool):
+    # The toggle has saved the setting. The frame rate is fixed when the UI starts, so it is used
+    # from the next start: offer a reboot, but only while parked.
+    # ui_state is imported here because it imports this module itself (for OnroadBrightness).
+    from openpilot.selfdrive.ui.ui_state import ui_state
+
+    def handle_reboot(result):
+      if result == DialogResult.CONFIRM:
+        ui_state.params.put_bool("DoReboot", True)
+
+    if ui_state.is_offroad():
+      gui_app.push_widget(ConfirmDialog(tr("System reboot required for changes to take effect. Reboot now?"), tr("Reboot"),
+                                        callback=handle_reboot))
 
   @staticmethod
   def update_onroad_brightness(val):

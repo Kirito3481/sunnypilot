@@ -484,6 +484,7 @@ msgstr ""
 
 #: openpilot/selfdrive/ui/layouts/settings/device.py
 #: openpilot/selfdrive/ui/sunnypilot/layouts/settings/device.py
+#: openpilot/selfdrive/ui/sunnypilot/layouts/settings/display.py
 #: openpilot/selfdrive/ui/sunnypilot/layouts/settings/software.py
 msgid "Reboot"
 msgstr ""
@@ -2004,6 +2005,7 @@ msgstr ""
 msgid "Please enable \"Always Offroad\" mode or turn off the vehicle to adjust these toggles."
 msgstr ""
 
+#: openpilot/selfdrive/ui/sunnypilot/layouts/settings/display.py
 #: openpilot/selfdrive/ui/sunnypilot/layouts/settings/software.py
 msgid "System reboot required for changes to take effect. Reboot now?"
 msgstr ""
@@ -3573,5 +3575,13 @@ msgid ""
 "For maximum effectiveness, bring your device inside and connect to a good USB-C adapter and Wi-Fi weekly.\n"
 "\n"
 "Firehose Mode can also work while you're driving if connected to a hotspot or unlimited SIM card."
+msgstr ""
+
+#: openpilot/selfdrive/ui/sunnypilot/layouts/settings/display.py
+msgid "60 FPS Screen"
+msgstr ""
+
+#: openpilot/selfdrive/ui/sunnypilot/layouts/settings/display.py
+msgid "Draw the screen at 60 frames per second instead of 20, for smoother scrolling and animations. The device uses more power and runs warmer.<br><b>This requires a reboot to take effect.</b>"
 msgstr ""
 

@@ -8,13 +8,43 @@ import os
 
 import pyray as rl
 
+try:
+  from openpilot.common.params import Params
+except (ImportError, OSError):
+  Params = None
+
 SHOW_MOUSE_COORDS = os.getenv("SHOW_MOUSE_COORDS") == "1"
 SUNNYPILOT_UI = os.getenv("SUNNYPILOT_UI", "1") == "1"
+HIGH_FRAME_RATE = 60
 
 
 class GuiApplicationExt:
+  # frame rate the device runs the UI at when left alone, set by default_fps()
+  stock_fps: int = HIGH_FRAME_RATE
+
   def __init__(self):
     self._show_mouse_coords = SHOW_MOUSE_COORDS
+
+  @classmethod
+  def default_fps(cls, stock_fps: int) -> int:
+    """Frame rate to run the UI at: the device's own, or 60 when "ScreenHighFrameRate" is on.
+
+    This is read once, when the UI starts. Widgets set up their animations for the frame rate
+    they are created with, so a change of the setting takes effect the next time the UI starts.
+    """
+    cls.stock_fps = stock_fps
+    if stock_fps >= HIGH_FRAME_RATE or Params is None:
+      return stock_fps
+    try:
+      return HIGH_FRAME_RATE if Params().get_bool("ScreenHighFrameRate") else stock_fps
+    except Exception:
+      # the UI must come up even when the params cannot be read
+      return stock_fps
+
+  @classmethod
+  def high_frame_rate_available(cls) -> bool:
+    """Whether the device normally runs below 60 FPS, i.e. the setting changes anything."""
+    return cls.stock_fps < HIGH_FRAME_RATE
 
   @staticmethod
   def sunnypilot_ui() -> bool:

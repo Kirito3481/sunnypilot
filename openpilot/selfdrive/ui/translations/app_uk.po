@@ -68,6 +68,10 @@ msgstr ""
 msgid "5G"
 msgstr "5G"
 
+#: openpilot/selfdrive/ui/sunnypilot/layouts/settings/display.py
+msgid "60 FPS Screen"
+msgstr ""
+
 #: openpilot/selfdrive/selfdrived/alerts_offroad.json
 msgid "<b>Unsupported branch detected</b> - The current version of <b><u>%1</u></b> branch is no longer supported on the comma three. Please go to <b>[Device > Software]</b> and install a supported branch with <b><u>-tici</u></b> in the branch name for the comma three."
 msgstr ""
@@ -900,6 +904,10 @@ msgstr ""
 
 #: openpilot/selfdrive/ui/sunnypilot/layouts/settings/osm.py
 msgid "Downloading Maps..."
+msgstr ""
+
+#: openpilot/selfdrive/ui/sunnypilot/layouts/settings/display.py
+msgid "Draw the screen at 60 frames per second instead of 20, for smoother scrolling and animations. The device uses more power and runs warmer.<br><b>This requires a reboot to take effect.</b>"
 msgstr ""
 
 #: openpilot/selfdrive/selfdrived/events.py
@@ -2038,6 +2046,7 @@ msgstr ""
 
 #: openpilot/selfdrive/ui/layouts/settings/device.py
 #: openpilot/selfdrive/ui/sunnypilot/layouts/settings/device.py
+#: openpilot/selfdrive/ui/sunnypilot/layouts/settings/display.py
 #: openpilot/selfdrive/ui/sunnypilot/layouts/settings/software.py
 msgid "Reboot"
 msgstr "Перезавантажити"
@@ -2586,6 +2595,7 @@ msgstr ""
 msgid "System Unresponsive"
 msgstr "Система не реагує"
 
+#: openpilot/selfdrive/ui/sunnypilot/layouts/settings/display.py
 #: openpilot/selfdrive/ui/sunnypilot/layouts/settings/software.py
 msgid "System reboot required for changes to take effect. Reboot now?"
 msgstr ""
