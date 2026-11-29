@@ -3,6 +3,7 @@ import cffi
 import math
 import os
 import queue
+import re
 import time
 import signal
 import sys
@@ -15,7 +16,7 @@ from collections.abc import Callable
 from collections import deque
 from enum import IntEnum, StrEnum
 from pathlib import Path
-from typing import NamedTuple
+from typing import NamedTuple, Union
 from importlib.resources import as_file, files
 from openpilot.common.swaglog import cloudlog
 from openpilot.common.hardware import HARDWARE, PC
@@ -95,6 +96,10 @@ FONT_SCALE = 1.242 if BIG_UI else 1.16
 ASSETS_DIR = files("openpilot.selfdrive").joinpath("assets")
 FONT_DIR = ASSETS_DIR.joinpath("fonts")
 EXTRA_FONT_CHARS = "–‑✓×°§•X⚙✕◀▶✔⌫⇧␣○●↳çêüñ–‑✓×°§•€£¥"
+# None of the text fonts has emoji, so they are drawn from this font instead (monochrome outlines)
+EMOJI_FONT = "NotoEmoji.ttf"
+_EMOJI_RE = re.compile("[\U0001F000-\U0001FAFF️‍]+")
+_EMOJI_JOINERS = str.maketrans("", "", "️‍")  # variation selector and joiner have no glyph
 NOTO_FONTS = {
   "ja": "NotoSansCJKjp-Regular.otf",
   "ko": "NotoSansCJKkr-Regular.otf",
@@ -145,6 +150,25 @@ class TextAlignmentVertical(IntEnum):
   TOP = 0
   MIDDLE = 1
   BOTTOM = 2
+
+
+def split_emoji_runs(text: str) -> list[tuple[bool, str]] | None:
+  """Split text into (is_emoji, run) pieces. Returns None when there is no emoji, which is the usual case."""
+  if text.isascii() or "\n" in text or not _EMOJI_RE.search(text):
+    return None
+
+  runs: list[tuple[bool, str]] = []
+  pos = 0
+  for m in _EMOJI_RE.finditer(text):
+    if m.start() > pos:
+      runs.append((False, text[pos:m.start()]))
+    emoji = m.group().translate(_EMOJI_JOINERS)
+    if emoji:
+      runs.append((True, emoji))
+    pos = m.end()
+  if pos < len(text):
+    runs.append((False, text[pos:]))
+  return runs
 
 
 def font_fallback(font: rl.Font) -> rl.Font:
@@ -245,6 +269,9 @@ class GuiApplication(GuiApplicationExt):
 
     self._fonts: dict[FontWeight, rl.Font] = {}
     self._fallback_fonts: dict[str, rl.Font] = {}
+    self._emoji_font: rl.Font | None = None
+    self._emoji_font_unavailable = False
+    self._emoji_chars: set[str] = set()
     self._width = width if width is not None else GuiApplication._default_width()
     self._height = height if height is not None else GuiApplication._default_height()
 
@@ -604,6 +631,9 @@ class GuiApplication(GuiApplicationExt):
     for font in self._fallback_fonts.values():
       rl.unload_font(font)
     self._fallback_fonts = {}
+    if self._emoji_font is not None:
+      rl.unload_font(self._emoji_font)
+      self._emoji_font = None
 
     if self._render_texture is not None:
       rl.unload_render_texture(self._render_texture)
@@ -749,6 +779,35 @@ class GuiApplication(GuiApplicationExt):
       self._font_id_to_weight[font.texture.id] = font_weight
     return self._fallback_fonts[key]
 
+  def emoji_font(self, emoji: str) -> Union[rl.Font, None]:
+    """Font for a run of emoji. It holds the emoji seen so far and is rebuilt when a new one shows up.
+
+    Returns None when the emoji font cannot be loaded; callers then use the text font, as before."""
+    if self._emoji_font_unavailable:
+      return None
+
+    new_chars = set(emoji) - self._emoji_chars
+    if new_chars or self._emoji_font is None:
+      codepoints = sorted(map(ord, self._emoji_chars | new_chars))
+      codepoint_buffer = rl.ffi.new("int[]", codepoints)
+      with as_file(FONT_DIR) as fspath:
+        font = rl.load_font_ex((fspath / EMOJI_FONT).as_posix(), 200,
+                               rl.ffi.cast("int *", codepoint_buffer), len(codepoints))
+      if font.texture.id in (0, rl.get_font_default().texture.id):
+        # raylib returns an empty font (older versions: its built-in one) when the file is missing or not a font
+        cloudlog.error(f"Failed to load emoji font: {EMOJI_FONT}")
+        self._emoji_font_unavailable = True
+        return None
+
+      rl.gen_texture_mipmaps(font.texture)
+      rl.set_texture_filter(font.texture, rl.TextureFilter.TEXTURE_FILTER_TRILINEAR)
+      if self._emoji_font is not None:
+        rl.rl_draw_render_batch_active()  # anything queued with the old atlas must be drawn before it goes
+        rl.unload_font(self._emoji_font)
+      self._emoji_chars |= new_chars
+      self._emoji_font = font
+    return self._emoji_font
+
   def fallback_font(self) -> rl.Font:
     language = multilang.language
     if language not in self._fallback_fonts:
@@ -809,7 +868,17 @@ class GuiApplication(GuiApplicationExt):
 
     def _draw_text_ex_scaled(font, text, position, font_size, spacing, tint):
       font = font_fallback(font)
-      return rl._orig_draw_text_ex(font, text, position, font_size * FONT_SCALE, spacing, tint)
+      size = font_size * FONT_SCALE
+      runs = split_emoji_runs(text)
+      if runs is None:
+        return rl._orig_draw_text_ex(font, text, position, size, spacing, tint)
+
+      # draw text and emoji pieces one after another, each with a font that has its glyphs
+      x, y = (position.x, position.y) if hasattr(position, "x") else position
+      for is_emoji, run in runs:
+        run_font = (self.emoji_font(run) if is_emoji else None) or font
+        rl._orig_draw_text_ex(run_font, run, rl.Vector2(x, y), size, spacing, tint)
+        x += rl.measure_text_ex(run_font, run, size, spacing).x + spacing  # noqa: TID251
 
     rl.draw_text_ex = _draw_text_ex_scaled
 
