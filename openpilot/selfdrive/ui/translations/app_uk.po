@@ -2375,6 +2375,10 @@ msgid "Show Blind Spot Warnings"
 msgstr ""
 
 #: openpilot/selfdrive/ui/sunnypilot/layouts/settings/display.py
+msgid "Show Frame Rate"
+msgstr ""
+
+#: openpilot/selfdrive/ui/sunnypilot/layouts/settings/display.py
 msgid "Show a screen saver when the device is offroad and idle, instead of turning the screen off."
 msgstr ""
 
@@ -2384,6 +2388,10 @@ msgstr ""
 
 #: openpilot/selfdrive/ui/sunnypilot/layouts/settings/visuals.py
 msgid "Show an indicator on the left side of the screen to display real-time vehicle acceleration and deceleration. This displays what the car is currently doing, not what the planner is requesting."
+msgstr ""
+
+#: openpilot/selfdrive/ui/sunnypilot/layouts/settings/display.py
+msgid "Show the current frame rate of the screen in the top left corner."
 msgstr ""
 
 #: openpilot/selfdrive/selfdrived/events.py

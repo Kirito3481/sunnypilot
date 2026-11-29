@@ -16,6 +16,17 @@ except (ImportError, OSError):
 SHOW_MOUSE_COORDS = os.getenv("SHOW_MOUSE_COORDS") == "1"
 SUNNYPILOT_UI = os.getenv("SUNNYPILOT_UI", "1") == "1"
 HIGH_FRAME_RATE = 60
+FRAME_RATE_COLOR = rl.Color(0, 159, 47, 255)  # the green of raylib's own FPS counter
+
+
+def _setting_on(key: str) -> bool:
+  """Read an on/off setting while the UI starts. The UI must come up even when it cannot be read."""
+  if Params is None:
+    return False
+  try:
+    return Params().get_bool(key)
+  except Exception:
+    return False
 
 
 class GuiApplicationExt:
@@ -24,6 +35,7 @@ class GuiApplicationExt:
 
   def __init__(self):
     self._show_mouse_coords = SHOW_MOUSE_COORDS
+    self._show_frame_rate = _setting_on("ScreenShowFrameRate")
 
   @classmethod
   def default_fps(cls, stock_fps: int) -> int:
@@ -33,13 +45,16 @@ class GuiApplicationExt:
     they are created with, so a change of the setting takes effect the next time the UI starts.
     """
     cls.stock_fps = stock_fps
-    if stock_fps >= HIGH_FRAME_RATE or Params is None:
-      return stock_fps
-    try:
-      return HIGH_FRAME_RATE if Params().get_bool("ScreenHighFrameRate") else stock_fps
-    except Exception:
-      # the UI must come up even when the params cannot be read
-      return stock_fps
+    if stock_fps < HIGH_FRAME_RATE and _setting_on("ScreenHighFrameRate"):
+      return HIGH_FRAME_RATE
+    return stock_fps
+
+  def set_show_frame_rate(self, show: bool):
+    self._show_frame_rate = show
+
+  def _draw_frame_rate(self, font):
+    """Draw the current frame rate in the top left corner (the "Show Frame Rate" setting)."""
+    rl.draw_text_ex(font, f"{rl.get_fps()} FPS", rl.Vector2(12, 0), 30, 0, FRAME_RATE_COLOR)
 
   @classmethod
   def high_frame_rate_available(cls) -> bool:

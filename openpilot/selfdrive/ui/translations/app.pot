@@ -3585,3 +3585,11 @@ msgstr ""
 msgid "Draw the screen at 60 frames per second instead of 20, for smoother scrolling and animations. The device uses more power and runs warmer.<br><b>This requires a reboot to take effect.</b>"
 msgstr ""
 
+#: openpilot/selfdrive/ui/sunnypilot/layouts/settings/display.py
+msgid "Show Frame Rate"
+msgstr ""
+
+#: openpilot/selfdrive/ui/sunnypilot/layouts/settings/display.py
+msgid "Show the current frame rate of the screen in the top left corner."
+msgstr ""
+

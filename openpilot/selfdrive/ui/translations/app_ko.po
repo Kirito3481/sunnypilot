@@ -2405,6 +2405,10 @@ msgid "Show Blind Spot Warnings"
 msgstr "사각지대 경고 표시"
 
 #: openpilot/selfdrive/ui/sunnypilot/layouts/settings/display.py
+msgid "Show Frame Rate"
+msgstr "프레임 수 표시"
+
+#: openpilot/selfdrive/ui/sunnypilot/layouts/settings/display.py
 msgid "Show a screen saver when the device is offroad and idle, instead of turning the screen off."
 msgstr "비주행 상태에서 장치를 사용하지 않을 때 화면을 끄는 대신 화면 보호기를 표시합니다."
 
@@ -2415,6 +2419,10 @@ msgstr "차량이 정차해 있을 때 주행 화면에 타이머를 표시합�
 #: openpilot/selfdrive/ui/sunnypilot/layouts/settings/visuals.py
 msgid "Show an indicator on the left side of the screen to display real-time vehicle acceleration and deceleration. This displays what the car is currently doing, not what the planner is requesting."
 msgstr "화면 왼쪽에 차량의 실시간 가속과 감속을 보여 주는 표시기를 표시합니다. 플래너가 요청하는 값이 아니라 차량이 실제로 움직이는 상태를 보여 줍니다."
+
+#: openpilot/selfdrive/ui/sunnypilot/layouts/settings/display.py
+msgid "Show the current frame rate of the screen in the top left corner."
+msgstr "현재 화면의 프레임 수를 왼쪽 위에 표시합니다."
 
 #: openpilot/selfdrive/selfdrived/events.py
 msgid "Slow down to engage"

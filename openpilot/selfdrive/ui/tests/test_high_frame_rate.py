@@ -22,3 +22,19 @@ class TestHighFrameRate(OpenpilotTestCase):
     Params().put_bool("ScreenHighFrameRate", True)
     assert GuiApplicationExt.default_fps(60) == 60
     assert not GuiApplicationExt.high_frame_rate_available()
+
+
+class TestShowFrameRate(OpenpilotTestCase):
+  def test_counter_is_off_by_default(self):
+    assert not GuiApplicationExt()._show_frame_rate
+
+  def test_counter_follows_the_setting_at_start(self):
+    Params().put_bool("ScreenShowFrameRate", True)
+    assert GuiApplicationExt()._show_frame_rate
+
+  def test_counter_can_be_switched_while_running(self):
+    app = GuiApplicationExt()
+    app.set_show_frame_rate(True)
+    assert app._show_frame_rate
+    app.set_show_frame_rate(False)
+    assert not app._show_frame_rate

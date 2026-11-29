@@ -732,6 +732,8 @@ class GuiApplication(GuiApplicationExt):
 
         if self._show_fps:
           rl.draw_fps(10, 10)
+        elif self._show_frame_rate:
+          self._draw_frame_rate(gui_app.font(FontWeight.SEMI_BOLD))
 
         if self._show_touches:
           self._draw_touch_points()

@@ -86,6 +86,12 @@ class DisplayLayout(Widget):
     )
     # only where the screen normally runs below 60 FPS (comma 3X)
     self._high_frame_rate_toggle.set_visible(gui_app.high_frame_rate_available())
+    self._show_frame_rate_toggle = toggle_item_sp(
+      param="ScreenShowFrameRate",
+      title=lambda: tr("Show Frame Rate"),
+      description=lambda: tr("Show the current frame rate of the screen in the top left corner."),
+      callback=gui_app.set_show_frame_rate,
+    )
     items = [
       self._onroad_brightness,
       self._onroad_brightness_timer,
@@ -93,6 +99,7 @@ class DisplayLayout(Widget):
       self._screensaver_toggle,
       self._screensaver_timeout,
       self._high_frame_rate_toggle,
+      self._show_frame_rate_toggle,
     ]
     return items
 
