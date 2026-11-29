@@ -191,6 +191,20 @@ def write_po(path: str | Path, header: POEntry | None, entries: list[POEntry]) -
 
 # ──── String extraction (replaces xgettext) ────
 
+def _literal_text(node: ast.AST) -> str | None:
+  """The text of a string literal, including one written in pieces joined with "+".
+
+  Long texts are often split over several lines that way. Returns None for anything whose text
+  is not fixed in the source, such as a variable or an f-string.
+  """
+  if isinstance(node, ast.Constant):
+    return node.value if isinstance(node.value, str) else None
+  if isinstance(node, ast.BinOp) and isinstance(node.op, ast.Add):
+    left, right = _literal_text(node.left), _literal_text(node.right)
+    return left + right if left is not None and right is not None else None
+  return None
+
+
 def extract_strings(files: list[str], basedir: str) -> list[POEntry]:
   """Extract tr/trn/tr_noop calls from Python source files."""
   seen: dict[str, POEntry] = {}
@@ -223,9 +237,9 @@ def extract_strings(files: list[str], basedir: str) -> list[POEntry]:
       is_flagged = name in ('tr', 'trn')
 
       if name in ('tr', 'tr_noop'):
-        if not node.args or not isinstance(node.args[0], ast.Constant) or not isinstance(node.args[0].value, str):
+        msgid = _literal_text(node.args[0]) if node.args else None
+        if msgid is None:
           continue
-        msgid = node.args[0].value
         if msgid in seen:
           if ref not in seen[msgid].source_refs:
             seen[msgid].source_refs.append(ref)
@@ -236,12 +250,9 @@ def extract_strings(files: list[str], basedir: str) -> list[POEntry]:
       elif name == 'trn':
         if len(node.args) < 2:
           continue
-        a1, a2 = node.args[0], node.args[1]
-        if not (isinstance(a1, ast.Constant) and isinstance(a1.value, str)):
+        msgid, msgid_plural = _literal_text(node.args[0]), _literal_text(node.args[1])
+        if msgid is None or msgid_plural is None:
           continue
-        if not (isinstance(a2, ast.Constant) and isinstance(a2.value, str)):
-          continue
-        msgid, msgid_plural = a1.value, a2.value
         if msgid in seen:
           if ref not in seen[msgid].source_refs:
             seen[msgid].source_refs.append(ref)
