@@ -305,7 +305,8 @@ class MiciOffroadAlerts(Scroller):
       alert_json = pending_params[alert_data.key]
 
       if alert_json:
-        text = alert_json.get("text", "").replace("%1", alert_json.get("extra", ""))
+        # the param holds the English text: translate it first, then fill in the value
+        text = tr(alert_json.get("text", "")).replace("%1", alert_json.get("extra", ""))
 
       if text and not alert_data.visible:
         # Bump newly visible alerts to the top, severity sort keeps it at the top of its category

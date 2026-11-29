@@ -3,10 +3,19 @@ from itertools import chain
 import os
 from openpilot.common.basedir import BASEDIR
 from openpilot.system.ui.lib.multilang import SYSTEM_UI_DIR, UI_DIR, TRANSLATIONS_DIR, multilang
-from openpilot.selfdrive.ui.translations.potools import extract_strings, generate_pot, merge_po, init_po
+from openpilot.selfdrive.ui.translations.potools import extract_strings, extract_alert_strings, extract_offroad_alert_strings, \
+                                                         merge_entries, generate_pot, merge_po, init_po
 
 LANGUAGES_FILE = os.path.join(str(TRANSLATIONS_DIR), "languages.json")
 POT_FILE = os.path.join(str(TRANSLATIONS_DIR), "app.pot")
+
+# Alerts are worded outside the UI, which translates their text when it shows them
+ALERT_FILES = [
+  "openpilot/selfdrive/selfdrived/events.py",
+  "openpilot/sunnypilot/selfdrive/selfdrived/events.py",
+  "openpilot/sunnypilot/selfdrive/selfdrived/events_base.py",
+]
+OFFROAD_ALERTS_FILE = "openpilot/selfdrive/selfdrived/alerts_offroad.json"
 
 
 def update_translations():
@@ -23,6 +32,8 @@ def update_translations():
 
   # Extract translatable strings and generate .pot template
   entries = extract_strings(files, BASEDIR)
+  merge_entries(entries, extract_alert_strings(ALERT_FILES, BASEDIR))
+  merge_entries(entries, extract_offroad_alert_strings(OFFROAD_ALERTS_FILE, BASEDIR))
   generate_pot(entries, POT_FILE)
 
   # Generate/update translation files for each language

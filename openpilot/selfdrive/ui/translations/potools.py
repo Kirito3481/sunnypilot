@@ -5,6 +5,7 @@ implementations for extracting, creating, and updating .po files.
 """
 
 import ast
+import json
 import os
 import re
 from dataclasses import dataclass, field
@@ -253,6 +254,143 @@ def extract_strings(files: list[str], basedir: str) -> list[POEntry]:
           )
 
   return list(seen.values())
+
+
+# ──── Alert text extraction ────
+#
+# Alerts are not worded in the UI: driving alerts come from the modules that define the events,
+# offroad alerts from a JSON file. The UI looks their English text up in the translations when it
+# draws them, so the texts have to be in the template as well.
+
+def _has_words(text: str) -> bool:
+  return any(c.isalpha() for c in text)
+
+
+def _text_variants(node: ast.AST, local_values: dict[str, list[ast.AST]], depth: int = 0) -> list[str]:
+  """Every text an expression can produce. Parts only known at run time become "{}".
+
+  Returns [] when the expression is not text that can be read from the source.
+  """
+  if isinstance(node, ast.Constant):
+    return [node.value] if isinstance(node.value, str) else []
+
+  if isinstance(node, ast.IfExp):
+    body = _text_variants(node.body, local_values, depth)
+    orelse = _text_variants(node.orelse, local_values, depth)
+    return body + orelse if body and orelse else []
+
+  if isinstance(node, ast.JoinedStr):
+    variants = [""]
+    for part in node.values:
+      if isinstance(part, ast.Constant):
+        choices = [str(part.value).replace("{", "{{").replace("}", "}}")]
+      else:
+        # a piece that is itself one of a few fixed words ("km/h" or "mph") gives one text per word
+        choices = _text_variants(part.value, local_values, depth) if not part.format_spec else []
+        choices = [c.replace("{", "{{").replace("}", "}}") for c in choices] or ["{}"]
+      variants = [v + c for v in variants for c in choices]
+    return variants
+
+  if isinstance(node, ast.Name) and depth < 2:
+    texts: list[str] = []
+    for value in local_values.get(node.id, []):
+      found = _text_variants(value, local_values, depth + 1)
+      if not found:
+        return []  # the name also gets a value that is only known at run time
+      texts += found
+    return texts
+
+  return []
+
+
+def _assigned_values(func: ast.AST) -> dict[str, list[ast.AST]]:
+  """Map each local name of a function to the expressions assigned to it."""
+  values: dict[str, list[ast.AST]] = {}
+  for node in ast.walk(func):
+    if isinstance(node, ast.Assign) and len(node.targets) == 1 and isinstance(node.targets[0], ast.Name):
+      values.setdefault(node.targets[0].id, []).append(node.value)
+    elif isinstance(node, ast.AnnAssign) and isinstance(node.target, ast.Name) and node.value is not None:
+      values.setdefault(node.target.id, []).append(node.value)
+  return values
+
+
+def extract_alert_strings(files: list[str], basedir: str) -> list[POEntry]:
+  """Extract the texts of driving alerts from the modules that define them.
+
+  Collected are the text arguments of every call whose name ends in "alert" (Alert, NoEntryAlert,
+  soft_disable_alert, ...) and the texts built into the alert classes themselves. An f-string
+  becomes a template with "{}" for each value, e.g. "Drive above {} to engage".
+  """
+  seen: dict[str, POEntry] = {}
+
+  def add(texts: list[str], ref: str) -> None:
+    for text in texts:
+      if not _has_words(text):
+        continue
+      if text in seen:
+        if ref not in seen[text].source_refs:
+          seen[text].source_refs.append(ref)
+      else:
+        seen[text] = POEntry(msgid=text, source_refs=[ref])
+
+  def visit(node: ast.AST, local_values: dict[str, list[ast.AST]], in_alert_init: bool, filepath: str) -> None:
+    for child in ast.iter_child_nodes(node):
+      child_values, child_in_init = local_values, in_alert_init
+      if isinstance(child, ast.ClassDef):
+        child_in_init = False
+        if child.name.endswith("Alert"):
+          for item in child.body:
+            if isinstance(item, ast.FunctionDef) and item.name == "__init__":
+              ref = f'{filepath}:{item.lineno}'
+              for default in item.args.defaults + [d for d in item.args.kw_defaults if d is not None]:
+                add(_text_variants(default, {}), ref)
+              visit(item, _assigned_values(item), True, filepath)
+          continue
+      elif isinstance(child, (ast.FunctionDef, ast.AsyncFunctionDef)):
+        child_values, child_in_init = _assigned_values(child), False
+      elif isinstance(child, ast.Call):
+        func = child.func
+        name = func.id if isinstance(func, ast.Name) else func.attr if isinstance(func, ast.Attribute) else ""
+        if name.lower().endswith("alert") or in_alert_init:
+          ref = f'{filepath}:{child.lineno}'
+          for arg in child.args + [kw.value for kw in child.keywords]:
+            add(_text_variants(arg, local_values), ref)
+      elif in_alert_init and isinstance(child, ast.Assign):
+        add(_text_variants(child.value, {}), f'{filepath}:{child.lineno}')
+      visit(child, child_values, child_in_init, filepath)
+
+  for filepath in files:
+    with open(os.path.join(basedir, filepath), encoding='utf-8') as f:
+      tree = ast.parse(f.read(), filename=filepath)
+    visit(tree, {}, False, filepath)
+
+  return list(seen.values())
+
+
+def extract_offroad_alert_strings(filepath: str, basedir: str) -> list[POEntry]:
+  """Extract the texts of the offroad alerts ("%1" stands for a value filled in when shown)."""
+  with open(os.path.join(basedir, filepath), encoding='utf-8') as f:
+    alerts = json.load(f)
+
+  seen: dict[str, POEntry] = {}
+  for alert in alerts.values():
+    text = alert.get("text", "")
+    if _has_words(text) and text not in seen:
+      seen[text] = POEntry(msgid=text, source_refs=[f'{filepath}:1'])
+  return list(seen.values())
+
+
+def merge_entries(entries: list[POEntry], extra: list[POEntry]) -> list[POEntry]:
+  """Add entries to a list, joining the source references of texts that are already in it."""
+  by_msgid = {e.msgid: e for e in entries}
+  for entry in extra:
+    if entry.msgid in by_msgid:
+      refs = by_msgid[entry.msgid].source_refs
+      refs.extend(ref for ref in entry.source_refs if ref not in refs)
+    else:
+      by_msgid[entry.msgid] = entry
+      entries.append(entry)
+  return entries
 
 
 # ──── POT generation ────
