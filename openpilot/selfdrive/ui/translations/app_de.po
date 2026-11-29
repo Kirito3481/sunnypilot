@@ -293,7 +293,6 @@ msgstr ""
 msgid "CLEARING..."
 msgstr ""
 
-#: openpilot/selfdrive/ui/layouts/sidebar.py
 #: openpilot/system/ui/widgets/network.py
 msgid "CONNECT"
 msgstr "VERBINDUNG"

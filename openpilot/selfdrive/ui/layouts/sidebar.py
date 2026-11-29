@@ -51,6 +51,10 @@ NETWORK_TYPES = {
   NetworkType.cell5G: tr_noop("5G"),
 }
 
+# Product name (comma connect). It is shown as is in every language: translating it would
+# also clash with the "CONNECT" button of the network settings, which is the verb.
+CONNECT_LABEL = "CONNECT"
+
 
 @dataclass(slots=True)
 class MetricData:
@@ -73,7 +77,7 @@ class Sidebar(Widget, SidebarSP):
 
     self._temp_status = MetricData(tr_noop("TEMP"), tr_noop("GOOD"), Colors.GOOD)
     self._panda_status = MetricData(tr_noop("VEHICLE"), tr_noop("ONLINE"), Colors.GOOD)
-    self._connect_status = MetricData(tr_noop("CONNECT"), tr_noop("OFFLINE"), Colors.WARNING)
+    self._connect_status = MetricData(CONNECT_LABEL, tr_noop("OFFLINE"), Colors.WARNING)
     self._recording_audio = False
 
     self._home_img = gui_app.texture("images/button_home.png", HOME_BTN.width, HOME_BTN.height)
@@ -133,11 +137,11 @@ class Sidebar(Widget, SidebarSP):
   def _update_connection_status(self, device_state):
     last_ping = device_state.lastAthenaPingTime
     if last_ping == 0:
-      self._connect_status.update(tr_noop("CONNECT"), tr_noop("OFFLINE"), Colors.WARNING)
+      self._connect_status.update(CONNECT_LABEL, tr_noop("OFFLINE"), Colors.WARNING)
     elif time.monotonic_ns() - last_ping < 80_000_000_000:  # 80 seconds in nanoseconds
-      self._connect_status.update(tr_noop("CONNECT"), tr_noop("ONLINE"), Colors.GOOD)
+      self._connect_status.update(CONNECT_LABEL, tr_noop("ONLINE"), Colors.GOOD)
     else:
-      self._connect_status.update(tr_noop("CONNECT"), tr_noop("ERROR"), Colors.DANGER)
+      self._connect_status.update(CONNECT_LABEL, tr_noop("ERROR"), Colors.DANGER)
 
   def _update_panda_status(self):
     if ui_state.panda_type == log.PandaState.PandaType.unknown:
@@ -233,7 +237,8 @@ class Sidebar(Widget, SidebarSP):
     rl.draw_rectangle_rounded_lines_ex(metric_rect, 0.3, 10, 2, Colors.METRIC_BORDER)
 
     # Draw label and value
-    labels = [tr(metric.label), tr(metric.value)]
+    label = metric.label if metric is self._connect_status else tr(metric.label)
+    labels = [label, tr(metric.value)]
     text_y = metric_rect.y + (metric_rect.height / 2 - len(labels) * FONT_SIZE * FONT_SCALE)
     for text in labels:
       text_size = measure_text_cached(self._font_bold, text, FONT_SIZE)
