@@ -25,7 +25,7 @@ from openpilot.selfdrive.ui.sunnypilot.layouts.settings.trips import TripsLayout
 from openpilot.selfdrive.ui.sunnypilot.layouts.settings.vehicle import VehicleLayout
 from openpilot.selfdrive.ui.sunnypilot.layouts.settings.visuals import VisualsLayout
 from openpilot.system.ui.lib.application import gui_app, MousePos
-from openpilot.system.ui.lib.multilang import tr_noop
+from openpilot.system.ui.lib.multilang import tr, tr_noop
 from openpilot.system.ui.lib.text_measure import measure_text_cached
 from openpilot.system.ui.lib.wifi_manager import WifiManager
 from openpilot.system.ui.sunnypilot.lib.styles import style
@@ -36,6 +36,8 @@ from openpilot.system.ui.widgets.scroller_tici import Scroller
 
 OP.PANEL_COLOR = rl.Color(10, 10, 10, 255)
 ICON_SIZE = 70
+NAV_FONT_SIZE = 55
+NAV_TEXT_RIGHT_MARGIN = 30  # ends 20 px inside the highlight of the selected item
 
 OP.PanelType = IntEnum(  # type: ignore[assignment] # ty: ignore[invalid-assignment]
   "PanelType",
@@ -71,7 +73,8 @@ class NavButton(Widget):
     is_selected = self.panel_type == self.parent._current_panel
     text_color = OP.TEXT_SELECTED if is_selected else OP.TEXT_NORMAL
     content_x = rect.x + 90
-    text_size = measure_text_cached(self.parent._font_medium, self.panel_info.name, 65)
+    panel_name = tr(self.panel_info.name)
+    text_size = measure_text_cached(self.parent._font_medium, panel_name, 65)
 
     # Draw background if selected
     if is_selected:
@@ -85,12 +88,21 @@ class NavButton(Widget):
       rl.draw_texture_ex(icon_texture, rl.Vector2(content_x, rect.y + (OP.NAV_BTN_HEIGHT - icon_texture.height) / 2), 0.0, 1.0, rl.WHITE)
       content_x += ICON_SIZE + 20
 
+    # Translated names can be wider than the English ones: shrink those to stay inside the item
+    font_size = NAV_FONT_SIZE
+    name_size = measure_text_cached(self.parent._font_medium, panel_name, font_size)
+    max_width = rect.x + OP.SIDEBAR_WIDTH - NAV_TEXT_RIGHT_MARGIN - content_x
+    y_offset = 0.0
+    if name_size.x > max_width:
+      font_size = int(font_size * max_width / name_size.x)
+      y_offset = (name_size.y - measure_text_cached(self.parent._font_medium, panel_name, font_size).y) / 2
+
     # Draw button text (right-aligned)
     text_pos = rl.Vector2(
       content_x,
-      rect.y + (OP.NAV_BTN_HEIGHT - text_size.y) / 2
+      rect.y + (OP.NAV_BTN_HEIGHT - text_size.y) / 2 + y_offset
     )
-    rl.draw_text_ex(self.parent._font_medium, self.panel_info.name, text_pos, 55, 0, text_color)
+    rl.draw_text_ex(self.parent._font_medium, panel_name, text_pos, font_size, 0, text_color)
 
     # Store button rect for click detection
     self.panel_info.button_rect = rect
