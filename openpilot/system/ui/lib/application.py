@@ -138,6 +138,9 @@ KOREAN_FONT_MAP: dict[str, str] = {
 
 # Custom language fonts are loaded on demand, not with the base fonts
 CUSTOM_FONT_WEIGHTS = frozenset(KOREAN_FONT_MAP.values())
+# Size the custom font glyphs are rasterized at. Text is drawn at up to ~220 px, and stretching
+# small glyphs blurs it; 160 gives the same 4096x2048 atlas per weight as the base fonts at 200.
+CUSTOM_FONT_BASE_SIZE = 160
 
 
 class TextAlignment(IntEnum):
@@ -771,7 +774,7 @@ class GuiApplication(GuiApplicationExt):
       codepoints = sorted(map(ord, chars))
       codepoint_buffer = rl.ffi.new("int[]", codepoints)
       with as_file(FONT_DIR) as fspath:
-        font = rl.load_font_ex((fspath / font_weight).as_posix(), 48,
+        font = rl.load_font_ex((fspath / font_weight).as_posix(), CUSTOM_FONT_BASE_SIZE,
                                rl.ffi.cast("int *", codepoint_buffer), len(codepoints))
       rl.gen_texture_mipmaps(font.texture)
       rl.set_texture_filter(font.texture, rl.TextureFilter.TEXTURE_FILTER_TRILINEAR)
