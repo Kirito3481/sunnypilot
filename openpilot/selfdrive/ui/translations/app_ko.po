@@ -10,27 +10,27 @@ msgstr " (기본값)"
 
 #: openpilot/selfdrive/ui/layouts/settings/device.py
 msgid " Steering torque response calibration is complete."
-msgstr " 스티어링 토크 응답 보정이 완료되었습니다."
+msgstr " 조향 토크 응답 보정이 완료되었습니다."
 
 #: openpilot/selfdrive/ui/layouts/settings/device.py
 msgid " Steering torque response calibration is {}% complete."
-msgstr " 스티어링 토크 응답 보정이 {}% 완료되었습니다."
+msgstr " 조향 토크 응답 보정이 {}% 완료되었습니다."
 
 #: openpilot/selfdrive/ui/layouts/settings/device.py
 msgid " Your device is pointed {:.1f}° {} and {:.1f}° {}."
-msgstr " 장치는 {:.1f}° {} 및 {:.1f}° {} 방향을 가리키고 있습니다."
+msgstr " 장치가 {:.1f}° {}, {:.1f}° {} 방향을 향하고 있습니다."
 
 #: openpilot/selfdrive/ui/sunnypilot/layouts/settings/cruise_sub_layouts/speed_limit_settings.py
 msgid "%"
-msgstr ""
+msgstr "%"
 
 #: openpilot/selfdrive/ui/sunnypilot/layouts/settings/sunnylink.py
 msgid "(Only for highest tiers, and does NOT bring ANY benefit to you yet. We are just testing data volume.)"
-msgstr ""
+msgstr "(최상위 등급 전용이며, 아직은 사용자에게 아무런 혜택이 없습니다. 현재는 데이터 용량을 테스트하는 중입니다.)"
 
 #: openpilot/selfdrive/ui/sunnypilot/layouts/settings/sunnylink.py
 msgid ", but we'll be here when you're ready to come back."
-msgstr ""
+msgstr ", 다시 돌아오실 때까지 기다리고 있을게요."
 
 #: openpilot/selfdrive/ui/layouts/sidebar.py
 msgid "--"
@@ -38,11 +38,11 @@ msgstr "--"
 
 #: openpilot/selfdrive/ui/widgets/prime.py
 msgid "1 year of drive storage"
-msgstr "주행 데이터 1년 보관"
+msgstr "주행 기록 1년 보관"
 
 #: openpilot/selfdrive/ui/widgets/prime.py
 msgid "24/7 LTE connectivity"
-msgstr "연중무휴 LTE 연결"
+msgstr "24시간 LTE 연결"
 
 #: openpilot/selfdrive/ui/layouts/sidebar.py
 msgid "2G"
@@ -50,7 +50,7 @@ msgstr "2G"
 
 #: openpilot/selfdrive/ui/sunnypilot/layouts/settings/vehicle/brands/tesla.py
 msgid "3-Finger"
-msgstr ""
+msgstr "세 손가락 터치"
 
 #: openpilot/selfdrive/ui/layouts/sidebar.py
 msgid "3G"
@@ -58,11 +58,11 @@ msgstr "3G"
 
 #: openpilot/selfdrive/ui/sunnypilot/layouts/settings/vehicle/brands/tesla.py
 msgid "4-Finger"
-msgstr ""
+msgstr "네 손가락 터치"
 
 #: openpilot/selfdrive/ui/sunnypilot/layouts/settings/vehicle/brands/tesla.py
 msgid "5-Finger"
-msgstr ""
+msgstr "다섯 손가락 터치"
 
 #: openpilot/selfdrive/ui/layouts/sidebar.py
 msgid "5G"
@@ -70,15 +70,15 @@ msgstr "5G"
 
 #: openpilot/selfdrive/ui/layouts/settings/device.py
 msgid "<br><br>Steering lag calibration is complete."
-msgstr "<br><br>스티어링 지연 보정이 완료되었습니다."
+msgstr "<br><br>조향 지연 보정이 완료되었습니다."
 
 #: openpilot/selfdrive/ui/layouts/settings/device.py
 msgid "<br><br>Steering lag calibration is {}% complete."
-msgstr "<br><br>스티어링 지연 보정이 {}% 완료되었습니다."
+msgstr "<br><br>조향 지연 보정이 {}% 완료되었습니다."
 
 #: openpilot/selfdrive/ui/mici/layouts/settings/firehose.py
 msgid "ACTIVE"
-msgstr ""
+msgstr "활성"
 
 #: openpilot/selfdrive/ui/widgets/ssh_key.py
 msgid "ADD"
@@ -86,7 +86,7 @@ msgstr "추가"
 
 #: openpilot/selfdrive/ui/sunnypilot/layouts/settings/trips.py
 msgid "ALL TIME"
-msgstr "전체 시간"
+msgstr "전체 기간"
 
 #: openpilot/system/ui/widgets/network.py
 msgid "APN Setting"
@@ -94,31 +94,31 @@ msgstr "APN 설정"
 
 #: openpilot/selfdrive/ui/sunnypilot/layouts/settings/cruise.py
 msgid "Acceleration Boost"
-msgstr ""
+msgstr "가속 부스트"
 
 #: openpilot/selfdrive/ui/widgets/offroad_alerts.py
 msgid "Acknowledge Excessive Actuation"
-msgstr "과도한 작동을 확인"
+msgstr "과도한 제어 확인"
 
 #: openpilot/selfdrive/ui/sunnypilot/layouts/settings/models.py
 msgid "Actuator Delay:"
-msgstr ""
+msgstr "액추에이터 지연:"
 
 #: openpilot/selfdrive/ui/sunnypilot/layouts/settings/models.py
 msgid "Adjust Camera Offset"
-msgstr ""
+msgstr "카메라 오프셋 조정"
 
 #: openpilot/selfdrive/ui/sunnypilot/layouts/settings/models.py
 msgid "Adjust Lane Turn Speed"
-msgstr ""
+msgstr "회전 기준 속도 조정"
 
 #: openpilot/selfdrive/ui/sunnypilot/layouts/settings/models.py
 msgid "Adjust Software Delay"
-msgstr ""
+msgstr "소프트웨어 지연 조정"
 
 #: openpilot/selfdrive/ui/sunnypilot/layouts/settings/models.py
 msgid "Adjust the software delay when Live Learning Steer Delay is toggled off. The default software delay value is 0.2"
-msgstr ""
+msgstr "'실시간 학습 조향 지연'을 끈 상태에서 사용할 소프트웨어 지연 값을 조정합니다. 기본 소프트웨어 지연 값은 0.2입니다"
 
 #: openpilot/system/ui/widgets/network.py
 msgid "Advanced"
@@ -126,7 +126,7 @@ msgstr "고급"
 
 #: openpilot/selfdrive/ui/layouts/settings/toggles.py
 msgid "Aggressive"
-msgstr "공격적"
+msgstr "스포티"
 
 #: openpilot/selfdrive/ui/layouts/onboarding.py
 msgid "Agree"
@@ -134,15 +134,15 @@ msgstr "동의"
 
 #: openpilot/selfdrive/ui/sunnypilot/layouts/settings/visuals.py
 msgid "All"
-msgstr ""
+msgstr "전체"
 
 #: openpilot/selfdrive/ui/sunnypilot/layouts/settings/osm.py
 msgid "All states (~6.0 GB)"
-msgstr ""
+msgstr "전체 주 (~6.0 GB)"
 
 #: openpilot/selfdrive/ui/sunnypilot/layouts/settings/vehicle/brands/tesla.py
 msgid "Allows the driver to provide limited steering input while openpilot is engaged."
-msgstr ""
+msgstr "openpilot이 작동 중일 때 운전자가 핸들을 일정 범위 안에서 조작할 수 있게 합니다."
 
 #: openpilot/selfdrive/ui/sunnypilot/layouts/settings/device.py
 msgid "Always On"
@@ -150,11 +150,11 @@ msgstr "항상 켜짐"
 
 #: openpilot/selfdrive/ui/layouts/settings/toggles.py
 msgid "Always-On Driver Monitoring"
-msgstr "운전자 모니터링 항상 켜짐"
+msgstr "운전자 모니터링 항상 켜기"
 
 #: openpilot/selfdrive/ui/mici/layouts/settings/firehose.py
 msgid "Any fast phone or laptop charger should be fine."
-msgstr ""
+msgstr "휴대폰이나 노트북용 고속 충전기라면 어떤 것이든 사용할 수 있습니다."
 
 #: openpilot/selfdrive/ui/sunnypilot/layouts/settings/sunnylink.py
 msgid "Are you sure you want to backup your current sunnypilot settings?"
@@ -162,31 +162,31 @@ msgstr "현재 sunnypilot 설정을 백업하시겠습니까?"
 
 #: openpilot/selfdrive/ui/sunnypilot/layouts/settings/device.py
 msgid "Are you sure you want to enter Always Offroad mode?"
-msgstr ""
+msgstr "'상시 비주행 모드'로 전환하시겠습니까?"
 
 #: openpilot/selfdrive/ui/sunnypilot/layouts/settings/device.py
 msgid "Are you sure you want to exit Always Offroad mode?"
-msgstr ""
+msgstr "'상시 비주행 모드'를 해제하시겠습니까?"
 
 #: openpilot/selfdrive/ui/layouts/settings/device.py
 msgid "Are you sure you want to power off?"
-msgstr "정말 전원을 끄시겠습니까?"
+msgstr "전원을 끄시겠습니까?"
 
 #: openpilot/selfdrive/ui/layouts/settings/device.py
 msgid "Are you sure you want to reboot?"
-msgstr "정말 재시작하시겠습니까?"
+msgstr "재부팅하시겠습니까?"
 
 #: openpilot/selfdrive/ui/sunnypilot/layouts/settings/device.py
 msgid "Are you sure you want to reset all sunnypilot settings to default? Once the settings are reset, there is no going back."
-msgstr ""
+msgstr "모든 sunnypilot 설정을 기본값으로 초기화하시겠습니까? 초기화하면 되돌릴 수 없습니다."
 
 #: openpilot/selfdrive/ui/layouts/settings/device.py
 msgid "Are you sure you want to reset calibration?"
-msgstr "정말 보정을 재설정하시겠습니까?"
+msgstr "보정값을 초기화하시겠습니까?"
 
 #: openpilot/selfdrive/ui/sunnypilot/layouts/settings/sunnylink.py
 msgid "Are you sure you want to restore the last backed up sunnypilot settings?"
-msgstr "마지막으로 백업했던 sunnypilot 설정을 복원하시겠습니까?"
+msgstr "마지막으로 백업한 sunnypilot 설정을 복원하시겠습니까?"
 
 #: openpilot/selfdrive/ui/layouts/settings/software.py
 msgid "Are you sure you want to uninstall?"
@@ -198,23 +198,23 @@ msgstr "보조"
 
 #: openpilot/selfdrive/ui/sunnypilot/layouts/settings/cruise_sub_layouts/speed_limit_settings.py
 msgid "Assist: Adjusts the vehicle's cruise speed based on the current road's speed limit when operating the +/- buttons."
-msgstr ""
+msgstr "보조: +/- 버튼을 누르면 현재 도로의 제한 속도에 맞춰 차량의 크루즈 속도를 조정합니다."
 
 #: openpilot/selfdrive/ui/sunnypilot/layouts/settings/display.py
 msgid "Auto (Dark)"
-msgstr ""
+msgstr "자동 (어둡게)"
 
 #: openpilot/selfdrive/ui/sunnypilot/layouts/settings/display.py
 msgid "Auto (Default)"
-msgstr ""
+msgstr "자동 (기본값)"
 
 #: openpilot/selfdrive/ui/sunnypilot/layouts/settings/steering_sub_layouts/lane_change_settings.py
 msgid "Auto Lane Change by Blinker"
-msgstr ""
+msgstr "방향지시등 자동 차선 변경"
 
 #: openpilot/selfdrive/ui/sunnypilot/layouts/settings/steering_sub_layouts/lane_change_settings.py
 msgid "Auto Lane Change: Delay with Blind Spot"
-msgstr ""
+msgstr "자동 차선 변경: 사각지대 감지 시 지연"
 
 #: openpilot/selfdrive/ui/layouts/onboarding.py
 #: openpilot/selfdrive/ui/sunnypilot/layouts/onboarding.py
@@ -237,43 +237,43 @@ msgstr "설정 백업"
 
 #: openpilot/selfdrive/ui/widgets/prime.py
 msgid "Become a comma prime member at connect.comma.ai"
-msgstr "connect.comma.ai에서 comma prime 회원이 되세요"
+msgstr "connect.comma.ai에서 comma prime에 가입하세요"
 
 #: openpilot/selfdrive/ui/sunnypilot/layouts/settings/sunnylink.py
 msgid "Become a sponsor of sunnypilot to get early access to sunnylink features when they become available."
-msgstr ""
+msgstr "sunnypilot 후원자가 되시면 sunnylink의 새 기능이 출시될 때 가장 먼저 사용하실 수 있습니다."
 
 #: openpilot/selfdrive/ui/sunnypilot/layouts/settings/models.py
 msgid "Big Model"
-msgstr ""
+msgstr "대형 모델"
 
 #: openpilot/selfdrive/ui/sunnypilot/layouts/settings/models.py
 msgid "Big model unavailable until the next drive."
-msgstr ""
+msgstr "다음 주행부터 대형 모델을 사용할 수 있습니다."
 
 #: openpilot/selfdrive/ui/sunnypilot/layouts/settings/models.py
 msgid "Big model unavailable, {} is driving until the next drive."
-msgstr ""
+msgstr "대형 모델을 사용할 수 없습니다. 다음 주행 전까지는 {} 모델로 주행합니다."
 
 #: openpilot/selfdrive/ui/sunnypilot/layouts/settings/models.py
 msgid "Blendful (Alpha)"
-msgstr ""
+msgstr "Blendful (알파)"
 
 #: openpilot/selfdrive/ui/sunnypilot/layouts/settings/steering_sub_layouts/lane_change_settings.py
 msgid "Block Lane Change: Road Edge Detection"
-msgstr ""
+msgstr "차선 변경 차단: 도로 가장자리 감지"
 
 #: openpilot/selfdrive/ui/sunnypilot/layouts/settings/steering_sub_layouts/lane_change_settings.py
 msgid "Blocks the lane change if the model sees a road edge on your signaled side."
-msgstr ""
+msgstr "방향지시등을 켠 쪽에서 주행 모델이 도로 가장자리를 감지하면 차선 변경을 차단합니다."
 
 #: openpilot/selfdrive/ui/widgets/pairing_dialog.py
 msgid "Bookmark connect.comma.ai to your home screen to use it like an app"
-msgstr "connect.comma.ai를 홈 화면에 추가하여 앱처럼 사용하세요"
+msgstr "connect.comma.ai를 홈 화면에 추가하면 앱처럼 사용할 수 있어요"
 
 #: openpilot/selfdrive/ui/sunnypilot/layouts/settings/visuals.py
 msgid "Bottom"
-msgstr ""
+msgstr "아래쪽"
 
 #: openpilot/selfdrive/ui/layouts/settings/device.py
 #: openpilot/selfdrive/ui/sunnypilot/layouts/settings/device.py
@@ -287,13 +287,12 @@ msgstr "확인"
 
 #: openpilot/selfdrive/ui/sunnypilot/layouts/settings/models.py
 msgid "CLEAR"
-msgstr ""
+msgstr "지우기"
 
 #: openpilot/selfdrive/ui/sunnypilot/layouts/settings/models.py
 msgid "CLEARING..."
-msgstr ""
+msgstr "지우는 중..."
 
-#: openpilot/selfdrive/ui/layouts/sidebar.py
 #: openpilot/system/ui/widgets/network.py
 msgid "CONNECT"
 msgstr "연결"
@@ -312,31 +311,31 @@ msgstr "취소"
 
 #: openpilot/selfdrive/ui/sunnypilot/layouts/settings/models.py
 msgid "Cancel Download"
-msgstr ""
+msgstr "다운로드 취소"
 
 #: openpilot/selfdrive/ui/sunnypilot/layouts/settings/models.py
 msgid "Cancel Verification"
-msgstr ""
+msgstr "검증 취소"
 
 #: openpilot/selfdrive/ui/sunnypilot/layouts/settings/cruise_sub_layouts/speed_limit_policy.py
 msgid "Car First"
-msgstr ""
+msgstr "차량 우선"
 
 #: openpilot/selfdrive/ui/sunnypilot/layouts/settings/cruise_sub_layouts/speed_limit_policy.py
 msgid "Car First: Use Speed Limit data from Car if available, else use from OpenStreetMaps"
-msgstr ""
+msgstr "차량 우선: 차량에서 제공하는 속도 제한 정보를 사용하고, 없으면 OpenStreetMap 정보를 사용합니다."
 
 #: openpilot/selfdrive/ui/sunnypilot/layouts/settings/cruise_sub_layouts/speed_limit_policy.py
 msgid "Car Only"
-msgstr ""
+msgstr "차량만"
 
 #: openpilot/selfdrive/ui/sunnypilot/layouts/settings/cruise_sub_layouts/speed_limit_policy.py
 msgid "Car Only: Use Speed Limit data only from Car"
-msgstr ""
+msgstr "차량만: 차량에서 제공하는 속도 제한 정보만 사용합니다."
 
 #: openpilot/system/ui/widgets/network.py
 msgid "Cellular Metered"
-msgstr "종량제 셀룰러"
+msgstr "셀룰러 종량제 네트워크"
 
 #: openpilot/selfdrive/ui/layouts/settings/device.py
 #: openpilot/selfdrive/ui/sunnypilot/layouts/settings/device.py
@@ -345,31 +344,31 @@ msgstr "언어 변경"
 
 #: openpilot/selfdrive/ui/layouts/settings/toggles.py
 msgid "Changing this setting will restart sunnypilot if the car is powered on."
-msgstr ""
+msgstr "차량 시동이 켜져 있을 때 이 설정을 변경하면 sunnypilot이 다시 시작됩니다."
 
 #: openpilot/selfdrive/ui/sunnypilot/layouts/settings/steering_sub_layouts/mads_settings.py
 msgid "Choose how Automatic Lane Centering (ALC) behaves after the brake pedal is manually pressed in sunnypilot."
-msgstr ""
+msgstr "sunnypilot에서 운전자가 브레이크 페달을 밟은 뒤 자동 차선 중앙 유지(ALC)를 어떻게 작동시킬지 선택합니다."
 
 #: openpilot/system/ui/sunnypilot/widgets/sunnylink_pairing_dialog.py
 msgid "Choose your sponsorship tier and confirm your support"
-msgstr ""
+msgstr "후원 등급을 선택하고 후원을 확정하세요"
 
 #: openpilot/selfdrive/ui/sunnypilot/layouts/settings/models.py
 msgid "Clear Cache"
-msgstr "캐시 정리"
+msgstr "캐시 지우기"
 
 #: openpilot/selfdrive/ui/sunnypilot/layouts/settings/models.py
 msgid "Clear Model Cache"
-msgstr "모델 캐시 정리"
+msgstr "모델 캐시 지우기"
 
 #: openpilot/selfdrive/ui/widgets/pairing_dialog.py
 msgid "Click \"add new device\" and scan the QR code on the right"
-msgstr "\"add new device\"를 눌러 오른쪽의 QR 코드를 스캔하세요"
+msgstr "'add new device'를 누른 다음 오른쪽에 있는 QR 코드를 스캔하세요"
 
 #: openpilot/selfdrive/ui/sunnypilot/layouts/settings/sunnylink.py
 msgid "Click the Sponsor button for more details"
-msgstr ""
+msgstr "자세한 내용은 '후원' 버튼을 눌러 확인하세요"
 
 #: openpilot/selfdrive/ui/widgets/offroad_alerts.py
 msgid "Close"
@@ -377,36 +376,36 @@ msgstr "닫기"
 
 #: openpilot/selfdrive/ui/sunnypilot/layouts/settings/vehicle/platform_selector.py
 msgid "Colors represent vehicle fingerprint status:"
-msgstr ""
+msgstr "색상은 차종 인식 상태를 나타냅니다:"
 
 #: openpilot/selfdrive/ui/sunnypilot/layouts/settings/cruise_sub_layouts/speed_limit_policy.py
 msgid "Combined"
-msgstr ""
+msgstr "통합"
 
 #: openpilot/selfdrive/ui/sunnypilot/layouts/settings/cruise_sub_layouts/speed_limit_policy.py
 msgid "Combined: Use combined Speed Limit data from Car & OpenStreetMaps"
-msgstr ""
+msgstr "통합: 차량과 OpenStreetMap의 속도 제한 정보를 함께 사용합니다."
 
 #: openpilot/selfdrive/ui/sunnypilot/layouts/settings/device.py
 #: openpilot/selfdrive/ui/sunnypilot/layouts/settings/vehicle/platform_selector.py
 msgid "Confirm"
-msgstr ""
+msgstr "확인"
 
 #: openpilot/selfdrive/ui/sunnypilot/layouts/settings/device.py
 msgid "Controls state of the device after boot/sleep."
-msgstr ""
+msgstr "장치가 부팅되거나 절전 모드에서 깨어난 후의 상태를 설정합니다."
 
 #: openpilot/selfdrive/ui/sunnypilot/layouts/settings/vehicle/brands/tesla.py
 msgid "Cooperative Steering (Beta)"
-msgstr ""
+msgstr "협조 조향 (베타)"
 
 #: openpilot/selfdrive/ui/sunnypilot/layouts/settings/osm.py
 msgid "Country"
-msgstr ""
+msgstr "국가"
 
 #: openpilot/selfdrive/ui/sunnypilot/layouts/settings/settings.py
 msgid "Cruise"
-msgstr ""
+msgstr "크루즈"
 
 #: openpilot/selfdrive/ui/layouts/settings/software.py
 msgid "Current Version"
@@ -414,27 +413,27 @@ msgstr "현재 버전"
 
 #: openpilot/selfdrive/ui/sunnypilot/layouts/settings/cruise.py
 msgid "Custom ACC Speed Increments"
-msgstr ""
+msgstr "ACC 속도 조절 단위 사용자 지정"
 
 #: openpilot/selfdrive/ui/sunnypilot/layouts/settings/vehicle/brands/hyundai.py
 msgid "Custom Longitudinal Tuning"
-msgstr ""
+msgstr "가감속 튜닝 사용자 지정"
 
 #: openpilot/selfdrive/ui/sunnypilot/layouts/settings/steering.py
 msgid "Customize Lane Change"
-msgstr ""
+msgstr "차선 변경 사용자 지정"
 
 #: openpilot/selfdrive/ui/sunnypilot/layouts/settings/steering.py
 msgid "Customize MADS"
-msgstr ""
+msgstr "MADS 사용자 지정"
 
 #: openpilot/selfdrive/ui/sunnypilot/layouts/settings/cruise_sub_layouts/speed_limit_settings.py
 msgid "Customize Source"
-msgstr ""
+msgstr "정보 출처 사용자 지정"
 
 #: openpilot/selfdrive/ui/sunnypilot/layouts/settings/steering.py
 msgid "Customize Torque Params"
-msgstr ""
+msgstr "토크 설정값 사용자 지정"
 
 #: openpilot/selfdrive/ui/sunnypilot/layouts/settings/osm.py
 msgid "DELETE"
@@ -442,7 +441,7 @@ msgstr "삭제"
 
 #: openpilot/selfdrive/ui/sunnypilot/layouts/sidebar.py
 msgid "DISABLED"
-msgstr ""
+msgstr "비활성"
 
 #: openpilot/selfdrive/ui/layouts/settings/software.py
 msgid "DOWNLOAD"
@@ -468,11 +467,11 @@ msgstr "기본값"
 
 #: openpilot/selfdrive/ui/sunnypilot/layouts/settings/device.py
 msgid "Default: Device will boot/wake-up normally & will be ready to engage."
-msgstr ""
+msgstr "기본값: 장치가 평소처럼 부팅되거나 절전 모드에서 깨어나며, 바로 작동할 수 있는 상태가 됩니다."
 
 #: openpilot/selfdrive/ui/sunnypilot/layouts/settings/steering.py
 msgid "Delay before lateral control resumes after the turn signal ends."
-msgstr ""
+msgstr "방향지시등이 꺼진 뒤 조향 제어가 다시 시작되기까지의 지연 시간입니다."
 
 #: openpilot/selfdrive/ui/layouts/settings/settings.py
 #: openpilot/selfdrive/ui/sunnypilot/layouts/settings/settings.py
@@ -490,17 +489,19 @@ msgstr "장치"
 
 #: openpilot/selfdrive/ui/mici/layouts/settings/device/device_layout.py
 msgid "Device must be registered with the comma.ai backend to pair."
-msgstr ""
+msgstr "페어링하려면 장치가 comma.ai 서버에 등록되어 있어야 합니다."
 
 #: openpilot/selfdrive/ui/sunnypilot/layouts/settings/device.py
 msgid ""
 "Device will automatically shutdown after set time once the engine is turned off.\n"
 "(30h is the default)"
 msgstr ""
+"시동을 끄고 설정한 시간이 지나면 장치가 자동으로 꺼집니다.\n"
+"(기본값은 30시간입니다)"
 
 #: openpilot/selfdrive/ui/sunnypilot/layouts/onboarding.py
 msgid "Disable"
-msgstr ""
+msgstr "비활성화"
 
 #: openpilot/selfdrive/ui/sunnypilot/layouts/settings/software.py
 msgid "Disable Updates"
@@ -508,35 +509,35 @@ msgstr "업데이트 비활성화"
 
 #: openpilot/selfdrive/ui/sunnypilot/layouts/settings/cruise.py
 msgid "Disable the sunnypilot Longitudinal Control (alpha) toggle to allow Intelligent Cruise Button Management."
-msgstr ""
+msgstr "지능형 크루즈 버튼 관리를 사용하려면 'sunnypilot 가감속 제어 (알파)' 토글을 끄세요."
 
 #: openpilot/selfdrive/ui/sunnypilot/layouts/settings/steering_sub_layouts/mads_settings.py
 msgid "Disengage"
-msgstr ""
+msgstr "작동 해제"
 
 #: openpilot/selfdrive/ui/layouts/settings/toggles.py
 msgid "Disengage on Accelerator Pedal"
-msgstr "가속 페달로 해제"
+msgstr "가속 페달 조작 시 작동 해제"
 
 #: openpilot/selfdrive/ui/sunnypilot/layouts/settings/device.py
 msgid "Disengage to Enter Always Offroad Mode"
-msgstr ""
+msgstr "상시 비주행 모드로 전환하려면 먼저 작동을 해제하세요"
 
 #: openpilot/selfdrive/ui/layouts/settings/device.py
 msgid "Disengage to Power Off"
-msgstr "해제 후 전원 끄기"
+msgstr "전원을 끄려면 먼저 작동을 해제하세요"
 
 #: openpilot/selfdrive/ui/layouts/settings/device.py
 msgid "Disengage to Reboot"
-msgstr "해제 후 재시작"
+msgstr "재부팅하려면 먼저 작동을 해제하세요"
 
 #: openpilot/selfdrive/ui/layouts/settings/device.py
 msgid "Disengage to Reset Calibration"
-msgstr "해제 후 캘리브레이션 재설정"
+msgstr "보정값을 초기화하려면 먼저 작동을 해제하세요"
 
 #: openpilot/selfdrive/ui/sunnypilot/layouts/settings/steering_sub_layouts/mads_settings.py
 msgid "Disengage: ALC will disengage when the brake pedal is pressed."
-msgstr ""
+msgstr "작동 해제: 브레이크 페달을 밟으면 ALC가 해제됩니다."
 
 #: openpilot/selfdrive/ui/sunnypilot/layouts/settings/settings.py
 msgid "Display"
@@ -544,19 +545,19 @@ msgstr "화면"
 
 #: openpilot/selfdrive/ui/sunnypilot/layouts/settings/visuals.py
 msgid "Display Metrics Below Chevron"
-msgstr ""
+msgstr "선행 차량 마커 아래에 수치 표시"
 
 #: openpilot/selfdrive/ui/sunnypilot/layouts/settings/visuals.py
 msgid "Display Road Name"
-msgstr ""
+msgstr "도로명 표시"
 
 #: openpilot/selfdrive/ui/sunnypilot/layouts/settings/visuals.py
 msgid "Display Turn Signals"
-msgstr ""
+msgstr "방향지시등 표시"
 
 #: openpilot/selfdrive/ui/sunnypilot/layouts/settings/visuals.py
 msgid "Display real-time parameters and metrics from various sources."
-msgstr ""
+msgstr "여러 출처에서 가져온 실시간 파라미터와 수치를 화면에 표시합니다."
 
 #: openpilot/selfdrive/ui/layouts/settings/toggles.py
 msgid "Display speed in km/h instead of mph."
@@ -564,23 +565,23 @@ msgstr "속도를 mph 대신 km/h로 표시합니다."
 
 #: openpilot/selfdrive/ui/sunnypilot/layouts/settings/visuals.py
 msgid "Display steering arc on the driving screen when lateral control is enabled."
-msgstr ""
+msgstr "조향 제어가 활성화되어 있을 때 주행 화면에 조향 아크를 표시합니다."
 
 #: openpilot/selfdrive/ui/sunnypilot/layouts/settings/visuals.py
 msgid "Distance"
-msgstr ""
+msgstr "거리"
 
 #: openpilot/selfdrive/ui/mici/layouts/settings/firehose.py
 msgid "Do all of my segments get pulled in Firehose Mode?"
-msgstr ""
+msgstr "Firehose 모드에서는 모든 세그먼트가 수집되나요?"
 
 #: openpilot/selfdrive/ui/mici/layouts/settings/firehose.py
 msgid "Does it matter how or where I drive?"
-msgstr ""
+msgstr "어떻게, 어디서 운전하는지도 영향이 있나요?"
 
 #: openpilot/selfdrive/ui/mici/layouts/settings/firehose.py
 msgid "Does it matter which software I run?"
-msgstr ""
+msgstr "어떤 소프트웨어를 쓰는지도 영향이 있나요?"
 
 #: openpilot/selfdrive/ui/layouts/settings/device.py
 #: openpilot/selfdrive/ui/sunnypilot/layouts/settings/device.py
@@ -595,7 +596,7 @@ msgstr "다운로드"
 
 #: openpilot/selfdrive/ui/sunnypilot/layouts/settings/osm.py
 msgid "Downloaded Maps"
-msgstr "지도 다운로드됨"
+msgstr "다운로드한 지도"
 
 #: openpilot/selfdrive/ui/sunnypilot/layouts/settings/osm.py
 msgid "Downloading Map"
@@ -615,7 +616,7 @@ msgstr "운전자 카메라 미리보기"
 
 #: openpilot/selfdrive/ui/sunnypilot/layouts/settings/trips.py
 msgid "Drives"
-msgstr ""
+msgstr "주행 횟수"
 
 #: openpilot/selfdrive/ui/sunnypilot/layouts/settings/vehicle/brands/hyundai.py
 msgid "Dynamic"
@@ -636,30 +637,30 @@ msgstr "ETH"
 
 #: openpilot/system/ui/sunnypilot/widgets/sunnylink_pairing_dialog.py
 msgid "Early Access: Become a sunnypilot Sponsor"
-msgstr ""
+msgstr "얼리 액세스: sunnypilot을 후원하세요"
 
 #: openpilot/selfdrive/ui/layouts/settings/developer.py
 #: openpilot/selfdrive/ui/sunnypilot/layouts/onboarding.py
 #: openpilot/selfdrive/ui/sunnypilot/layouts/settings/vehicle/brands/toyota.py
 msgid "Enable"
-msgstr "사용"
+msgstr "활성화"
 
 #: openpilot/selfdrive/ui/sunnypilot/layouts/settings/vehicle/brands/tesla.py
 msgid "Enable \"Always Offroad\" in Device panel, or turn vehicle off to change."
-msgstr ""
+msgstr "변경하려면 '장치' 메뉴에서 '상시 비주행'을 켜거나 차량 시동을 끄세요."
 
 #: openpilot/selfdrive/ui/sunnypilot/layouts/settings/vehicle/brands/subaru.py
 #: openpilot/selfdrive/ui/sunnypilot/layouts/settings/vehicle/brands/tesla.py
 msgid "Enable \"Always Offroad\" in Device panel, or turn vehicle off to toggle."
-msgstr ""
+msgstr "이 설정을 바꾸려면 '장치' 메뉴에서 '상시 비주행'을 켜거나 차량 시동을 끄세요."
 
 #: openpilot/selfdrive/ui/layouts/settings/developer.py
 msgid "Enable ADB"
-msgstr "ADB 사용"
+msgstr "ADB 활성화"
 
 #: openpilot/selfdrive/ui/sunnypilot/layouts/settings/device.py
 msgid "Enable Always Offroad"
-msgstr "항상 오프로드 활성화"
+msgstr "상시 비주행 활성화"
 
 #: openpilot/selfdrive/ui/sunnypilot/layouts/settings/steering_sub_layouts/torque_settings.py
 msgid "Enable Custom Tuning"
@@ -667,35 +668,35 @@ msgstr "사용자 지정 튜닝 활성화"
 
 #: openpilot/selfdrive/ui/layouts/settings/toggles.py
 msgid "Enable Lane Departure Warnings"
-msgstr "차선 이탈 경고 사용"
+msgstr "차선 이탈 경고 활성화"
 
 #: openpilot/system/ui/widgets/network.py
 msgid "Enable Roaming"
-msgstr "로밍 사용"
+msgstr "로밍 활성화"
 
 #: openpilot/selfdrive/ui/layouts/settings/developer.py
 msgid "Enable SSH"
-msgstr "SSH 사용"
+msgstr "SSH 활성화"
 
 #: openpilot/selfdrive/ui/sunnypilot/layouts/settings/visuals.py
 msgid "Enable Standstill Timer"
-msgstr ""
+msgstr "정차 타이머 활성화"
 
 #: openpilot/selfdrive/ui/sunnypilot/layouts/settings/visuals.py
 msgid "Enable Tesla Rainbow Mode"
-msgstr "테슬라 무지개 모드 활성화"
+msgstr "테슬라 레인보우 모드 활성화"
 
 #: openpilot/system/ui/widgets/network.py
 msgid "Enable Tethering"
-msgstr "테더링 사용"
+msgstr "테더링 활성화"
 
 #: openpilot/selfdrive/ui/sunnypilot/layouts/settings/cruise.py
 msgid "Enable custom Short & Long press increments for cruise speed increase/decrease."
-msgstr ""
+msgstr "크루즈 속도를 올리거나 내릴 때, 버튼을 짧게 누를 때와 길게 누를 때의 조절 단위를 사용자 지정할 수 있습니다."
 
 #: openpilot/selfdrive/ui/layouts/settings/toggles.py
 msgid "Enable driver monitoring even when sunnypilot is not engaged."
-msgstr ""
+msgstr "sunnypilot이 작동하지 않을 때도 운전자 모니터링을 사용합니다."
 
 #: openpilot/selfdrive/ui/sunnypilot/layouts/settings/sunnylink.py
 msgid "Enable sunnylink"
@@ -703,39 +704,39 @@ msgstr "sunnylink 활성화"
 
 #: openpilot/selfdrive/ui/sunnypilot/layouts/settings/sunnylink.py
 msgid "Enable sunnylink uploader (infrastructure test)"
-msgstr ""
+msgstr "sunnylink 업로더 활성화 (인프라 테스트)"
 
 #: openpilot/selfdrive/ui/sunnypilot/layouts/settings/sunnylink.py
 msgid "Enable sunnylink uploader to allow sunnypilot to upload your driving data to sunnypilot servers. "
-msgstr ""
+msgstr "sunnylink 업로더를 활성화하면 sunnypilot이 주행 데이터를 sunnypilot 서버에 업로드할 수 있습니다. "
 
 #: openpilot/selfdrive/ui/layouts/settings/toggles.py
 msgid "Enable sunnypilot"
-msgstr ""
+msgstr "sunnypilot 활성화"
 
 #: openpilot/selfdrive/ui/sunnypilot/layouts/settings/steering.py
 msgid "Enable this to enforce sunnypilot to steer with Torque lateral control."
-msgstr ""
+msgstr "이 옵션을 켜면 sunnypilot이 토크 방식의 조향 제어를 강제로 사용합니다."
 
 #: openpilot/selfdrive/ui/sunnypilot/layouts/settings/developer.py
 msgid "Enables or disables the GitHub runner service."
-msgstr ""
+msgstr "GitHub runner 서비스를 켜거나 끕니다."
 
 #: openpilot/selfdrive/ui/sunnypilot/layouts/settings/vehicle/brands/toyota.py
 msgid "Enforce Factory Longitudinal Control"
-msgstr ""
+msgstr "순정 가감속 제어 강제 사용"
 
 #: openpilot/selfdrive/ui/sunnypilot/layouts/settings/steering.py
 msgid "Enforce Torque Lateral Control"
-msgstr ""
+msgstr "토크 조향 제어 강제 사용"
 
 #: openpilot/selfdrive/ui/sunnypilot/layouts/settings/steering_sub_layouts/mads_settings.py
 msgid "Engage lateral and longitudinal control with cruise control engagement."
-msgstr ""
+msgstr "크루즈 컨트롤을 켜면 조향 제어와 가감속 제어가 함께 작동합니다."
 
 #: openpilot/selfdrive/ui/mici/layouts/settings/network/esim_ui.py
 msgid "Ensure you're connected to the internet and try again."
-msgstr ""
+msgstr "인터넷 연결을 확인한 뒤 다시 시도해 주세요."
 
 #: openpilot/system/ui/widgets/network.py
 msgid "Enter APN"
@@ -747,23 +748,23 @@ msgstr "SSID 입력"
 
 #: openpilot/selfdrive/ui/sunnypilot/layouts/settings/vehicle/platform_selector.py
 msgid "Enter model year (e.g., 2021) and model (Toyota Corolla):"
-msgstr ""
+msgstr "연식(예: 2021)과 차종(예: Toyota Corolla)을 입력하세요:"
 
 #: openpilot/system/ui/widgets/network.py
 msgid "Enter new tethering password"
-msgstr "새 테더링 비밀번호 입력"
+msgstr "새 테더링 비밀번호를 입력하세요"
 
 #: openpilot/system/ui/widgets/network.py
 msgid "Enter password"
-msgstr "비밀번호 입력"
+msgstr "비밀번호를 입력하세요"
 
 #: openpilot/system/ui/sunnypilot/widgets/tree_dialog.py
 msgid "Enter search query"
-msgstr ""
+msgstr "검색어를 입력하세요"
 
 #: openpilot/selfdrive/ui/widgets/ssh_key.py
 msgid "Enter your GitHub username"
-msgstr "GitHub 사용자 이름 입력"
+msgstr "GitHub 사용자 이름을 입력하세요"
 
 #: openpilot/system/ui/widgets/list_view.py
 msgid "Error"
@@ -771,28 +772,28 @@ msgstr "오류"
 
 #: openpilot/selfdrive/ui/sunnypilot/layouts/settings/developer.py
 msgid "Error Log"
-msgstr ""
+msgstr "오류 로그"
 
 #: openpilot/selfdrive/ui/sunnypilot/layouts/settings/osm.py
 msgid "Error: Invalid download. Retry."
-msgstr ""
+msgstr "오류: 다운로드한 파일이 올바르지 않습니다. 다시 시도해 주세요."
 
 #: openpilot/selfdrive/ui/sunnypilot/layouts/settings/device.py
 msgid "Exit Always Offroad"
-msgstr ""
+msgstr "상시 비주행 해제"
 
 #: openpilot/selfdrive/ui/sunnypilot/layouts/settings/vehicle/brands/subaru.py
 msgid "Experimental feature to enable auto-resume during stop-and-go for certain supported Subaru platforms."
-msgstr ""
+msgstr "일부 지원되는 스바루 플랫폼에서 정체 구간에 정차한 뒤 자동으로 다시 출발하도록 하는 실험적 기능입니다."
 
 #: openpilot/selfdrive/ui/sunnypilot/layouts/sidebar.py
 msgid "FAULT"
-msgstr ""
+msgstr "결함"
 
 #: openpilot/selfdrive/ui/sunnypilot/layouts/settings/models.py
 #: openpilot/selfdrive/ui/sunnypilot/layouts/settings/osm.py
 msgid "FETCHING..."
-msgstr ""
+msgstr "불러오는 중..."
 
 #: openpilot/system/ui/widgets/network.py
 msgid "FORGETTING..."
@@ -800,11 +801,11 @@ msgstr "삭제 중..."
 
 #: openpilot/selfdrive/ui/mici/layouts/settings/software.py
 msgid "Failed to get available branches. Ensure you're connected to the internet and try again."
-msgstr ""
+msgstr "사용 가능한 브랜치 목록을 불러오지 못했습니다. 인터넷 연결을 확인한 뒤 다시 시도해 주세요."
 
 #: openpilot/selfdrive/ui/sunnypilot/layouts/settings/vehicle/platform_selector.py
 msgid "Fingerprinted automatically"
-msgstr ""
+msgstr "차종 자동 인식됨"
 
 #: openpilot/selfdrive/ui/widgets/setup.py
 msgid "Finish Setup"
@@ -813,37 +814,37 @@ msgstr "설정 완료"
 #: openpilot/selfdrive/ui/layouts/settings/settings.py
 #: openpilot/selfdrive/ui/sunnypilot/layouts/settings/settings.py
 msgid "Firehose"
-msgstr "파이어호스"
+msgstr "Firehose"
 
 #: openpilot/selfdrive/ui/layouts/settings/firehose.py
 #: openpilot/selfdrive/ui/mici/layouts/settings/firehose.py
 #: openpilot/selfdrive/ui/widgets/setup.py
 msgid "Firehose Mode"
-msgstr "파이어호스 모드"
+msgstr "Firehose 모드"
 
 #: openpilot/selfdrive/ui/sunnypilot/layouts/settings/cruise_sub_layouts/speed_limit_settings.py
 msgid "Fixed"
-msgstr ""
+msgstr "고정"
 
 #: openpilot/selfdrive/ui/sunnypilot/layouts/settings/cruise_sub_layouts/speed_limit_settings.py
 msgid "Fixed: Adds a fixed offset [Speed Limit + Offset]"
-msgstr ""
+msgstr "고정: 일정한 값을 더합니다 [제한 속도 + 오프셋]"
 
 #: openpilot/system/ui/sunnypilot/widgets/sunnylink_pairing_dialog.py
 msgid "Follow the prompts to complete the pairing process"
-msgstr ""
+msgstr "화면의 안내에 따라 페어링을 완료하세요"
 
 #: openpilot/selfdrive/ui/layouts/settings/toggles.py
 msgid "Following Distance"
-msgstr ""
+msgstr "차간 거리"
 
 #: openpilot/selfdrive/ui/sunnypilot/layouts/settings/visuals.py
 msgid "For applicable vehicles, always display the true vehicle current speed from wheel speed sensors."
-msgstr ""
+msgstr "지원되는 차량에서는 휠 속도 센서로 측정한 실제 차량 속도를 항상 표시합니다."
 
 #: openpilot/selfdrive/ui/sunnypilot/layouts/settings/sunnylink.py
 msgid "For secure backup, restore, and remote configuration"
-msgstr ""
+msgstr "안전한 백업, 복원, 원격 설정을 위해"
 
 #: openpilot/system/ui/widgets/network.py
 msgid "Forget"
@@ -851,15 +852,15 @@ msgstr "삭제"
 
 #: openpilot/system/ui/widgets/network.py
 msgid "Forget Wi-Fi Network \"{}\"?"
-msgstr "Wi‑Fi 네트워크 \"{}\"를 삭제하시겠습니까?"
+msgstr "\"{}\" Wi-Fi 네트워크를 삭제하시겠습니까?"
 
 #: openpilot/selfdrive/ui/mici/layouts/settings/firehose.py
 msgid "Frequently Asked Questions"
-msgstr ""
+msgstr "자주 묻는 질문"
 
 #: openpilot/selfdrive/ui/sunnypilot/layouts/settings/steering_sub_layouts/torque_settings.py
 msgid "Friction"
-msgstr ""
+msgstr "마찰"
 
 #: openpilot/selfdrive/ui/layouts/sidebar.py
 msgid "GOOD"
@@ -867,11 +868,11 @@ msgstr "양호"
 
 #: openpilot/selfdrive/ui/sunnypilot/layouts/settings/models.py
 msgid "Getting the big model ready."
-msgstr ""
+msgstr "대형 모델을 준비하고 있습니다."
 
 #: openpilot/selfdrive/ui/sunnypilot/layouts/settings/developer.py
 msgid "GitHub Runner Service"
-msgstr ""
+msgstr "GitHub runner 서비스"
 
 #: openpilot/selfdrive/ui/widgets/pairing_dialog.py
 msgid "Go to https://connect.comma.ai on your phone"
@@ -879,7 +880,7 @@ msgstr "휴대폰에서 https://connect.comma.ai 에 접속하세요"
 
 #: openpilot/selfdrive/ui/sunnypilot/layouts/settings/visuals.py
 msgid "Green Traffic Light Alert (Beta)"
-msgstr ""
+msgstr "녹색 신호 알림 (베타)"
 
 #: openpilot/selfdrive/ui/layouts/sidebar.py
 msgid "HIGH"
@@ -891,19 +892,19 @@ msgstr "숨겨진 네트워크"
 
 #: openpilot/selfdrive/ui/sunnypilot/layouts/settings/trips.py
 msgid "Hours"
-msgstr ""
+msgstr "시간"
 
 #: openpilot/selfdrive/ui/sunnypilot/layouts/settings/display.py
 msgid "How long the screen saver runs before the screen turns off."
-msgstr ""
+msgstr "화면이 꺼지기 전까지 화면 보호기가 켜져 있는 시간입니다."
 
 #: openpilot/selfdrive/ui/sunnypilot/layouts/ccnc_port_eol.py
 msgid "I understand"
-msgstr ""
+msgstr "이해했습니다"
 
 #: openpilot/selfdrive/ui/mici/layouts/settings/firehose.py
 msgid "INACTIVE: connect to an unmetered network"
-msgstr ""
+msgstr "비활성: 종량제가 아닌 네트워크에 연결하세요"
 
 #: openpilot/selfdrive/ui/layouts/settings/software.py
 msgid "INSTALL"
@@ -915,19 +916,19 @@ msgstr "IP 주소"
 
 #: openpilot/system/ui/sunnypilot/widgets/sunnylink_pairing_dialog.py
 msgid "If sponsorship status was not updated, please contact a moderator on the community forum at https://community.sunnypilot.ai"
-msgstr ""
+msgstr "후원 상태가 업데이트되지 않았다면 커뮤니티 포럼(https://community.sunnypilot.ai)의 운영진에게 문의해 주세요"
 
 #: openpilot/selfdrive/ui/sunnypilot/layouts/settings/cruise_sub_layouts/speed_limit_settings.py
 msgid "Info"
-msgstr ""
+msgstr "정보"
 
 #: openpilot/selfdrive/ui/sunnypilot/layouts/settings/cruise_sub_layouts/speed_limit_settings.py
 msgid "Information: Displays the current road's speed limit."
-msgstr ""
+msgstr "정보: 현재 도로의 제한 속도를 표시합니다."
 
 #: openpilot/selfdrive/ui/layouts/settings/toggles.py
 msgid "Initial Max Speed"
-msgstr ""
+msgstr "초기 최대 속도"
 
 #: openpilot/selfdrive/ui/layouts/settings/software.py
 msgid "Install Update"
@@ -935,19 +936,19 @@ msgstr "업데이트 설치"
 
 #: openpilot/selfdrive/ui/sunnypilot/layouts/settings/cruise.py
 msgid "Intelligent Cruise Button Management (ICBM) (Alpha)"
-msgstr ""
+msgstr "지능형 크루즈 버튼 관리 (ICBM) (알파)"
 
 #: openpilot/selfdrive/ui/sunnypilot/layouts/settings/cruise.py
 msgid "Intelligent Cruise Button Management is currently unavailable on this platform."
-msgstr ""
+msgstr "이 플랫폼에서는 현재 지능형 크루즈 버튼 관리를 사용할 수 없습니다."
 
 #: openpilot/selfdrive/ui/sunnypilot/layouts/settings/display.py
 msgid "Interactivity Timeout"
-msgstr ""
+msgstr "화면 자동 꺼짐 시간"
 
 #: openpilot/system/ui/sunnypilot/widgets/sunnylink_pairing_dialog.py
 msgid "Join our Community Forum at https://community.sunnypilot.ai and reach out to a moderator if you have issues"
-msgstr ""
+msgstr "커뮤니티 포럼(https://community.sunnypilot.ai)에 가입하시고, 문제가 있으면 운영진에게 문의해 주세요"
 
 #: openpilot/selfdrive/ui/layouts/settings/developer.py
 msgid "Joystick Debug Mode"
@@ -955,15 +956,15 @@ msgstr "조이스틱 디버그 모드"
 
 #: openpilot/selfdrive/ui/sunnypilot/layouts/settings/trips.py
 msgid "KM"
-msgstr ""
+msgstr "KM"
 
 #: openpilot/selfdrive/ui/mici/layouts/settings/initial_cruise_speed.py
 msgid "KPH"
-msgstr ""
+msgstr "KPH"
 
 #: openpilot/selfdrive/ui/widgets/ssh_key.py
 msgid "LOADING"
-msgstr "로딩 중"
+msgstr "불러오는 중"
 
 #: openpilot/selfdrive/ui/layouts/sidebar.py
 msgid "LTE"
@@ -971,47 +972,47 @@ msgstr "LTE"
 
 #: openpilot/selfdrive/ui/sunnypilot/layouts/settings/osm.py
 msgid "Last checked {}"
-msgstr ""
+msgstr "마지막 확인: {}"
 
 #: openpilot/selfdrive/ui/sunnypilot/layouts/settings/steering_sub_layouts/torque_settings.py
 msgid "Lateral Acceleration Factor"
-msgstr ""
+msgstr "횡가속도 계수"
 
 #: openpilot/selfdrive/ui/sunnypilot/layouts/settings/steering_sub_layouts/torque_settings.py
 msgid "Lateral Jerk Torque Controller"
-msgstr ""
+msgstr "조향 가속도 변화율 토크 컨트롤러"
 
 #: openpilot/selfdrive/ui/layouts/settings/developer.py
 msgid "Lateral Maneuver Mode"
-msgstr ""
+msgstr "조향 테스트 모드"
 
 #: openpilot/selfdrive/ui/sunnypilot/layouts/settings/visuals.py
 msgid "Lead Departure Alert (Beta)"
-msgstr ""
+msgstr "앞차 출발 알림 (베타)"
 
 #: openpilot/selfdrive/ui/sunnypilot/layouts/settings/steering_sub_layouts/torque_settings.py
 msgid "Less Restrict Settings for Self-Tune (Beta)"
-msgstr ""
+msgstr "자동 튜닝 제한 완화 (베타)"
 
 #: openpilot/selfdrive/ui/sunnypilot/layouts/settings/models.py
 msgid "Live Learning Steer Delay"
-msgstr ""
+msgstr "실시간 학습 조향 지연"
 
 #: openpilot/selfdrive/ui/sunnypilot/layouts/settings/models.py
 msgid "Live Steer Delay:"
-msgstr ""
+msgstr "실시간 조향 지연:"
 
 #: openpilot/selfdrive/ui/sunnypilot/layouts/settings/cruise.py
 msgid "Long Press Increment"
-msgstr ""
+msgstr "길게 누를 때 조절 단위"
 
 #: openpilot/selfdrive/ui/layouts/settings/developer.py
 msgid "Longitudinal Maneuver Mode"
-msgstr "롱컨 기동 모드"
+msgstr "가감속 테스트 모드"
 
 #: openpilot/selfdrive/ui/sunnypilot/layouts/settings/vehicle/brands/tesla.py
 msgid "MADS Screen Activation"
-msgstr ""
+msgstr "화면에서 MADS 활성화"
 
 #: openpilot/selfdrive/ui/mici/onroad/hud_renderer.py
 #: openpilot/selfdrive/ui/onroad/hud_renderer.py
@@ -1021,77 +1022,77 @@ msgstr "최대"
 
 #: openpilot/selfdrive/ui/mici/layouts/settings/initial_cruise_speed.py
 msgid "MPH"
-msgstr ""
+msgstr "MPH"
 
 #: openpilot/selfdrive/ui/sunnypilot/layouts/settings/steering_sub_layouts/torque_settings.py
 msgid "Manual Real-Time Tuning"
-msgstr ""
+msgstr "수동 실시간 튜닝"
 
 #: openpilot/selfdrive/ui/sunnypilot/layouts/settings/vehicle/platform_selector.py
 msgid "Manually selected fingerprint"
-msgstr ""
+msgstr "수동으로 선택한 차종"
 
 #: openpilot/selfdrive/ui/sunnypilot/layouts/settings/cruise_sub_layouts/speed_limit_policy.py
 msgid "Map First"
-msgstr ""
+msgstr "지도 우선"
 
 #: openpilot/selfdrive/ui/sunnypilot/layouts/settings/cruise_sub_layouts/speed_limit_policy.py
 msgid "Map First: Use Speed Limit data from OpenStreetMaps if available, else use from Car"
-msgstr ""
+msgstr "지도 우선: OpenStreetMap의 속도 제한 정보를 사용하고, 없으면 차량에서 제공하는 정보를 사용합니다."
 
 #: openpilot/selfdrive/ui/sunnypilot/layouts/settings/cruise_sub_layouts/speed_limit_policy.py
 msgid "Map Only"
-msgstr ""
+msgstr "지도만"
 
 #: openpilot/selfdrive/ui/sunnypilot/layouts/settings/cruise_sub_layouts/speed_limit_policy.py
 msgid "Map Only: Use Speed Limit data only from OpenStreetMaps"
-msgstr ""
+msgstr "지도만: OpenStreetMap의 속도 제한 정보만 사용합니다."
 
 #: openpilot/selfdrive/ui/sunnypilot/layouts/settings/osm.py
 msgid "Mapd Version"
-msgstr ""
+msgstr "Mapd 버전"
 
 #: openpilot/selfdrive/ui/sunnypilot/layouts/settings/device.py
 msgid "Max Time Offroad"
-msgstr ""
+msgstr "최대 비주행 시간"
 
 #: openpilot/selfdrive/ui/widgets/setup.py
 msgid "Maximize your training data uploads to improve openpilot's driving models."
-msgstr "학습 데이터 업로드를 최대화하여 openpilot의 주행 모델을 개선하세요."
+msgstr "학습 데이터 업로드를 최대로 늘려 openpilot의 주행 모델 개선에 기여하세요."
 
 #: openpilot/selfdrive/ui/sunnypilot/layouts/settings/trips.py
 msgid "Miles"
-msgstr ""
+msgstr "마일"
 
 #: openpilot/selfdrive/ui/sunnypilot/layouts/settings/steering.py
 msgid "Minimum Speed to Pause Lateral Control"
-msgstr ""
+msgstr "조향 제어 일시 정지 기준 속도"
 
 #: openpilot/selfdrive/ui/sunnypilot/layouts/settings/models.py
 msgid "Model Status"
-msgstr ""
+msgstr "모델 상태"
 
 #: openpilot/selfdrive/ui/sunnypilot/layouts/settings/settings.py
 msgid "Models"
-msgstr ""
+msgstr "모델"
 
 #: openpilot/selfdrive/ui/sunnypilot/layouts/settings/steering.py
 msgid "Modular Assistive Driving System (MADS)"
-msgstr ""
+msgstr "모듈형 운전 보조 시스템 (MADS)"
 
 #: openpilot/selfdrive/ui/layouts/settings/device.py
 #: openpilot/selfdrive/ui/sunnypilot/layouts/settings/device.py
 #: openpilot/selfdrive/ui/sunnypilot/layouts/settings/sunnylink.py
 msgid "N/A"
-msgstr "해당 없음"
+msgstr "N/A"
 
 #: openpilot/selfdrive/ui/layouts/sidebar.py
 msgid "NO"
-msgstr "아니오"
+msgstr "판다"
 
 #: openpilot/selfdrive/ui/sunnypilot/onroad/speed_limit.py
 msgid "Near"
-msgstr "근처"
+msgstr "가까움"
 
 #: openpilot/selfdrive/ui/layouts/settings/settings.py
 #: openpilot/selfdrive/ui/sunnypilot/layouts/settings/settings.py
@@ -1100,24 +1101,24 @@ msgstr "네트워크"
 
 #: openpilot/selfdrive/ui/sunnypilot/layouts/settings/steering.py
 msgid "Neural Network Lateral Control (NNLC)"
-msgstr ""
+msgstr "신경망 조향 제어 (NNLC)"
 
 #: openpilot/selfdrive/ui/sunnypilot/layouts/settings/developer.py
 msgid "No"
-msgstr ""
+msgstr "아니요"
 
 #: openpilot/selfdrive/ui/widgets/ssh_key.py
 msgid "No SSH keys found for user '{}'"
-msgstr "사용자 '{}'의 SSH 키를 찾을 수 없습니다"
+msgstr "'{}' 사용자의 SSH 키를 찾을 수 없습니다"
 
 #: openpilot/selfdrive/ui/sunnypilot/layouts/settings/models.py
 #: openpilot/selfdrive/ui/sunnypilot/mici/layouts/models.py
 msgid "No models are available for this hardware yet. Connect to the internet and refresh the model list."
-msgstr ""
+msgstr "이 하드웨어에서 사용할 수 있는 모델이 아직 없습니다. 인터넷에 연결한 뒤 모델 목록을 새로 고쳐 주세요."
 
 #: openpilot/selfdrive/ui/sunnypilot/mici/layouts/models.py
 msgid "No models available"
-msgstr ""
+msgstr "사용 가능한 모델 없음"
 
 #: openpilot/selfdrive/ui/widgets/offroad_alerts.py
 msgid "No release notes available."
@@ -1125,63 +1126,63 @@ msgstr "릴리스 노트가 없습니다."
 
 #: openpilot/selfdrive/ui/sunnypilot/layouts/settings/vehicle/platform_selector.py
 msgid "No vehicle selected"
-msgstr ""
+msgstr "선택된 차량 없음"
 
 #: openpilot/selfdrive/ui/mici/layouts/settings/firehose.py
 msgid "No, we selectively pull a subset of your segments."
-msgstr ""
+msgstr "아니요, 세그먼트 중 일부만 선별해서 수집합니다."
 
 #: openpilot/selfdrive/ui/sunnypilot/layouts/settings/cruise_sub_layouts/speed_limit_settings.py
 msgid "None"
-msgstr ""
+msgstr "없음"
 
 #: openpilot/selfdrive/ui/sunnypilot/layouts/settings/cruise_sub_layouts/speed_limit_settings.py
 msgid "None: No Offset"
-msgstr ""
+msgstr "없음: 오프셋을 적용하지 않습니다"
 
 #: openpilot/selfdrive/ui/mici/layouts/settings/firehose.py
 msgid "Nope, just drive as you normally would."
-msgstr ""
+msgstr "아니요, 평소처럼 운전하시면 됩니다."
 
 #: openpilot/selfdrive/ui/sunnypilot/layouts/settings/sunnylink.py
 msgid "Not Paired"
-msgstr ""
+msgstr "페어링되지 않음"
 
 #: openpilot/selfdrive/ui/sunnypilot/layouts/settings/sunnylink.py
 msgid "Not Sponsor"
-msgstr ""
+msgstr "후원자 아님"
 
 #: openpilot/selfdrive/ui/sunnypilot/layouts/settings/vehicle/platform_selector.py
 msgid "Not fingerprinted or manually selected"
-msgstr ""
+msgstr "차종이 인식되지 않았고 수동으로 선택되지도 않음"
 
 #: openpilot/selfdrive/ui/sunnypilot/layouts/settings/sunnylink.py
 msgid "Not going to lie, it's sad to see you disabled sunnylink"
-msgstr ""
+msgstr "솔직히 sunnylink를 비활성화하셨다니 아쉽지만"
 
 #: openpilot/selfdrive/ui/sunnypilot/layouts/ccnc_port_eol.py
 msgid "Not now"
-msgstr ""
+msgstr "나중에"
 
 #: openpilot/selfdrive/ui/sunnypilot/layouts/settings/steering_sub_layouts/mads_settings.py
 msgid "Note: For vehicles without LFA/LKAS button, disabling this will prevent lateral control engagement."
-msgstr ""
+msgstr "참고: LFA/LKAS 버튼이 없는 차량에서 이 기능을 끄면 조향 제어를 작동시킬 수 없습니다."
 
 #: openpilot/selfdrive/ui/sunnypilot/layouts/settings/steering_sub_layouts/mads_settings.py
 msgid "Note: Once lateral control is engaged via UEM, it will remain engaged until it is manually disabled via the MADS button or car shut off."
-msgstr ""
+msgstr "참고: UEM으로 조향 제어가 작동되면 MADS 버튼으로 직접 끄거나 차량 시동을 끌 때까지 계속 작동합니다."
 
 #: openpilot/selfdrive/ui/sunnypilot/layouts/settings/vehicle/brands/tesla.py
 msgid "Note: Setting this to Off will reset your MADS settings to default."
-msgstr ""
+msgstr "참고: 이 설정을 끄면 MADS 설정이 기본값으로 초기화됩니다."
 
 #: openpilot/selfdrive/ui/sunnypilot/layouts/settings/steering_sub_layouts/lane_change_settings.py
 msgid "Nudge"
-msgstr ""
+msgstr "핸들 조작 필요"
 
 #: openpilot/selfdrive/ui/sunnypilot/layouts/settings/steering_sub_layouts/lane_change_settings.py
 msgid "Nudgeless"
-msgstr ""
+msgstr "핸들 조작 없음"
 
 #: openpilot/selfdrive/ui/layouts/sidebar.py
 #: openpilot/selfdrive/ui/sunnypilot/layouts/sidebar.py
@@ -1201,7 +1202,7 @@ msgstr "온라인"
 
 #: openpilot/selfdrive/ui/sunnypilot/layouts/settings/settings.py
 msgid "OSM"
-msgstr ""
+msgstr "OSM"
 
 #: openpilot/selfdrive/ui/sunnypilot/layouts/settings/cruise_sub_layouts/speed_limit_settings.py
 #: openpilot/selfdrive/ui/sunnypilot/layouts/settings/steering_sub_layouts/lane_change_settings.py
@@ -1213,35 +1214,35 @@ msgstr "끄기"
 
 #: openpilot/selfdrive/ui/sunnypilot/layouts/settings/cruise_sub_layouts/speed_limit_settings.py
 msgid "Off: Disables the Speed Limit functions."
-msgstr "끄기: 속도 제한 기능이 비활성화됩니다."
+msgstr "끄기: 속도 제한 기능을 사용하지 않습니다."
 
 #: openpilot/selfdrive/ui/sunnypilot/layouts/settings/steering_sub_layouts/torque_settings.py
 msgid "Offline Only"
-msgstr ""
+msgstr "오프라인 전용"
 
 #: openpilot/selfdrive/ui/sunnypilot/layouts/settings/device.py
 msgid "Offroad"
-msgstr ""
+msgstr "비주행"
 
 #: openpilot/selfdrive/ui/sunnypilot/layouts/settings/device.py
 msgid "Offroad: Device will be in Always Offroad mode after boot/wake-up."
-msgstr ""
+msgstr "비주행: 장치가 부팅되거나 절전 모드에서 깨어나면 상시 비주행 모드로 시작합니다."
 
 #: openpilot/selfdrive/ui/sunnypilot/layouts/settings/models.py
 msgid "Only available when vehicle is off, or always offroad mode is on"
-msgstr ""
+msgstr "차량 시동이 꺼져 있거나 상시 비주행 모드가 켜져 있을 때만 사용할 수 있습니다"
 
 #: openpilot/selfdrive/ui/sunnypilot/layouts/settings/display.py
 msgid "Onroad Brightness"
-msgstr ""
+msgstr "주행 중 화면 밝기"
 
 #: openpilot/selfdrive/ui/sunnypilot/layouts/settings/display.py
 msgid "Onroad Brightness Delay"
-msgstr ""
+msgstr "주행 중 화면 밝기 변경 지연 시간"
 
 #: openpilot/selfdrive/ui/sunnypilot/layouts/settings/device.py
 msgid "Onroad Uploads"
-msgstr ""
+msgstr "주행 중 업로드"
 
 #: openpilot/selfdrive/ui/widgets/setup.py
 msgid "Open"
@@ -1253,11 +1254,11 @@ msgstr "페어링"
 
 #: openpilot/selfdrive/ui/layouts/sidebar.py
 msgid "PANDA"
-msgstr "PANDA"
+msgstr "없음"
 
 #: openpilot/selfdrive/ui/sunnypilot/layouts/settings/trips.py
 msgid "PAST WEEK"
-msgstr "지난 주"
+msgstr "최근 1주"
 
 #: openpilot/selfdrive/ui/layouts/settings/device.py
 msgid "PREVIEW"
@@ -1265,7 +1266,7 @@ msgstr "미리보기"
 
 #: openpilot/selfdrive/ui/widgets/prime.py
 msgid "PRIME FEATURES:"
-msgstr "프라임 기능:"
+msgstr "comma prime 혜택:"
 
 #: openpilot/selfdrive/ui/layouts/settings/device.py
 msgid "Pair Device"
@@ -1273,7 +1274,7 @@ msgstr "장치 페어링"
 
 #: openpilot/selfdrive/ui/sunnypilot/layouts/settings/sunnylink.py
 msgid "Pair GitHub Account"
-msgstr "GitHub 계정 페어링"
+msgstr "GitHub 계정 연결"
 
 #: openpilot/selfdrive/ui/widgets/setup.py
 msgid "Pair device"
@@ -1281,68 +1282,68 @@ msgstr "장치 페어링"
 
 #: openpilot/system/ui/sunnypilot/widgets/sunnylink_pairing_dialog.py
 msgid "Pair your GitHub account"
-msgstr ""
+msgstr "GitHub 계정을 연결하세요"
 
 #: openpilot/selfdrive/ui/sunnypilot/layouts/settings/sunnylink.py
 msgid "Pair your GitHub account to grant your device sponsor benefits, including API access on sunnylink."
-msgstr ""
+msgstr "GitHub 계정을 연결하면 장치에 sunnylink API 이용을 포함한 후원자 혜택이 적용됩니다."
 
 #: openpilot/selfdrive/ui/widgets/pairing_dialog.py
 msgid "Pair your device to your comma account"
-msgstr "장치를 귀하의 comma 계정에 페어링하세요"
+msgstr "장치를 comma 계정에 페어링하세요"
 
 #: openpilot/selfdrive/ui/layouts/settings/device.py
 #: openpilot/selfdrive/ui/widgets/setup.py
 msgid "Pair your device with comma connect (connect.comma.ai) and claim your comma prime offer."
-msgstr "장치를 comma connect(connect.comma.ai)와 페어링하고 comma 프라임 혜택을 받으세요."
+msgstr "comma connect(connect.comma.ai)에서 장치를 페어링하고 comma prime 혜택을 받으세요."
 
 #: openpilot/selfdrive/ui/sunnypilot/layouts/settings/sunnylink.py
 msgid "Paired"
-msgstr ""
+msgstr "페어링됨"
 
 #: openpilot/selfdrive/ui/sunnypilot/layouts/settings/steering_sub_layouts/mads_settings.py
 msgid "Pause"
-msgstr ""
+msgstr "일시 정지"
 
 #: openpilot/selfdrive/ui/sunnypilot/layouts/settings/steering.py
 msgid "Pause Lateral Control with Blinker"
-msgstr ""
+msgstr "방향지시등 작동 시 조향 제어 일시 정지"
 
 #: openpilot/selfdrive/ui/sunnypilot/layouts/settings/steering.py
 msgid "Pause lateral control with blinker when traveling below the desired speed selected."
-msgstr ""
+msgstr "설정한 속도보다 느리게 달리는 중에 방향지시등을 켜면 조향 제어를 일시 정지합니다."
 
 #: openpilot/selfdrive/ui/sunnypilot/layouts/settings/steering_sub_layouts/mads_settings.py
 msgid "Pause: ALC will pause when the brake pedal is pressed."
-msgstr ""
+msgstr "일시 정지: 브레이크 페달을 밟으면 ALC가 일시 정지됩니다."
 
 #: openpilot/selfdrive/ui/sunnypilot/layouts/settings/cruise_sub_layouts/speed_limit_settings.py
 msgid "Percent: Adds a percent offset [Speed Limit + (Offset % Speed Limit)]"
-msgstr ""
+msgstr "퍼센트: 제한 속도의 일정 비율을 더합니다 [제한 속도 + (제한 속도의 오프셋 %)]"
 
 #: openpilot/selfdrive/ui/widgets/setup.py
 msgid "Please connect to Wi-Fi to complete initial pairing"
-msgstr "초기 페어링을 완료하려면 Wi‑Fi에 연결하세요"
+msgstr "처음 페어링을 완료하려면 Wi-Fi에 연결해 주세요"
 
 #: openpilot/selfdrive/ui/mici/layouts/settings/device/device_layout.py
 msgid "Please connect to Wi-Fi to complete initial pairing."
-msgstr ""
+msgstr "처음 페어링을 완료하려면 Wi-Fi에 연결해 주세요."
 
 #: openpilot/selfdrive/ui/mici/layouts/settings/software.py
 msgid "Please connect to Wi-Fi to update."
-msgstr ""
+msgstr "업데이트하려면 Wi-Fi에 연결해 주세요."
 
 #: openpilot/selfdrive/ui/sunnypilot/layouts/settings/software.py
 msgid "Please enable \"Always Offroad\" mode or turn off the vehicle to adjust these toggles."
-msgstr ""
+msgstr "이 토글들을 변경하려면 '상시 비주행 모드'를 켜거나 차량 시동을 꺼 주세요."
 
 #: openpilot/selfdrive/ui/sunnypilot/layouts/settings/sunnylink.py
 msgid "Please reboot and try again."
-msgstr ""
+msgstr "재부팅한 뒤 다시 시도해 주세요."
 
 #: openpilot/selfdrive/ui/sunnypilot/layouts/settings/steering.py
 msgid "Post-Blinker Delay"
-msgstr ""
+msgstr "방향지시등 해제 후 지연 시간"
 
 #: openpilot/selfdrive/ui/layouts/settings/device.py
 #: openpilot/selfdrive/ui/sunnypilot/layouts/settings/device.py
@@ -1351,19 +1352,19 @@ msgstr "전원 끄기"
 
 #: openpilot/selfdrive/ui/sunnypilot/layouts/settings/vehicle/brands/hyundai.py
 msgid "Predictive"
-msgstr ""
+msgstr "예측형"
 
 #: openpilot/system/ui/widgets/network.py
 msgid "Prevent large data uploads when on a metered Wi-Fi connection"
-msgstr "종량제 Wi‑Fi 연결 시 대용량 업로드 방지"
+msgstr "종량제 Wi-Fi에 연결되어 있을 때는 용량이 큰 데이터를 업로드하지 않습니다"
 
 #: openpilot/system/ui/widgets/network.py
 msgid "Prevent large data uploads when on a metered cellular connection"
-msgstr "종량제 셀룰러 연결 시 대용량 업로드 방지"
+msgstr "종량제 셀룰러에 연결되어 있을 때는 용량이 큰 데이터를 업로드하지 않습니다"
 
 #: openpilot/selfdrive/ui/layouts/settings/device.py
 msgid "Preview the driver facing camera to ensure that driver monitoring has good visibility. (vehicle must be off)"
-msgstr "운전자 모니터링의 가시성을 확인하기 위해 운전자 카메라를 미리 봅니다. (차량은 꺼져 있어야 합니다)"
+msgstr "운전자 모니터링이 잘 보이는지 확인하려면 운전자 카메라 화면을 미리 보세요. (차량 시동이 꺼져 있어야 합니다)"
 
 #: openpilot/selfdrive/ui/widgets/pairing_dialog.py
 msgid "QR Code Error"
@@ -1371,23 +1372,23 @@ msgstr "QR 코드 오류"
 
 #: openpilot/selfdrive/ui/sunnypilot/layouts/settings/developer.py
 msgid "Quickboot Mode"
-msgstr ""
+msgstr "빠른 부팅 모드"
 
 #: openpilot/selfdrive/ui/sunnypilot/layouts/settings/developer.py
 msgid "Quickboot mode requires updates to be disabled.<br>Enable 'Disable Updates' in the Software panel first."
-msgstr ""
+msgstr "빠른 부팅 모드를 사용하려면 업데이트를 비활성화해야 합니다.<br>먼저 '소프트웨어' 메뉴에서 '업데이트 비활성화'를 켜세요."
 
 #: openpilot/selfdrive/ui/sunnypilot/layouts/settings/device.py
 msgid "Quiet Mode"
-msgstr ""
+msgstr "무음 모드"
 
 #: openpilot/selfdrive/ui/sunnypilot/layouts/settings/models.py
 msgid "REFRESH"
-msgstr ""
+msgstr "새로 고침"
 
 #: openpilot/selfdrive/ui/sunnypilot/layouts/sidebar.py
 msgid "REGIST..."
-msgstr ""
+msgstr "등록 중..."
 
 #: openpilot/selfdrive/ui/sunnypilot/layouts/settings/vehicle/__init__.py
 #: openpilot/selfdrive/ui/widgets/ssh_key.py
@@ -1396,53 +1397,53 @@ msgstr "제거"
 
 #: openpilot/selfdrive/ui/layouts/settings/device.py
 msgid "RESET"
-msgstr "재설정"
+msgstr "초기화"
 
 #: openpilot/selfdrive/ui/layouts/settings/device.py
 msgid "REVIEW"
-msgstr "검토"
+msgstr "다시 보기"
 
 #: openpilot/system/ui/sunnypilot/widgets/sunnylink_pairing_dialog.py
 msgid "Re-enter the \"sunnylink\" panel to verify sponsorship status"
-msgstr ""
+msgstr "후원 상태를 확인하려면 'sunnylink' 메뉴에 다시 들어가세요"
 
 #: openpilot/selfdrive/ui/sunnypilot/layouts/settings/steering_sub_layouts/torque_settings.py
 msgid "Real-Time & Offline"
-msgstr ""
+msgstr "실시간 + 오프라인"
 
 #: openpilot/selfdrive/ui/sunnypilot/layouts/settings/visuals.py
 msgid "Real-time Acceleration Bar"
-msgstr ""
+msgstr "실시간 가속도 막대"
 
 #: openpilot/selfdrive/ui/layouts/settings/device.py
 #: openpilot/selfdrive/ui/sunnypilot/layouts/settings/device.py
 #: openpilot/selfdrive/ui/sunnypilot/layouts/settings/software.py
 msgid "Reboot"
-msgstr "재시작"
+msgstr "재부팅"
 
 #: openpilot/selfdrive/ui/onroad/alert_renderer.py
 msgid "Reboot Device"
-msgstr "장치 재시작"
+msgstr "장치 재부팅"
 
 #: openpilot/selfdrive/ui/widgets/offroad_alerts.py
 msgid "Reboot and Update"
-msgstr "재시작 및 업데이트"
+msgstr "재부팅 후 업데이트"
 
 #: openpilot/selfdrive/ui/layouts/settings/toggles.py
 msgid "Record and Upload Driver Camera"
-msgstr "운전자 카메라 기록 및 업로드"
+msgstr "운전자 카메라 녹화 및 업로드"
 
 #: openpilot/selfdrive/ui/layouts/settings/toggles.py
 msgid "Record and Upload Microphone Audio"
-msgstr "마이크 오디오 기록 및 업로드"
+msgstr "마이크 오디오 녹음 및 업로드"
 
 #: openpilot/selfdrive/ui/layouts/settings/toggles.py
 msgid "Record and store microphone audio while driving. The audio will be included in the dashcam video in comma connect."
-msgstr "주행 중 마이크 오디오를 기록하고 저장합니다. 오디오는 comma connect의 대시캠 영상에 포함됩니다."
+msgstr "주행 중 마이크 소리를 녹음해 저장합니다. 녹음된 소리는 comma connect의 블랙박스 영상에 함께 담깁니다."
 
 #: openpilot/selfdrive/ui/sunnypilot/layouts/settings/models.py
 msgid "Refresh Model List"
-msgstr ""
+msgstr "모델 목록 새로 고침"
 
 #: openpilot/selfdrive/ui/layouts/settings/device.py
 #: openpilot/selfdrive/ui/sunnypilot/layouts/settings/device.py
@@ -1451,19 +1452,19 @@ msgstr "규제 정보"
 
 #: openpilot/selfdrive/ui/layouts/settings/toggles.py
 msgid "Relaxed"
-msgstr "편안한"
+msgstr "여유"
 
 #: openpilot/selfdrive/ui/sunnypilot/layouts/settings/steering_sub_layouts/mads_settings.py
 msgid "Remain Active"
-msgstr ""
+msgstr "계속 작동"
 
 #: openpilot/selfdrive/ui/sunnypilot/layouts/settings/steering_sub_layouts/mads_settings.py
 msgid "Remain Active: ALC will remain active when the brake pedal is pressed."
-msgstr ""
+msgstr "계속 작동: 브레이크 페달을 밟아도 ALC가 계속 작동합니다."
 
 #: openpilot/selfdrive/ui/widgets/prime.py
 msgid "Remote access"
-msgstr "원격 액세스"
+msgstr "원격 접속"
 
 #: openpilot/selfdrive/ui/widgets/prime.py
 msgid "Remote snapshots"
@@ -1476,39 +1477,39 @@ msgstr "요청 시간이 초과되었습니다"
 #: openpilot/selfdrive/ui/layouts/settings/device.py
 #: openpilot/selfdrive/ui/sunnypilot/layouts/settings/device.py
 msgid "Reset"
-msgstr "재설정"
+msgstr "초기화"
 
 #: openpilot/selfdrive/ui/layouts/settings/device.py
 msgid "Reset Calibration"
-msgstr "캘리브레이션 재설정"
+msgstr "보정값 초기화"
 
 #: openpilot/selfdrive/ui/sunnypilot/layouts/settings/device.py
 msgid "Reset Settings"
-msgstr ""
+msgstr "설정 초기화"
 
 #: openpilot/selfdrive/ui/sunnypilot/layouts/settings/sunnylink.py
 msgid "Restore Failed"
-msgstr ""
+msgstr "복원 실패"
 
 #: openpilot/selfdrive/ui/sunnypilot/layouts/settings/sunnylink.py
 msgid "Restore Settings"
-msgstr ""
+msgstr "설정 복원"
 
 #: openpilot/selfdrive/ui/layouts/settings/device.py
 msgid "Review Training Guide"
-msgstr "학습 가이드 검토"
+msgstr "사용 안내 다시 보기"
 
 #: openpilot/selfdrive/ui/layouts/settings/device.py
 msgid "Review the rules, features, and limitations of sunnypilot"
-msgstr ""
+msgstr "sunnypilot의 사용 규칙과 기능, 한계를 다시 확인하세요"
 
 #: openpilot/selfdrive/ui/sunnypilot/layouts/settings/visuals.py
 msgid "Right"
-msgstr ""
+msgstr "오른쪽"
 
 #: openpilot/selfdrive/ui/sunnypilot/layouts/settings/visuals.py
 msgid "Right & Bottom"
-msgstr ""
+msgstr "오른쪽 + 아래쪽"
 
 #: openpilot/selfdrive/ui/layouts/settings/software.py
 #: openpilot/selfdrive/ui/sunnypilot/layouts/settings/models.py
@@ -1520,7 +1521,7 @@ msgstr "선택"
 
 #: openpilot/selfdrive/ui/sunnypilot/layouts/settings/sunnylink.py
 msgid "SPONSOR"
-msgstr ""
+msgstr "후원"
 
 #: openpilot/selfdrive/ui/layouts/settings/developer.py
 msgid "SSH Keys"
@@ -1528,7 +1529,7 @@ msgstr "SSH 키"
 
 #: openpilot/selfdrive/ui/sunnypilot/layouts/sidebar.py
 msgid "SUNNYLINK"
-msgstr ""
+msgstr "SUNNYLINK"
 
 #: openpilot/selfdrive/ui/sunnypilot/layouts/settings/network.py
 msgid "Scan"
@@ -1536,23 +1537,23 @@ msgstr "검색"
 
 #: openpilot/system/ui/sunnypilot/widgets/sunnylink_pairing_dialog.py
 msgid "Scan the QR code to login to your GitHub account"
-msgstr ""
+msgstr "QR 코드를 스캔해 GitHub 계정에 로그인하세요"
 
 #: openpilot/system/ui/sunnypilot/widgets/sunnylink_pairing_dialog.py
 msgid "Scan the QR code to visit sunnyhaibin's GitHub Sponsors page"
-msgstr ""
+msgstr "QR 코드를 스캔해 sunnyhaibin의 GitHub Sponsors 페이지로 이동하세요"
 
 #: openpilot/system/ui/widgets/network.py
 msgid "Scanning Wi-Fi networks..."
-msgstr "Wi‑Fi 네트워크 검색 중..."
+msgstr "Wi-Fi 네트워크 검색 중..."
 
 #: openpilot/selfdrive/ui/sunnypilot/layouts/settings/network.py
 msgid "Scanning..."
-msgstr "검색 중…"
+msgstr "검색 중..."
 
 #: openpilot/selfdrive/ui/sunnypilot/layouts/settings/display.py
 msgid "Screen Off"
-msgstr ""
+msgstr "화면 끄기"
 
 #: openpilot/selfdrive/ui/sunnypilot/layouts/settings/display.py
 msgid "Screen Saver"
@@ -1568,7 +1569,7 @@ msgstr "검색"
 
 #: openpilot/selfdrive/ui/sunnypilot/layouts/settings/vehicle/platform_selector.py
 msgid "Search your vehicle"
-msgstr ""
+msgstr "차량 검색"
 
 #: openpilot/system/ui/widgets/option_dialog.py
 msgid "Select"
@@ -1576,11 +1577,11 @@ msgstr "선택"
 
 #: openpilot/selfdrive/ui/sunnypilot/layouts/settings/steering_sub_layouts/torque_settings.py
 msgid "Select Torque Control Tune Version"
-msgstr ""
+msgstr "토크 제어 튜닝 버전 선택"
 
 #: openpilot/selfdrive/ui/sunnypilot/layouts/settings/models.py
 msgid "Select a Model"
-msgstr "모델을 선택하십시오"
+msgstr "모델 선택"
 
 #: openpilot/selfdrive/ui/layouts/settings/software.py
 #: openpilot/selfdrive/ui/sunnypilot/layouts/settings/software.py
@@ -1593,48 +1594,48 @@ msgstr "언어 선택"
 
 #: openpilot/selfdrive/ui/sunnypilot/layouts/settings/models.py
 msgid "Select a non-Default model to use Blendful."
-msgstr "Blendful을 사용하려면 기본(Default)이 아닌 다른 모델을 선택하세요."
+msgstr "Blendful을 사용하려면 기본값이 아닌 모델을 선택하세요."
 
 #: openpilot/selfdrive/ui/sunnypilot/layouts/settings/vehicle/platform_selector.py
 msgid "Select a vehicle"
-msgstr "차량을 선택하세요"
+msgstr "차량 선택"
 
 #: openpilot/selfdrive/ui/sunnypilot/layouts/settings/vehicle/platform_selector.py
 msgid "Select vehicle to force fingerprint manually."
-msgstr ""
+msgstr "차종을 수동으로 지정하려면 차량을 선택하세요."
 
 #: openpilot/selfdrive/ui/sunnypilot/layouts/settings/vehicle/brands/tesla.py
 msgid "Selecting a higher finger count may reduce accidental activations."
-msgstr ""
+msgstr "더 많은 손가락을 선택하면 실수로 작동하는 경우를 줄일 수 있습니다."
 
 #: openpilot/selfdrive/ui/sunnypilot/layouts/settings/steering_sub_layouts/torque_settings.py
 msgid "Self-Tune"
-msgstr ""
+msgstr "자동 튜닝"
 
 #: openpilot/selfdrive/ui/layouts/settings/device.py
 #: openpilot/selfdrive/ui/sunnypilot/layouts/settings/device.py
 msgid "Serial"
-msgstr "시리얼"
+msgstr "일련번호"
 
 #: openpilot/selfdrive/ui/sunnypilot/layouts/settings/models.py
 msgid "Set the maximum speed for lane turn desires. Default is 19 mph."
-msgstr ""
+msgstr "회전으로 판단할 최대 속도를 설정합니다. 기본값은 19mph입니다."
 
 #: openpilot/selfdrive/ui/sunnypilot/layouts/settings/sunnylink.py
 msgid "Settings backup completed."
-msgstr ""
+msgstr "설정 백업이 완료되었습니다."
 
 #: openpilot/selfdrive/ui/sunnypilot/layouts/settings/sunnylink.py
 msgid "Settings restored. Confirm to restart the interface."
-msgstr "설정이 복원되었습니다. 인터페이스를 다시 시작하려면 확인을 누르세요."
+msgstr "설정이 복원되었습니다. 화면을 다시 시작하려면 확인을 누르세요."
 
 #: openpilot/selfdrive/ui/sunnypilot/layouts/settings/cruise.py
 msgid "Short Press Increment"
-msgstr ""
+msgstr "짧게 누를 때 조절 단위"
 
 #: openpilot/selfdrive/ui/sunnypilot/layouts/settings/developer.py
 msgid "Show Advanced Controls"
-msgstr ""
+msgstr "고급 설정 표시"
 
 #: openpilot/selfdrive/ui/sunnypilot/layouts/settings/visuals.py
 msgid "Show Blind Spot Warnings"
@@ -1642,23 +1643,23 @@ msgstr "사각지대 경고 표시"
 
 #: openpilot/selfdrive/ui/sunnypilot/layouts/settings/display.py
 msgid "Show a screen saver when the device is offroad and idle, instead of turning the screen off."
-msgstr "기기가 오프로드(시동 꺼짐) 및 유휴 상태일 때 화면을 끄는 대신 화면 보호기를 표시합니다."
+msgstr "비주행 상태에서 장치를 사용하지 않을 때 화면을 끄는 대신 화면 보호기를 표시합니다."
 
 #: openpilot/selfdrive/ui/sunnypilot/layouts/settings/visuals.py
 msgid "Show a timer on the HUD when the car is at a standstill."
-msgstr ""
+msgstr "차량이 정차해 있을 때 주행 화면에 타이머를 표시합니다."
 
 #: openpilot/selfdrive/ui/sunnypilot/layouts/settings/models.py
 msgid "Small Model"
-msgstr ""
+msgstr "소형 모델"
 
 #: openpilot/selfdrive/ui/sunnypilot/layouts/settings/cruise.py
 msgid "Smart Cruise Control - Map"
-msgstr ""
+msgstr "스마트 크루즈 컨트롤 - 지도"
 
 #: openpilot/selfdrive/ui/sunnypilot/layouts/settings/cruise.py
 msgid "Smart Cruise Control - Vision"
-msgstr ""
+msgstr "스마트 크루즈 컨트롤 - 비전"
 
 #: openpilot/selfdrive/ui/widgets/offroad_alerts.py
 msgid "Snooze Update"
@@ -1671,7 +1672,7 @@ msgstr "소프트웨어"
 
 #: openpilot/selfdrive/ui/sunnypilot/layouts/settings/models.py
 msgid "Software Delay:"
-msgstr ""
+msgstr "소프트웨어 지연:"
 
 #: openpilot/selfdrive/ui/sunnypilot/layouts/settings/visuals.py
 msgid "Speed"
@@ -1688,7 +1689,7 @@ msgstr "속도 제한 오프셋"
 
 #: openpilot/selfdrive/ui/sunnypilot/layouts/settings/cruise_sub_layouts/speed_limit_policy.py
 msgid "Speed Limit Source"
-msgstr "제한 속도 출처"
+msgstr "속도 제한 정보 출처"
 
 #: openpilot/selfdrive/ui/sunnypilot/layouts/settings/visuals.py
 msgid "Speedometer: Always Display True Speed"
@@ -1700,11 +1701,11 @@ msgstr "속도계: 주행 화면에서 숨기기"
 
 #: openpilot/selfdrive/ui/sunnypilot/layouts/settings/sunnylink.py
 msgid "Sponsor Status"
-msgstr ""
+msgstr "후원 상태"
 
 #: openpilot/selfdrive/ui/sunnypilot/layouts/settings/sunnylink.py
 msgid "Sponsorship isn't required for basic backup/restore"
-msgstr ""
+msgstr "기본 백업/복원 기능은 후원하지 않아도 사용할 수 있습니다"
 
 #: openpilot/selfdrive/ui/layouts/settings/toggles.py
 msgid "Standard"
@@ -1719,39 +1720,39 @@ msgstr "다운로드 시작"
 #: openpilot/selfdrive/ui/sunnypilot/layouts/settings/steering_sub_layouts/mads_settings.py
 #: openpilot/selfdrive/ui/sunnypilot/layouts/settings/vehicle/brands/toyota.py
 msgid "Start the vehicle to check vehicle compatibility."
-msgstr ""
+msgstr "차량 호환 여부를 확인하려면 시동을 걸어 주세요."
 
 #: openpilot/selfdrive/ui/sunnypilot/layouts/settings/osm.py
 msgid "State"
-msgstr ""
+msgstr "주"
 
 #: openpilot/selfdrive/ui/sunnypilot/layouts/settings/settings.py
 msgid "Steering"
-msgstr ""
+msgstr "조향"
 
 #: openpilot/selfdrive/ui/sunnypilot/layouts/settings/visuals.py
 msgid "Steering Arc"
-msgstr ""
+msgstr "조향 아크"
 
 #: openpilot/selfdrive/ui/sunnypilot/layouts/settings/steering_sub_layouts/mads_settings.py
 msgid "Steering Mode on Brake Pedal"
-msgstr ""
+msgstr "브레이크 페달 조작 시 조향 모드"
 
 #: openpilot/selfdrive/ui/sunnypilot/layouts/settings/vehicle/brands/subaru.py
 msgid "Stop and Go (Beta)"
-msgstr ""
+msgstr "정차 후 재출발 (베타)"
 
 #: openpilot/selfdrive/ui/sunnypilot/layouts/settings/vehicle/brands/toyota.py
 msgid "Stop and Go Hack (Alpha)"
-msgstr ""
+msgstr "정차 후 재출발 우회 기능 (알파)"
 
 #: openpilot/selfdrive/ui/sunnypilot/layouts/settings/vehicle/brands/subaru.py
 msgid "Stop and Go for Manual Parking Brake (Beta)"
-msgstr ""
+msgstr "수동식 주차 브레이크 차량용 정차 후 재출발 (베타)"
 
 #: openpilot/selfdrive/ui/sunnypilot/layouts/ccnc_port_eol.py
 msgid "Switch to staging"
-msgstr ""
+msgstr "staging으로 전환"
 
 #: openpilot/selfdrive/ui/onroad/alert_renderer.py
 msgid "System Unresponsive"
@@ -1759,11 +1760,11 @@ msgstr "시스템 응답 없음"
 
 #: openpilot/selfdrive/ui/sunnypilot/layouts/settings/software.py
 msgid "System reboot required for changes to take effect. Reboot now?"
-msgstr ""
+msgstr "변경 사항을 적용하려면 시스템을 재부팅해야 합니다. 지금 재부팅하시겠습니까?"
 
 #: openpilot/selfdrive/ui/onroad/alert_renderer.py
 msgid "TAKE CONTROL IMMEDIATELY"
-msgstr "즉시 수동 조작하세요"
+msgstr "즉시 직접 운전하세요"
 
 #: openpilot/selfdrive/ui/layouts/sidebar.py
 msgid "TEMP"
@@ -1771,11 +1772,11 @@ msgstr "온도"
 
 #: openpilot/selfdrive/ui/sunnypilot/layouts/settings/sunnylink.py
 msgid "THANKS ♥"
-msgstr ""
+msgstr "감사합니다 ♥"
 
 #: openpilot/selfdrive/ui/sunnypilot/layouts/settings/vehicle/brands/toyota.py
 msgid "TSS2 Smooth Longitudinal (Alpha)"
-msgstr ""
+msgstr "TSS2 부드러운 가감속 (알파)"
 
 #: openpilot/selfdrive/ui/layouts/settings/software.py
 msgid "Target Branch"
@@ -1787,76 +1788,76 @@ msgstr "테더링 비밀번호"
 
 #: openpilot/selfdrive/ui/sunnypilot/layouts/settings/device.py
 msgid "The reset cannot be undone. You have been warned."
-msgstr ""
+msgstr "초기화는 되돌릴 수 없습니다. 이 점을 꼭 유의하세요."
 
 #: openpilot/selfdrive/ui/sunnypilot/layouts/settings/vehicle/brands/tesla.py
 msgid "This allows the use of full MADS functionality when enabled."
-msgstr ""
+msgstr "이 기능을 켜면 MADS의 모든 기능을 사용할 수 있습니다."
 
 #: openpilot/selfdrive/ui/sunnypilot/layouts/ccnc_port_eol.py
 msgid "This branch is no longer updated"
-msgstr ""
+msgstr "이 브랜치는 더 이상 업데이트되지 않습니다"
 
 #: openpilot/selfdrive/ui/sunnypilot/layouts/settings/cruise.py
 msgid "This feature can only be used with sunnypilot longitudinal control enabled."
-msgstr ""
+msgstr "이 기능은 sunnypilot 가감속 제어가 활성화된 상태에서만 사용할 수 있습니다."
 
 #: openpilot/selfdrive/ui/sunnypilot/layouts/settings/steering_sub_layouts/mads_settings.py
 msgid "This feature defaults to OFF, and does not allow selection due to vehicle limitations."
-msgstr ""
+msgstr "이 기능은 기본적으로 꺼져 있으며, 차량의 제약으로 인해 변경할 수 없습니다."
 
 #: openpilot/selfdrive/ui/sunnypilot/layouts/settings/steering_sub_layouts/mads_settings.py
 msgid "This feature defaults to ON, and does not allow selection due to vehicle limitations."
-msgstr ""
+msgstr "이 기능은 기본적으로 켜져 있으며, 차량의 제약으로 인해 변경할 수 없습니다."
 
 #: openpilot/selfdrive/ui/sunnypilot/layouts/settings/vehicle/brands/subaru.py
 #: openpilot/selfdrive/ui/sunnypilot/layouts/settings/vehicle/brands/toyota.py
 msgid "This feature is currently not available on this platform."
-msgstr ""
+msgstr "이 플랫폼에서는 현재 이 기능을 사용할 수 없습니다."
 
 #: openpilot/selfdrive/ui/sunnypilot/layouts/settings/cruise.py
 msgid "This feature is not supported on this platform due to vehicle limitations."
-msgstr ""
+msgstr "차량의 제약으로 인해 이 플랫폼에서는 이 기능을 지원하지 않습니다."
 
 #: openpilot/selfdrive/ui/sunnypilot/layouts/settings/vehicle/brands/hyundai.py
 msgid "This feature is unavailable because sunnypilot Longitudinal Control (Alpha) is not enabled."
-msgstr ""
+msgstr "'sunnypilot 가감속 제어 (알파)'가 활성화되어 있지 않아 이 기능을 사용할 수 없습니다."
 
 #: openpilot/selfdrive/ui/sunnypilot/layouts/settings/vehicle/brands/hyundai.py
 msgid "This feature is unavailable while the car is onroad."
-msgstr ""
+msgstr "주행 중에는 이 기능을 사용할 수 없습니다."
 
 #: openpilot/selfdrive/ui/sunnypilot/layouts/settings/visuals.py
 msgid "This feature requires sunnypilot longitudinal control to be available."
-msgstr ""
+msgstr "이 기능을 사용하려면 sunnypilot 가감속 제어를 지원하는 차량이어야 합니다."
 
 #: openpilot/selfdrive/ui/sunnypilot/layouts/settings/sunnylink.py
 msgid "This is the master switch, it will allow you to cutoff any sunnylink requests should you want to do that."
-msgstr ""
+msgstr "sunnylink 전체를 켜고 끄는 기본 스위치입니다. 원하실 때 이 스위치로 sunnylink의 모든 요청을 차단할 수 있습니다."
 
 #: openpilot/selfdrive/ui/sunnypilot/layouts/settings/sunnylink.py
 msgid "This may be due to weak internet connection or sunnylink registration issue. "
-msgstr ""
+msgstr "인터넷 연결이 약하거나 sunnylink 등록에 문제가 있어서일 수 있습니다. "
 
 #: openpilot/selfdrive/ui/sunnypilot/layouts/settings/steering_sub_layouts/mads_settings.py
 msgid "This platform only supports Disengage mode due to vehicle limitations."
-msgstr ""
+msgstr "차량의 제약으로 인해 이 플랫폼에서는 '작동 해제' 모드만 지원합니다."
 
 #: openpilot/selfdrive/ui/sunnypilot/layouts/settings/steering.py
 msgid "This platform supports all MADS settings."
-msgstr ""
+msgstr "이 플랫폼에서는 MADS의 모든 설정을 지원합니다."
 
 #: openpilot/selfdrive/ui/sunnypilot/layouts/settings/steering.py
 msgid "This platform supports limited MADS settings."
-msgstr ""
+msgstr "이 플랫폼에서는 MADS 설정을 일부만 지원합니다."
 
 #: openpilot/selfdrive/ui/sunnypilot/layouts/settings/vehicle/platform_selector.py
 msgid "This setting will take effect immediately."
-msgstr ""
+msgstr "이 설정은 바로 적용됩니다."
 
 #: openpilot/selfdrive/ui/sunnypilot/layouts/settings/vehicle/platform_selector.py
 msgid "This setting will take effect once the device enters offroad state."
-msgstr ""
+msgstr "이 설정은 장치가 비주행 상태가 되면 적용됩니다."
 
 #: openpilot/selfdrive/ui/sunnypilot/layouts/settings/osm.py
 msgid ""
@@ -1864,22 +1865,25 @@ msgid ""
 "\n"
 "Are you sure you want to delete all maps?"
 msgstr ""
+"다운로드한 지도가 모두 삭제됩니다\n"
+"\n"
+"정말 모든 지도를 삭제하시겠습니까?"
 
 #: openpilot/selfdrive/ui/sunnypilot/layouts/settings/models.py
 msgid "This will delete ALL downloaded models from the cache except the currently active model. Are you sure?"
-msgstr ""
+msgstr "현재 사용 중인 모델을 제외하고 캐시에 저장된 모든 모델이 삭제됩니다. 계속하시겠습니까?"
 
 #: openpilot/selfdrive/ui/sunnypilot/layouts/settings/osm.py
 msgid "This will start the download process and it might take a while to complete."
-msgstr ""
+msgstr "다운로드를 시작합니다. 완료되기까지 시간이 걸릴 수 있습니다."
 
 #: openpilot/selfdrive/ui/sunnypilot/layouts/settings/visuals.py
 msgid "Time"
-msgstr ""
+msgstr "시간"
 
 #: openpilot/selfdrive/ui/sunnypilot/layouts/settings/steering_sub_layouts/mads_settings.py
 msgid "Toggle with Main Cruise"
-msgstr ""
+msgstr "크루즈 메인 버튼으로 켜고 끄기"
 
 #: openpilot/selfdrive/ui/layouts/settings/settings.py
 #: openpilot/selfdrive/ui/sunnypilot/layouts/settings/settings.py
@@ -1888,19 +1892,19 @@ msgstr "토글"
 
 #: openpilot/selfdrive/ui/sunnypilot/layouts/settings/steering_sub_layouts/torque_settings.py
 msgid "Torque Control Tune Version"
-msgstr ""
+msgstr "토크 제어 튜닝 버전"
 
 #: openpilot/selfdrive/ui/sunnypilot/layouts/settings/models.py
 msgid "Total Delay:"
-msgstr ""
+msgstr "총 지연:"
 
 #: openpilot/selfdrive/ui/sunnypilot/layouts/settings/device.py
 msgid "Training Guide"
-msgstr ""
+msgstr "사용 안내"
 
 #: openpilot/selfdrive/ui/sunnypilot/layouts/settings/settings.py
 msgid "Trips"
-msgstr ""
+msgstr "주행 기록"
 
 #: openpilot/selfdrive/ui/layouts/settings/developer.py
 msgid "UI Debug Mode"
@@ -1917,11 +1921,11 @@ msgstr "업데이트"
 
 #: openpilot/selfdrive/ui/sunnypilot/layouts/settings/sunnylink.py
 msgid "Unable to restore the settings, try again later."
-msgstr ""
+msgstr "설정을 복원할 수 없습니다. 나중에 다시 시도해 주세요."
 
 #: openpilot/selfdrive/ui/sunnypilot/layouts/settings/steering_sub_layouts/mads_settings.py
 msgid "Unified Engagement Mode (UEM)"
-msgstr ""
+msgstr "통합 작동 모드 (UEM)"
 
 #: openpilot/selfdrive/ui/layouts/settings/software.py
 msgid "Uninstall"
@@ -1933,11 +1937,11 @@ msgstr "알 수 없음"
 
 #: openpilot/selfdrive/ui/sunnypilot/layouts/settings/vehicle/platform_selector.py
 msgid "Unrecognized Vehicle"
-msgstr "인식되지 않는 차량"
+msgstr "인식되지 않은 차량"
 
 #: openpilot/selfdrive/ui/layouts/settings/software.py
 msgid "Updates are only downloaded while the car is off."
-msgstr "업데이트는 차량 전원이 꺼져 있을 때만 다운로드됩니다."
+msgstr "업데이트는 차량 시동이 꺼져 있을 때만 다운로드됩니다."
 
 #: openpilot/selfdrive/ui/widgets/prime.py
 msgid "Upgrade Now"
@@ -1945,11 +1949,11 @@ msgstr "지금 업그레이드"
 
 #: openpilot/selfdrive/ui/layouts/settings/toggles.py
 msgid "Upload data from the driver facing camera and help improve the driver monitoring algorithm."
-msgstr "운전자 방향 카메라 데이터를 업로드하여 운전자 모니터링 알고리즘 개선에 도움을 주세요."
+msgstr "운전자 카메라 데이터를 업로드해 운전자 모니터링 알고리즘 개선에 기여하세요."
 
 #: openpilot/selfdrive/ui/sunnypilot/layouts/settings/models.py
 msgid "Use Lane Turn Desires"
-msgstr ""
+msgstr "회전 판단 기능 사용"
 
 #: openpilot/selfdrive/ui/layouts/settings/toggles.py
 msgid "Use Metric System"
@@ -1957,15 +1961,15 @@ msgstr "미터법 사용"
 
 #: openpilot/selfdrive/ui/sunnypilot/layouts/settings/vehicle/brands/tesla.py
 msgid "Use a multi-finger press on the infotainment screen to toggle MADS."
-msgstr ""
+msgstr "인포테인먼트 화면을 여러 손가락으로 눌러 MADS를 켜고 끕니다."
 
 #: openpilot/selfdrive/ui/sunnypilot/layouts/settings/cruise.py
 msgid "Use map data to estimate the appropriate speed to drive through turns ahead."
-msgstr ""
+msgstr "지도 데이터를 이용해 앞쪽 커브를 지나기에 알맞은 속도를 예측합니다."
 
 #: openpilot/selfdrive/ui/sunnypilot/layouts/settings/cruise.py
 msgid "Use vision path predictions to estimate the appropriate speed to drive through turns ahead."
-msgstr ""
+msgstr "카메라로 예측한 주행 경로를 이용해 앞쪽 커브를 지나기에 알맞은 속도를 예측합니다."
 
 #: openpilot/selfdrive/ui/layouts/sidebar.py
 msgid "VEHICLE"
@@ -1979,19 +1983,19 @@ msgstr "보기"
 #: openpilot/selfdrive/ui/sunnypilot/layouts/settings/settings.py
 #: openpilot/selfdrive/ui/sunnypilot/layouts/settings/vehicle/platform_selector.py
 msgid "Vehicle"
-msgstr ""
+msgstr "차량"
 
 #: openpilot/selfdrive/ui/sunnypilot/layouts/settings/developer.py
 msgid "View the error log for sunnypilot crashes."
-msgstr ""
+msgstr "sunnypilot이 비정상 종료되었을 때의 오류 로그를 확인합니다."
 
 #: openpilot/selfdrive/ui/sunnypilot/layouts/settings/models.py
 msgid "Virtually shift camera's perspective to move model's center to Left(+ values) or Right (- values)"
-msgstr ""
+msgstr "카메라 시점을 가상으로 옮겨 모델의 중심을 왼쪽(+ 값) 또는 오른쪽(- 값)으로 이동합니다"
 
 #: openpilot/selfdrive/ui/sunnypilot/layouts/settings/settings.py
 msgid "Visuals"
-msgstr ""
+msgstr "화면 표시"
 
 #: openpilot/selfdrive/ui/onroad/alert_renderer.py
 msgid "Waiting to start"
@@ -1999,55 +2003,55 @@ msgstr "시작 대기 중"
 
 #: openpilot/selfdrive/ui/sunnypilot/layouts/settings/device.py
 msgid "Wake Up Behavior"
-msgstr ""
+msgstr "절전 해제 후 동작"
 
 #: openpilot/selfdrive/ui/sunnypilot/layouts/settings/cruise_sub_layouts/speed_limit_settings.py
 msgid "Warning"
-msgstr ""
+msgstr "경고"
 
 #: openpilot/selfdrive/ui/sunnypilot/layouts/settings/cruise_sub_layouts/speed_limit_settings.py
 msgid "Warning: Provides a warning when exceeding the current road's speed limit."
-msgstr ""
+msgstr "경고: 현재 도로의 제한 속도를 넘으면 경고를 표시합니다."
 
 #: openpilot/selfdrive/ui/sunnypilot/layouts/settings/sunnylink.py
 msgid "Welcome back!! We're excited to see you've enabled sunnylink again!"
-msgstr ""
+msgstr "다시 오신 걸 환영해요! sunnylink를 다시 켜 주셔서 정말 기뻐요!"
 
 #: openpilot/selfdrive/ui/layouts/onboarding.py
 msgid "Welcome to sunnypilot"
-msgstr ""
+msgstr "sunnypilot에 오신 것을 환영합니다"
 
 #: openpilot/selfdrive/ui/mici/layouts/settings/firehose.py
 msgid "What's a good USB-C adapter?"
-msgstr ""
+msgstr "어떤 USB-C 어댑터를 쓰면 좋나요?"
 
 #: openpilot/selfdrive/ui/sunnypilot/layouts/settings/software.py
 msgid "When enabled, automatic software updates will be off.<br><b>This requires a reboot to take effect.</b>"
-msgstr ""
+msgstr "이 기능을 켜면 소프트웨어 자동 업데이트가 꺼집니다.<br><b>변경 사항을 적용하려면 재부팅해야 합니다.</b>"
 
 #: openpilot/selfdrive/ui/layouts/settings/toggles.py
 msgid "When enabled, pressing the accelerator pedal will disengage sunnypilot."
-msgstr ""
+msgstr "이 기능을 켜면 가속 페달을 밟을 때 sunnypilot의 작동이 해제됩니다."
 
 #: openpilot/selfdrive/ui/sunnypilot/layouts/settings/visuals.py
 msgid "When enabled, the speedometer on the onroad screen is not displayed."
-msgstr ""
+msgstr "이 기능을 켜면 주행 화면에 속도계가 표시되지 않습니다."
 
 #: openpilot/selfdrive/ui/sunnypilot/layouts/settings/visuals.py
 msgid "When enabled, visual turn indicators are drawn on the HUD."
-msgstr ""
+msgstr "이 기능을 켜면 주행 화면에 방향지시등 표시가 나타납니다."
 
 #: openpilot/selfdrive/ui/layouts/sidebar.py
 msgid "Wi-Fi"
-msgstr "Wi‑Fi"
+msgstr "Wi-Fi"
 
 #: openpilot/system/ui/widgets/network.py
 msgid "Wi-Fi Network Metered"
-msgstr "Wi‑Fi 네트워크 종량제"
+msgstr "Wi-Fi 종량제 네트워크"
 
 #: openpilot/selfdrive/ui/sunnypilot/layouts/settings/developer.py
 msgid "Would you like to delete this log?"
-msgstr ""
+msgstr "이 로그를 삭제하시겠습니까?"
 
 #: openpilot/system/ui/widgets/network.py
 msgid "Wrong password"
@@ -2055,79 +2059,79 @@ msgstr "비밀번호가 올바르지 않습니다"
 
 #: openpilot/selfdrive/ui/sunnypilot/layouts/settings/developer.py
 msgid "Yes"
-msgstr ""
+msgstr "예"
 
 #: openpilot/selfdrive/ui/sunnypilot/layouts/settings/osm.py
 msgid "Yes, delete all maps"
-msgstr ""
+msgstr "예, 모든 지도를 삭제합니다"
 
 #: openpilot/selfdrive/ui/mici/layouts/settings/firehose.py
 msgid "Yes, only upstream openpilot (and particular forks) are able to be used for training."
-msgstr ""
+msgstr "네, 학습에는 공식 openpilot과 일부 포크의 데이터만 사용할 수 있습니다."
 
 #: openpilot/selfdrive/ui/layouts/onboarding.py
 msgid "You must accept the Terms of Service in order to use sunnypilot."
-msgstr ""
+msgstr "sunnypilot을 사용하려면 서비스 약관에 동의해야 합니다."
 
 #: openpilot/selfdrive/ui/layouts/onboarding.py
 msgid "You must accept the Terms of Service to use sunnypilot. Read the latest terms at https://sunnypilot.ai/terms before continuing."
-msgstr ""
+msgstr "sunnypilot을 사용하려면 서비스 약관에 동의해야 합니다. 계속하기 전에 최신 약관(https://sunnypilot.ai/terms)을 읽어 주세요."
 
 #: openpilot/selfdrive/ui/sunnypilot/layouts/ccnc_port_eol.py
 msgid "Your car is now officially supported"
-msgstr ""
+msgstr "이제 차량이 공식 지원됩니다"
 
 #: openpilot/selfdrive/ui/sunnypilot/layouts/settings/vehicle/brands/hyundai.py
 msgid "Your vehicle will use the Default longitudinal tuning."
-msgstr ""
+msgstr "차량에 기본 가감속 튜닝이 적용됩니다."
 
 #: openpilot/selfdrive/ui/sunnypilot/layouts/settings/vehicle/brands/hyundai.py
 msgid "Your vehicle will use the Dynamic longitudinal tuning."
-msgstr ""
+msgstr "차량에 동적 가감속 튜닝이 적용됩니다."
 
 #: openpilot/selfdrive/ui/sunnypilot/layouts/settings/vehicle/brands/hyundai.py
 msgid "Your vehicle will use the Predictive longitudinal tuning."
-msgstr ""
+msgstr "차량에 예측형 가감속 튜닝이 적용됩니다."
 
 #: openpilot/selfdrive/ui/sunnypilot/mici/layouts/models.py
 msgid "active"
-msgstr ""
+msgstr "활성"
 
 #: openpilot/selfdrive/ui/sunnypilot/mici/layouts/models.py
 msgid "active model"
-msgstr ""
+msgstr "사용 중인 모델"
 
 #: openpilot/selfdrive/ui/sunnypilot/mici/layouts/sunnylink.py
 msgid "backing up"
-msgstr ""
+msgstr "백업 중"
 
 #: openpilot/selfdrive/ui/sunnypilot/mici/layouts/sunnylink.py
 msgid "backup"
-msgstr ""
+msgstr "백업"
 
 #: openpilot/selfdrive/ui/sunnypilot/mici/layouts/sunnylink.py
 msgid "backup settings"
-msgstr ""
+msgstr "설정 백업"
 
 #: openpilot/selfdrive/ui/sunnypilot/mici/widgets/sunnylink_pairing_dialog.py
 msgid "become a sunnypilot sponsor"
-msgstr ""
+msgstr "sunnypilot 후원하기"
 
 #: openpilot/selfdrive/ui/sunnypilot/layouts/settings/models.py
 msgid "big"
-msgstr ""
+msgstr "대형"
 
 #: openpilot/selfdrive/ui/sunnypilot/mici/layouts/models.py
 msgid "big model"
-msgstr ""
+msgstr "대형 모델"
 
 #: openpilot/selfdrive/ui/sunnypilot/mici/layouts/models.py
 msgid "big models"
-msgstr ""
+msgstr "대형 모델"
 
 #: openpilot/selfdrive/ui/sunnypilot/mici/layouts/models.py
 msgid "blendful (alpha)"
-msgstr ""
+msgstr "blendful (알파)"
 
 #: openpilot/selfdrive/ui/mici/layouts/onboarding.py
 #: openpilot/selfdrive/ui/mici/layouts/settings/network/esim_ui.py
@@ -2138,16 +2142,16 @@ msgstr "카메라 시작 중"
 
 #: openpilot/selfdrive/ui/sunnypilot/mici/layouts/models.py
 msgid "cancel download"
-msgstr ""
+msgstr "다운로드 취소"
 
 #: openpilot/selfdrive/ui/sunnypilot/mici/layouts/models.py
 msgid "cancel verification"
-msgstr ""
+msgstr "검증 취소"
 
 #: openpilot/selfdrive/ui/sunnypilot/layouts/settings/models.py
 #: openpilot/selfdrive/ui/sunnypilot/mici/layouts/models.py
 msgid "canceling..."
-msgstr ""
+msgstr "취소 중..."
 
 #: openpilot/selfdrive/ui/layouts/settings/software.py
 msgid "checking..."
@@ -2155,23 +2159,23 @@ msgstr "확인 중..."
 
 #: openpilot/selfdrive/ui/sunnypilot/mici/layouts/models.py
 msgid "clear cache"
-msgstr ""
+msgstr "캐시 지우기"
 
 #: openpilot/selfdrive/ui/sunnypilot/mici/layouts/models.py
 msgid "clearing..."
-msgstr ""
+msgstr "지우는 중..."
 
 #: openpilot/selfdrive/ui/widgets/prime.py
 msgid "comma prime"
-msgstr "comma 프라임"
+msgstr "comma prime"
 
 #: openpilot/selfdrive/ui/sunnypilot/layouts/settings/developer.py
 msgid "copyparty Service"
-msgstr ""
+msgstr "copyparty 서비스"
 
 #: openpilot/selfdrive/ui/sunnypilot/mici/layouts/models.py
 msgid "custom model only"
-msgstr ""
+msgstr "사용자 지정 모델 전용"
 
 #: openpilot/system/ui/widgets/network.py
 msgid "default"
@@ -2179,28 +2183,28 @@ msgstr "기본값"
 
 #: openpilot/selfdrive/ui/sunnypilot/mici/layouts/sunnylink.py
 msgid "device id"
-msgstr ""
+msgstr "장치 ID"
 
 #: openpilot/selfdrive/ui/sunnypilot/mici/layouts/settings.py
 msgid "disengage to enable always offroad"
-msgstr ""
+msgstr "상시 비주행을 켜려면 먼저 작동을 해제하세요"
 
 #: openpilot/selfdrive/ui/layouts/settings/device.py
 msgid "down"
-msgstr "아래"
+msgstr "아래쪽"
 
 #: openpilot/selfdrive/ui/sunnypilot/layouts/settings/models.py
 #: openpilot/selfdrive/ui/sunnypilot/mici/layouts/models.py
 msgid "download failed"
-msgstr ""
+msgstr "다운로드 실패"
 
 #: openpilot/selfdrive/ui/sunnypilot/mici/layouts/models.py
 msgid "downloaded"
-msgstr ""
+msgstr "다운로드됨"
 
 #: openpilot/selfdrive/ui/sunnypilot/mici/layouts/models.py
 msgid "downloading"
-msgstr ""
+msgstr "다운로드 중"
 
 #: openpilot/selfdrive/ui/layouts/settings/software.py
 msgid "downloading..."
@@ -2208,23 +2212,23 @@ msgstr "다운로드 중..."
 
 #: openpilot/selfdrive/ui/sunnypilot/mici/layouts/sunnylink.py
 msgid "enable sunnylink"
-msgstr ""
+msgstr "sunnylink 활성화"
 
 #: openpilot/selfdrive/ui/sunnypilot/mici/layouts/models.py
 msgid "error"
-msgstr ""
+msgstr "오류"
 
 #: openpilot/selfdrive/ui/sunnypilot/mici/layouts/sunnylink.py
 msgid "failed"
-msgstr ""
+msgstr "실패"
 
 #: openpilot/selfdrive/ui/layouts/settings/software.py
 msgid "failed to check for update"
-msgstr "업데이트 확인 실패"
+msgstr "업데이트를 확인하지 못했습니다"
 
 #: openpilot/selfdrive/ui/sunnypilot/mici/layouts/models.py
 msgid "fetching..."
-msgstr ""
+msgstr "불러오는 중..."
 
 #: openpilot/selfdrive/ui/layouts/settings/software.py
 msgid "finalizing update..."
@@ -2232,15 +2236,15 @@ msgstr "업데이트 마무리 중..."
 
 #: openpilot/system/ui/widgets/network.py
 msgid "for \"{}\""
-msgstr "\"{}\"용"
+msgstr "(\"{}\")"
 
 #: openpilot/selfdrive/ui/sunnypilot/mici/layouts/models.py
 msgid "getting ready"
-msgstr ""
+msgstr "준비 중"
 
 #: openpilot/selfdrive/ui/sunnypilot/layouts/settings/device.py
 msgid "h"
-msgstr ""
+msgstr "시간"
 
 #: openpilot/selfdrive/ui/layouts/settings/initial_cruise_speed.py
 #: openpilot/selfdrive/ui/mici/onroad/hud_renderer.py
@@ -2253,11 +2257,11 @@ msgstr "km/h"
 
 #: openpilot/selfdrive/ui/mici/layouts/settings/initial_cruise_speed.py
 msgid "kph"
-msgstr ""
+msgstr "km/h"
 
 #: openpilot/system/ui/widgets/network.py
 msgid "leave blank for automatic configuration"
-msgstr "자동 구성을 사용하려면 비워 두세요"
+msgstr "비워 두면 자동으로 설정됩니다"
 
 #: openpilot/selfdrive/ui/layouts/settings/device.py
 msgid "left"
@@ -2265,7 +2269,7 @@ msgstr "왼쪽"
 
 #: openpilot/selfdrive/ui/sunnypilot/layouts/settings/device.py
 msgid "m"
-msgstr ""
+msgstr "분"
 
 #: openpilot/system/ui/widgets/network.py
 msgid "metered"
@@ -2273,7 +2277,7 @@ msgstr "종량제"
 
 #: openpilot/selfdrive/ui/sunnypilot/mici/layouts/settings.py
 msgid "models"
-msgstr ""
+msgstr "모델"
 
 #: openpilot/selfdrive/ui/layouts/settings/initial_cruise_speed.py
 #: openpilot/selfdrive/ui/mici/layouts/settings/initial_cruise_speed.py
@@ -2291,60 +2295,60 @@ msgstr "없음"
 
 #: openpilot/selfdrive/ui/mici/layouts/offroad_alerts.py
 msgid "no alerts"
-msgstr ""
+msgstr "알림 없음"
 
 #: openpilot/selfdrive/ui/sunnypilot/mici/layouts/sunnylink.py
 msgid "no internet"
-msgstr ""
+msgstr "인터넷 연결 없음"
 
 #: openpilot/selfdrive/ui/layouts/settings/software.py
 msgid "now"
-msgstr "지금"
+msgstr "방금"
 
 #: openpilot/selfdrive/ui/sunnypilot/mici/layouts/sunnylink.py
 msgid "pair"
-msgstr ""
+msgstr "페어링"
 
 #: openpilot/selfdrive/ui/sunnypilot/mici/widgets/sunnylink_pairing_dialog.py
 msgid "pair with sunnylink"
-msgstr ""
+msgstr "sunnylink와 페어링"
 
 #: openpilot/selfdrive/ui/sunnypilot/mici/layouts/sunnylink.py
 msgid "paired"
-msgstr ""
+msgstr "페어링됨"
 
 #: openpilot/selfdrive/ui/sunnypilot/mici/layouts/sunnylink.py
 msgid "please connect to WiFi & try again"
-msgstr ""
+msgstr "Wi-Fi에 연결한 뒤 다시 시도해 주세요"
 
 #: openpilot/selfdrive/ui/sunnypilot/mici/layouts/sunnylink.py
 msgid "please reboot & try again"
-msgstr ""
+msgstr "재부팅한 뒤 다시 시도해 주세요"
 
 #: openpilot/selfdrive/ui/sunnypilot/mici/layouts/models.py
 msgid "progress"
-msgstr ""
+msgstr "진행률"
 
 #: openpilot/selfdrive/ui/sunnypilot/layouts/settings/models.py
 #: openpilot/selfdrive/ui/sunnypilot/mici/layouts/models.py
 msgid "queued"
-msgstr ""
+msgstr "대기 중"
 
 #: openpilot/selfdrive/ui/sunnypilot/mici/layouts/models.py
 msgid "refresh models"
-msgstr ""
+msgstr "모델 새로 고침"
 
 #: openpilot/selfdrive/ui/sunnypilot/mici/layouts/sunnylink.py
 msgid "restore"
-msgstr ""
+msgstr "복원"
 
 #: openpilot/selfdrive/ui/sunnypilot/mici/layouts/sunnylink.py
 msgid "restore settings"
-msgstr ""
+msgstr "설정 복원"
 
 #: openpilot/selfdrive/ui/sunnypilot/mici/layouts/sunnylink.py
 msgid "restoring"
-msgstr ""
+msgstr "복원 중"
 
 #: openpilot/selfdrive/ui/layouts/settings/device.py
 msgid "right"
@@ -2352,125 +2356,125 @@ msgstr "오른쪽"
 
 #: openpilot/selfdrive/ui/sunnypilot/layouts/settings/steering_sub_layouts/lane_change_settings.py
 msgid "s"
-msgstr ""
+msgstr "초"
 
 #: openpilot/selfdrive/ui/sunnypilot/mici/layouts/models.py
 msgid "select model"
-msgstr ""
+msgstr "모델 선택"
 
 #: openpilot/selfdrive/ui/sunnypilot/mici/layouts/sunnylink.py
 msgid "settings backed up"
-msgstr ""
+msgstr "설정 백업 완료"
 
 #: openpilot/selfdrive/ui/sunnypilot/mici/layouts/models.py
 msgid "slide to"
-msgstr ""
+msgstr "밀어서"
 
 #: openpilot/selfdrive/ui/sunnypilot/mici/layouts/sunnylink.py
 msgid "slide to backup"
-msgstr ""
+msgstr "밀어서 백업"
 
 #: openpilot/selfdrive/ui/sunnypilot/mici/layouts/settings.py
 msgid "slide to exit always offroad"
-msgstr ""
+msgstr "밀어서 상시 비주행 해제"
 
 #: openpilot/selfdrive/ui/sunnypilot/mici/layouts/settings.py
 msgid "slide to force offroad"
-msgstr ""
+msgstr "밀어서 강제 비주행 전환"
 
 #: openpilot/selfdrive/ui/sunnypilot/mici/layouts/sunnylink.py
 msgid "slide to restore"
-msgstr ""
+msgstr "밀어서 복원"
 
 #: openpilot/selfdrive/ui/sunnypilot/layouts/settings/models.py
 msgid "small"
-msgstr ""
+msgstr "소형"
 
 #: openpilot/selfdrive/ui/sunnypilot/mici/layouts/models.py
 msgid "small model"
-msgstr ""
+msgstr "소형 모델"
 
 #: openpilot/selfdrive/ui/sunnypilot/mici/layouts/models.py
 msgid "small models"
-msgstr ""
+msgstr "소형 모델"
 
 #: openpilot/selfdrive/ui/sunnypilot/mici/layouts/sunnylink.py
 msgid "sponsor"
-msgstr ""
+msgstr "후원"
 
 #: openpilot/selfdrive/ui/sunnypilot/mici/layouts/sunnylink.py
 msgid "sponsor tier"
-msgstr ""
+msgstr "후원 등급"
 
 #: openpilot/selfdrive/ui/sunnypilot/layouts/onboarding.py
 #: openpilot/selfdrive/ui/sunnypilot/layouts/settings/settings.py
 #: openpilot/selfdrive/ui/sunnypilot/mici/layouts/settings.py
 msgid "sunnylink"
-msgstr ""
+msgstr "sunnylink"
 
 #: openpilot/selfdrive/ui/sunnypilot/layouts/settings/sunnylink.py
 msgid "sunnylink Dongle ID not found. "
-msgstr ""
+msgstr "sunnylink 동글 ID를 찾을 수 없습니다. "
 
 #: openpilot/selfdrive/ui/sunnypilot/mici/layouts/sunnylink.py
 msgid "sunnylink dongle id not found"
-msgstr ""
+msgstr "sunnylink 동글 ID를 찾을 수 없습니다"
 
 #: openpilot/selfdrive/ui/sunnypilot/mici/layouts/sunnylink.py
 msgid "sunnylink uploader"
-msgstr ""
+msgstr "sunnylink 업로더"
 
 #: openpilot/selfdrive/ui/layouts/settings/developer.py
 msgid "sunnypilot Longitudinal Control (Alpha)"
-msgstr "sunnypilot 롱컨 제어(알파)"
+msgstr "sunnypilot 가감속 제어 (알파)"
 
 #: openpilot/selfdrive/ui/sunnypilot/layouts/settings/cruise.py
 msgid "sunnypilot Longitudinal Control is the default longitudinal control for this platform."
-msgstr ""
+msgstr "이 플랫폼에서는 sunnypilot 가감속 제어가 기본 가감속 제어 방식입니다."
 
 #: openpilot/selfdrive/ui/sunnypilot/layouts/settings/vehicle/brands/toyota.py
 msgid "sunnypilot Longitudinal Control must be available and enabled for your vehicle to use this feature."
-msgstr ""
+msgstr "이 기능을 사용하려면 차량에서 sunnypilot 가감속 제어를 지원하고, 그 기능이 활성화되어 있어야 합니다."
 
 #: openpilot/selfdrive/ui/onroad/alert_renderer.py
 msgid "sunnypilot Unavailable"
-msgstr "sunnypilot 사용 불가"
+msgstr "sunnypilot을 사용할 수 없음"
 
 #: openpilot/selfdrive/ui/layouts/settings/device.py
 msgid "sunnypilot requires the device to be mounted within 4° left or right and within 5° up or 9° down."
-msgstr "sunnypilot은 장치를 좌우 4°, 위쪽 5°, 아래쪽 9° 이내로 장착해야 합니다."
+msgstr "sunnypilot을 사용하려면 장치를 좌우로 4° 이내, 위로 5° 이내, 아래로 9° 이내로 장착해야 합니다."
 
 #: openpilot/selfdrive/ui/sunnypilot/layouts/settings/vehicle/brands/toyota.py
 msgid "sunnypilot will not take over control of gas and brakes. Factory Toyota longitudinal control will be used."
-msgstr ""
+msgstr "sunnypilot은 가속 페달과 브레이크를 제어하지 않습니다. 토요타 순정 가감속 제어를 사용합니다."
 
 #: openpilot/selfdrive/ui/sunnypilot/mici/layouts/sunnylink.py
 msgid "thanks"
-msgstr ""
+msgstr "감사합니다"
 
 #: openpilot/selfdrive/ui/sunnypilot/mici/layouts/sunnylink.py
 msgid "unable to restore"
-msgstr ""
+msgstr "복원할 수 없습니다"
 
 #: openpilot/selfdrive/ui/sunnypilot/mici/layouts/models.py
 msgid "unavailable"
-msgstr ""
+msgstr "사용할 수 없음"
 
 #: openpilot/system/ui/widgets/network.py
 msgid "unmetered"
-msgstr "비종량제"
+msgstr "무제한"
 
 #: openpilot/selfdrive/ui/layouts/settings/device.py
 msgid "up"
-msgstr "위"
+msgstr "위쪽"
 
 #: openpilot/selfdrive/ui/layouts/settings/software.py
 msgid "up to date, last checked never"
-msgstr "최신입니다. 마지막 확인: 없음"
+msgstr "최신 버전입니다. 마지막 확인: 없음"
 
 #: openpilot/selfdrive/ui/layouts/settings/software.py
 msgid "up to date, last checked {}"
-msgstr "최신입니다. 마지막 확인: {}"
+msgstr "최신 버전입니다. 마지막 확인: {}"
 
 #: openpilot/selfdrive/ui/layouts/settings/software.py
 msgid "update available"
@@ -2479,13 +2483,13 @@ msgstr "업데이트 가능"
 #: openpilot/selfdrive/ui/sunnypilot/layouts/settings/models.py
 #: openpilot/selfdrive/ui/sunnypilot/mici/layouts/models.py
 msgid "verifying"
-msgstr ""
+msgstr "검증 중"
 
 #: openpilot/selfdrive/ui/layouts/home.py
 #: openpilot/selfdrive/ui/sunnypilot/layouts/home.py
 msgid "{} ALERT"
 msgid_plural "{} ALERTS"
-msgstr[0] "{}건의 알림"
+msgstr[0] "알림 {}개"
 
 #: openpilot/selfdrive/ui/layouts/settings/software.py
 msgid "{} day ago"
@@ -2494,7 +2498,7 @@ msgstr[0] "{}일 전"
 
 #: openpilot/selfdrive/ui/sunnypilot/layouts/settings/models.py
 msgid "{} drives until the big model is ready."
-msgstr ""
+msgstr "대형 모델이 준비되기까지 주행이 {}회 남았습니다."
 
 #: openpilot/selfdrive/ui/layouts/settings/software.py
 msgid "{} hour ago"
@@ -2509,17 +2513,17 @@ msgstr[0] "{}분 전"
 #: openpilot/selfdrive/ui/mici/layouts/settings/firehose.py
 msgid "{} segment of your driving is in the training dataset so far."
 msgid_plural "{} segments of your driving is in the training dataset so far."
-msgstr[0] "현재까지 귀하의 주행 {}구간이 학습 데이터셋에 포함되었습니다."
+msgstr[0] "지금까지 주행 중 {}개 세그먼트가 학습 데이터셋에 포함되었습니다."
 
 #: openpilot/selfdrive/ui/sunnypilot/layouts/settings/models.py
 msgid "{} will drive when the chestnut is ready."
-msgstr ""
+msgstr "chestnut이 준비되면 {} 모델로 주행합니다."
 
 #: openpilot/selfdrive/ui/sunnypilot/layouts/settings/models.py
 msgid "{} will drive. If it fails during a drive, {} takes over until the next drive."
-msgstr ""
+msgstr "{} 모델로 주행합니다. 주행 중 오류가 발생하면 다음 주행 전까지 {} 모델이 대신 주행합니다."
 
 #: openpilot/selfdrive/ui/widgets/prime.py
 msgid "✓ SUBSCRIBED"
-msgstr "✓ 구독됨"
+msgstr "✓ 구독 중"
 
