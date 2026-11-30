@@ -84,6 +84,7 @@ jobs:
           fi
           echo "Models, tinygrad and camera geometry are the same as in $SOURCE_SHA"
           echo "prebuilt_sha=$PREBUILT_SHA" >> "$GITHUB_OUTPUT"
+          echo "source_sha=$SOURCE_SHA" >> "$GITHUB_OUTPUT"
 
       - name: Get the AGNOS system image
         run: |
@@ -92,7 +93,7 @@ jobs:
           sudo apt-get install -y -qq android-sdk-libsparse-utils
           SYSTEM=$(jq -c '.[] | select(.name == "system")' openpilot/common/hardware/comma/agnos.json)
           IMG="$RUNNER_TEMP/system.img"
-          echo "AGNOS $(. ./launch_env.sh && echo "$AGNOS_VERSION"): $(echo "$SYSTEM" | jq -r .url)"
+          echo "AGNOS $(set +u; . ./launch_env.sh; echo "$AGNOS_VERSION"): $(echo "$SYSTEM" | jq -r .url)"
           if [ "$(echo "$SYSTEM" | jq -r .sparse)" = "true" ]; then
             curl -fsSL --retry 3 "$(echo "$SYSTEM" | jq -r .url)" | xz -dc > "$RUNNER_TEMP/system.simg"
             simg2img "$RUNNER_TEMP/system.simg" "$IMG"
@@ -214,42 +215,117 @@ jobs:
           find openpilot/third_party/ -name '*Darwin*' -exec rm -r {} +
           du -sh .
 
-      - name: Check the result
+      - name: Check the result against the device-built prebuilt
         env:
           PREBUILT_SHA: ${{ steps.gpu.outputs.prebuilt_sha }}
+          SOURCE_SHA: ${{ steps.gpu.outputs.source_sha }}
         run: |
+          set +e
           set -uo pipefail
-          cd "$BUILD_DIR"
-          echo "::group::Compiled files"
-          find . -type f \( -name '*.so' -o -perm -u+x \) -print0 | xargs -0 file | grep -E 'ELF' | sed 's/, BuildID.*//' | sort | head -200
-          echo "::endgroup::"
+          FAILED=0
 
-          echo "::group::Libraries the compiled files need, as the device resolves them"
+          echo "::group::Libraries the compiled files need, resolved inside AGNOS"
           cat > "$RUNNER_TEMP/check.sh" <<'EOF'
           cd /data/openpilot
           missing=0
           while IFS= read -r -d '' f; do
-            # prints nothing for a file that is not a compiled one
-            out=$(ldd "$f" 2>/dev/null | grep 'not found' || true)
+            # ldd prints nothing for a file that is not a compiled one. Libraries that are built
+            # into the same folder are looked for there.
+            out=$(LD_LIBRARY_PATH="$(dirname "$f")" ldd "$f" 2>/dev/null | grep 'not found' || true)
             if [ -n "$out" ]; then echo "$f:"; echo "$out"; missing=1; fi
-          done < <(find . -type f \( -name '*.so' -o -perm -u+x \) -print0)
+          done < <(find . -type f \( -name '*.so' -o -name '*.so.*' -o -perm -u+x \) -print0)
+          [ "$missing" = 0 ] && echo "all found"
           exit $missing
           EOF
           sudo cp "$RUNNER_TEMP/check.sh" "$AGNOS_ROOT/check.sh"
-          sudo chroot "$AGNOS_ROOT" /bin/bash /check.sh
-          LDD=$?
+          sudo chroot "$AGNOS_ROOT" /bin/bash /check.sh || FAILED=1
           echo "::endgroup::"
 
-          echo "::group::Compared with the file list of the device-built $UPSTREAM_PREBUILT"
-          curl -fsSL "https://codeload.github.com/$UPSTREAM_REPO/tar.gz/$PREBUILT_SHA" | tar tz | sed 's#^[^/]*/##' | grep -v '/$' | sort > "$RUNNER_TEMP/theirs"
-          find . -type f -o -type l | sed 's#^\./##' | sort > "$RUNNER_TEMP/ours"
-          echo "only in $UPSTREAM_PREBUILT: $(comm -23 "$RUNNER_TEMP/theirs" "$RUNNER_TEMP/ours" | wc -l), only here: $(comm -13 "$RUNNER_TEMP/theirs" "$RUNNER_TEMP/ours" | wc -l)"
-          echo "--- only in $UPSTREAM_PREBUILT"
-          comm -23 "$RUNNER_TEMP/theirs" "$RUNNER_TEMP/ours" | head -150
-          echo "--- only here"
-          comm -13 "$RUNNER_TEMP/theirs" "$RUNNER_TEMP/ours" | head -150
-          echo "::endgroup::"
-          exit $LDD
+          # sunnypilot's prebuilt was compiled on a device from $SOURCE_SHA. Whatever this branch
+          # has not changed since should come out the same here.
+          mkdir -p "$RUNNER_TEMP/theirs"
+          curl -fsSL "https://codeload.github.com/$UPSTREAM_REPO/tar.gz/$PREBUILT_SHA" | tar xz -C "$RUNNER_TEMP/theirs" --strip-components=1
+          git -C "$GITHUB_WORKSPACE" diff --name-only "$SOURCE_SHA" HEAD > "$RUNNER_TEMP/changed_here"
+          cat > "$RUNNER_TEMP/compare.py" <<'EOF'
+          import filecmp
+          import os
+          import subprocess
+          import sys
+
+          ours, theirs, changed_list = sys.argv[1:4]
+          changed_here = set(open(changed_list).read().split("\n"))
+
+
+          def files(root):
+            found = set()
+            for folder, _, names in os.walk(root):
+              if ".git" in folder.split(os.sep):
+                continue
+              found.update(os.path.relpath(os.path.join(folder, n), root) for n in names)
+            return found
+
+
+          def is_elf(path):
+            if os.path.islink(path) or not os.path.isfile(path):
+              return False
+            with open(path, "rb") as f:
+              return f.read(4) == b"\x7fELF"
+
+
+          def dynamic(path):
+            """What the loader goes by: the libraries a file asks for, and where it looks for them."""
+            out = subprocess.run(["readelf", "-d", path], capture_output=True, text=True).stdout
+            return sorted(line.split(")", 1)[1].strip() for line in out.splitlines()
+                          if any(tag in line for tag in ("(NEEDED)", "(RUNPATH)", "(RPATH)", "(SONAME)")))
+
+
+          def group(title, items, limit=80):
+            items = sorted(items)
+            print(f"::group::{title}: {len(items)}")
+            for item in items[:limit]:
+              print("  " + item)
+            if len(items) > limit:
+              print(f"  ... and {len(items) - limit} more")
+            print("::endgroup::")
+
+
+          a, b = files(ours), files(theirs)
+          common = a & b
+          only_theirs, only_ours = b - a, a - b
+          failed = False
+
+          group("Only in the device-built prebuilt", only_theirs)
+          group("Only in this build", only_ours)
+
+          missing_compiled = sorted(p for p in only_theirs if is_elf(os.path.join(theirs, p)))
+          if missing_compiled:
+            failed = True
+            group("::error::Compiled files of the device-built prebuilt that this build does not have", missing_compiled)
+
+          differing = sorted(p for p in common if not filecmp.cmp(os.path.join(ours, p), os.path.join(theirs, p), shallow=False))
+          elf = [p for p in differing if is_elf(os.path.join(ours, p))]
+          other = [p for p in differing if p not in elf]
+          print(f"{len(common)} files in both, {len(common) - len(differing)} identical")
+          group("Differing files that this branch changed", [p for p in other if p in changed_here])
+          group("Differing files that this branch did not change (generated or built)", [p for p in other if p not in changed_here], limit=200)
+
+          print("::group::Compiled files: what they load, and their size")
+          for p in sorted(x for x in common if is_elf(os.path.join(ours, x))):
+            mine, their = dynamic(os.path.join(ours, p)), dynamic(os.path.join(theirs, p))
+            size, their_size = os.path.getsize(os.path.join(ours, p)), os.path.getsize(os.path.join(theirs, p))
+            same = "identical" if p not in differing else "differs"
+            verdict = "loads the same" if mine == their else "LOADS DIFFERENTLY"
+            print(f"  {p}: {same}, {size} bytes here / {their_size} on the device build, {verdict}")
+            if mine != their:
+              failed = True
+              print(f"::error::{p} asks for different libraries than the device build")
+              print("    here:   " + ", ".join(mine))
+              print("    device: " + ", ".join(their))
+          print("::endgroup::")
+          sys.exit(1 if failed else 0)
+          EOF
+          python3 "$RUNNER_TEMP/compare.py" "$BUILD_DIR" "$RUNNER_TEMP/theirs" "$RUNNER_TEMP/changed_here" || FAILED=1
+          exit $FAILED
 
       - name: Publish
         if: github.event_name == 'push' || inputs.publish
