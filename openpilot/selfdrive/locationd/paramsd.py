@@ -214,6 +214,10 @@ def retrieve_initial_vehicle_params(params: Params, CP: car.CarParams, replay: b
         if last_CP.carFingerprint != CP.carFingerprint:
           raise Exception("Car model mismatch")
 
+        # The steering ratio was learned against the tire stiffness of that drive: with another one it is off
+        if abs(last_CP.tireStiffnessFactor - CP.tireStiffnessFactor) > 1e-3:
+          raise Exception("Tire stiffness of the car changed")
+
         # Check if starting values are sane
         min_sr, max_sr = 0.5 * CP.steerRatio, 2.0 * CP.steerRatio
         steer_ratio_sane = min_sr <= lp.steerRatio <= max_sr
