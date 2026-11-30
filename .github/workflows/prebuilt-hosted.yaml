@@ -1,0 +1,267 @@
+name: prebuilt (GitHub runner)
+
+# Builds <branch>-prebuilt without a comma device.
+#
+# sunnypilot's own "sunnypilot prebuilt action" compiles on a comma device registered as a
+# self-hosted runner. This one compiles on a GitHub arm64 runner, inside the AGNOS system image
+# the device itself runs (the image named in agnos.json), so compiler, headers and libraries are
+# the device's.
+#
+# What cannot be made there are the files compiled for the device's GPU: the tinygrad models and
+# warp kernels of selfdrive/modeld. They are taken from the prebuilt branch sunnypilot builds on a
+# device, after checking that everything they are compiled from is the same in this branch.
+
+on:
+  push:
+    branches: [ ccnc-port-n, ci/prebuilt-hosted ]
+  workflow_dispatch:
+    inputs:
+      publish:
+        description: 'Publish the result as <branch>-prebuilt'
+        type: boolean
+        default: true
+
+permissions:
+  contents: write
+
+concurrency:
+  group: prebuilt-hosted-${{ github.ref_name }}
+  cancel-in-progress: true
+
+env:
+  UPSTREAM_REPO: sunnypilot/sunnypilot
+  UPSTREAM_PREBUILT: ccnc-port-prebuilt
+  AGNOS_ROOT: /mnt/agnos
+  # what the GPU-compiled files are made from
+  GPU_INPUTS: >-
+    tinygrad_repo
+    openpilot/selfdrive/modeld/SConscript
+    openpilot/selfdrive/modeld/models
+    openpilot/system/camerad/cameras/nv12_info.py
+    openpilot/common/transformations/camera.py
+    openpilot/common/transformations/model.py
+  MODELS_DIR: openpilot/selfdrive/modeld/models
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04-arm
+    timeout-minutes: 150
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+          submodules: recursive
+
+      - name: Runner
+        run: |
+          uname -a
+          nproc
+          free -g
+          df -h / /mnt "$RUNNER_TEMP" || true
+
+      - name: Pull LFS files
+        # the big model is not part of a release (see tools/release/release_files.py)
+        run: git lfs pull --exclude="openpilot/selfdrive/modeld/models/big_*"
+
+      - name: Find the files compiled for the GPU
+        id: gpu
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          PREBUILT_SHA=$(gh api "repos/$UPSTREAM_REPO/commits/$UPSTREAM_PREBUILT" --jq .sha)
+          SOURCE_SHA=$(gh api "repos/$UPSTREAM_REPO/commits/$PREBUILT_SHA" --jq .commit.message | sed -n 's/^master commit: //p')
+          echo "$UPSTREAM_REPO@$UPSTREAM_PREBUILT is $PREBUILT_SHA, built from $SOURCE_SHA"
+          [ -n "$SOURCE_SHA" ] || { echo "::error::$UPSTREAM_PREBUILT does not say which commit it was built from"; exit 1; }
+
+          # trees only: the comparison below needs no file contents
+          git remote add prebuilt-source "https://github.com/$UPSTREAM_REPO.git"
+          git fetch --quiet --depth 1 --filter=blob:none prebuilt-source "$SOURCE_SHA"
+          if ! git diff --quiet "$SOURCE_SHA" HEAD -- $GPU_INPUTS; then
+            echo "::error::The models or what they are compiled with differ from $UPSTREAM_REPO@$SOURCE_SHA, so its GPU-compiled files do not fit this branch. They need a comma device to compile."
+            git diff --name-only "$SOURCE_SHA" HEAD -- $GPU_INPUTS
+            exit 1
+          fi
+          echo "Models, tinygrad and camera geometry are the same as in $SOURCE_SHA"
+          echo "prebuilt_sha=$PREBUILT_SHA" >> "$GITHUB_OUTPUT"
+
+      - name: Get the AGNOS system image
+        run: |
+          set -euo pipefail
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq android-sdk-libsparse-utils
+          SYSTEM=$(jq -c '.[] | select(.name == "system")' openpilot/common/hardware/comma/agnos.json)
+          IMG="$RUNNER_TEMP/system.img"
+          echo "AGNOS $(. ./launch_env.sh && echo "$AGNOS_VERSION"): $(echo "$SYSTEM" | jq -r .url)"
+          if [ "$(echo "$SYSTEM" | jq -r .sparse)" = "true" ]; then
+            curl -fsSL --retry 3 "$(echo "$SYSTEM" | jq -r .url)" | xz -dc > "$RUNNER_TEMP/system.simg"
+            simg2img "$RUNNER_TEMP/system.simg" "$IMG"
+            rm "$RUNNER_TEMP/system.simg"
+          else
+            curl -fsSL --retry 3 "$(echo "$SYSTEM" | jq -r .url)" | xz -dc > "$IMG"
+          fi
+          # the same check the device makes after flashing
+          echo "$(echo "$SYSTEM" | jq -r .hash_raw | tr 'A-F' 'a-f')  $IMG" | sha256sum -c -
+          ls -la "$IMG"
+          df -h "$RUNNER_TEMP"
+
+      - name: Mount the AGNOS system
+        run: |
+          set -euo pipefail
+          BUILD_DIR="$RUNNER_TEMP/build"
+          SCONS_CACHE="$RUNNER_TEMP/scons_cache"
+          mkdir -p "$BUILD_DIR" "$SCONS_CACHE"
+          echo "BUILD_DIR=$BUILD_DIR" >> "$GITHUB_ENV"
+          echo "SCONS_CACHE=$SCONS_CACHE" >> "$GITHUB_ENV"
+
+          sudo mkdir -p /mnt/agnos-ro /mnt/agnos-upper /mnt/agnos-work "$AGNOS_ROOT"
+          sudo mount -o loop,ro "$RUNNER_TEMP/system.img" /mnt/agnos-ro
+          # the image stays untouched: everything written goes to the upper layer
+          sudo mount -t overlay overlay -o lowerdir=/mnt/agnos-ro,upperdir=/mnt/agnos-upper,workdir=/mnt/agnos-work "$AGNOS_ROOT"
+          test -f "$AGNOS_ROOT/AGNOS"
+          cat "$AGNOS_ROOT/VERSION" || true
+          cat "$AGNOS_ROOT/etc/os-release" | head -4
+
+          sudo mount -t proc proc "$AGNOS_ROOT/proc"
+          sudo mount --rbind /sys "$AGNOS_ROOT/sys"
+          sudo mount --rbind /dev "$AGNOS_ROOT/dev"
+          sudo mkdir -p "$AGNOS_ROOT/data/openpilot" "$AGNOS_ROOT/scons_cache"
+          sudo mount --bind "$BUILD_DIR" "$AGNOS_ROOT/data/openpilot"
+          sudo mount --bind "$SCONS_CACHE" "$AGNOS_ROOT/scons_cache"
+          sudo rm -f "$AGNOS_ROOT/etc/resolv.conf"
+          sudo cp /etc/resolv.conf "$AGNOS_ROOT/etc/resolv.conf"
+
+      - name: Restore the build cache
+        uses: actions/cache/restore@v4
+        with:
+          path: ${{ runner.temp }}/scons_cache
+          key: scons-prebuilt-${{ github.ref_name }}-${{ github.sha }}
+          restore-keys: |
+            scons-prebuilt-${{ github.ref_name }}-
+            scons-prebuilt-
+
+      - name: Copy the release files
+        run: |
+          set -euo pipefail
+          ./tools/release/release_files.py | xargs -0 cp -pR --parents -t "$BUILD_DIR" --
+          # This file only compiles the models and warp kernels for the GPU. Its outputs are added
+          # below from the device-built prebuilt, so there is nothing for it to do here.
+          : > "$BUILD_DIR/openpilot/selfdrive/modeld/SConscript"
+          du -sh "$BUILD_DIR"
+
+      - name: Build
+        run: |
+          set -euo pipefail
+          cat > "$RUNNER_TEMP/build.sh" <<'EOF'
+          set -eo pipefail
+          source /etc/profile
+          set -u
+          cd /data/openpilot
+          export PYTHONPATH="/data/openpilot:/data/openpilot/msgq_repo:/data/openpilot/opendbc_repo:/data/openpilot/rednose_repo:/data/openpilot/teleoprtc_repo:/data/openpilot/tinygrad_repo"
+          export CI=1
+          echo "python: $(which python3) $(python3 --version)"
+          echo "scons:  $(which scons)"
+          clang --version | head -1
+          echo "Building locationd..."
+          scons -j2 cache_dir=/scons_cache --minimal openpilot/selfdrive/locationd openpilot/sunnypilot/selfdrive/locationd
+          echo "Building the rest..."
+          SKIP_TINYGRAD_COMPILE=1 scons -j"$(nproc)" cache_dir=/scons_cache --minimal
+          EOF
+          sudo cp "$RUNNER_TEMP/build.sh" "$AGNOS_ROOT/build.sh"
+          sudo chroot "$AGNOS_ROOT" /bin/bash /build.sh
+          sudo chown -R "$(id -u):$(id -g)" "$BUILD_DIR" "$SCONS_CACHE"
+
+      - name: Save the build cache
+        if: always()
+        uses: actions/cache/save@v4
+        with:
+          path: ${{ runner.temp }}/scons_cache
+          key: scons-prebuilt-${{ github.ref_name }}-${{ github.sha }}
+
+      - name: Add the files compiled for the GPU
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PREBUILT_SHA: ${{ steps.gpu.outputs.prebuilt_sha }}
+        run: |
+          set -euo pipefail
+          gh api "repos/$UPSTREAM_REPO/contents/$MODELS_DIR?ref=$PREBUILT_SHA" \
+            --jq '.[] | select(.name | endswith(".pkl")) | "\(.sha) \(.name)"' > "$RUNNER_TEMP/gpu_files"
+          [ -s "$RUNNER_TEMP/gpu_files" ] || { echo "::error::no compiled models in $UPSTREAM_PREBUILT"; exit 1; }
+          while read -r sha name; do
+            dest="$BUILD_DIR/$MODELS_DIR/$name"
+            curl -fsSL --retry 3 -o "$dest" "https://raw.githubusercontent.com/$UPSTREAM_REPO/$PREBUILT_SHA/$MODELS_DIR/$name"
+            [ "$(git hash-object --no-filters "$dest")" = "$sha" ] || { echo "::error::$name does not match the file in $UPSTREAM_PREBUILT"; exit 1; }
+            echo "$(du -h "$dest" | cut -f1)  $name"
+          done < "$RUNNER_TEMP/gpu_files"
+
+      - name: Strip the release tree
+        run: |
+          set -euo pipefail
+          cd "$BUILD_DIR"
+          touch prebuilt
+          find . -name '*.a' -delete
+          find . -name '*.o' -delete
+          find . -name '*.os' -delete
+          find . -name '*.pyc' -delete
+          find . -name 'moc_*' -delete
+          find . -name '__pycache__' -type d -exec rm -rf {} +
+          find . -name 'SConstruct' -delete
+          find . -name 'SConscript' -delete
+          rm -rf .sconsign.dblite Jenkinsfile tools/release/ release/
+          rm -f openpilot/selfdrive/modeld/models/*.onnx*
+          rm -f openpilot/sunnypilot/modeld*/models/*.onnx*
+          find openpilot/third_party/ -name '*x86*' -exec rm -r {} +
+          find openpilot/third_party/ -name '*Darwin*' -exec rm -r {} +
+          du -sh .
+
+      - name: Check the result
+        env:
+          PREBUILT_SHA: ${{ steps.gpu.outputs.prebuilt_sha }}
+        run: |
+          set -uo pipefail
+          cd "$BUILD_DIR"
+          echo "::group::Compiled files"
+          find . -type f \( -name '*.so' -o -perm -u+x \) -print0 | xargs -0 file | grep -E 'ELF' | sed 's/, BuildID.*//' | sort | head -200
+          echo "::endgroup::"
+
+          echo "::group::Libraries the compiled files need, as the device resolves them"
+          cat > "$RUNNER_TEMP/check.sh" <<'EOF'
+          cd /data/openpilot
+          missing=0
+          while IFS= read -r -d '' f; do
+            # prints nothing for a file that is not a compiled one
+            out=$(ldd "$f" 2>/dev/null | grep 'not found' || true)
+            if [ -n "$out" ]; then echo "$f:"; echo "$out"; missing=1; fi
+          done < <(find . -type f \( -name '*.so' -o -perm -u+x \) -print0)
+          exit $missing
+          EOF
+          sudo cp "$RUNNER_TEMP/check.sh" "$AGNOS_ROOT/check.sh"
+          sudo chroot "$AGNOS_ROOT" /bin/bash /check.sh
+          LDD=$?
+          echo "::endgroup::"
+
+          echo "::group::Compared with the file list of the device-built $UPSTREAM_PREBUILT"
+          curl -fsSL "https://codeload.github.com/$UPSTREAM_REPO/tar.gz/$PREBUILT_SHA" | tar tz | sed 's#^[^/]*/##' | grep -v '/$' | sort > "$RUNNER_TEMP/theirs"
+          find . -type f -o -type l | sed 's#^\./##' | sort > "$RUNNER_TEMP/ours"
+          echo "only in $UPSTREAM_PREBUILT: $(comm -23 "$RUNNER_TEMP/theirs" "$RUNNER_TEMP/ours" | wc -l), only here: $(comm -13 "$RUNNER_TEMP/theirs" "$RUNNER_TEMP/ours" | wc -l)"
+          echo "--- only in $UPSTREAM_PREBUILT"
+          comm -23 "$RUNNER_TEMP/theirs" "$RUNNER_TEMP/ours" | head -150
+          echo "--- only here"
+          comm -13 "$RUNNER_TEMP/theirs" "$RUNNER_TEMP/ours" | head -150
+          echo "::endgroup::"
+          exit $LDD
+
+      - name: Publish
+        if: github.event_name == 'push' || inputs.publish
+        run: |
+          set -euo pipefail
+          git config --global user.email "github-actions[bot]@users.noreply.github.com"
+          git config --global user.name "github-actions[bot]"
+          VERSION="$(date '+%Y.%m.%d')-${{ github.run_number }}"
+          release/ci/publish.sh \
+            "$GITHUB_WORKSPACE" \
+            "$BUILD_DIR" \
+            "${{ github.ref_name }}-prebuilt" \
+            "$VERSION" \
+            "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" \
+            "prebuilt-hosted"
