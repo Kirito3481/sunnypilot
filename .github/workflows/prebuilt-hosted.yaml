@@ -1,0 +1,212 @@
+name: prebuilt (GitHub runner)
+
+# Builds <branch>-prebuilt without a comma device.
+#
+# sunnypilot's own "sunnypilot prebuilt action" compiles on a comma device registered as a
+# self-hosted runner. This one compiles on a GitHub arm64 runner, inside the AGNOS system image
+# the device itself runs (the image named in agnos.json), so compiler, headers and libraries are
+# the device's.
+#
+# What cannot be made there are the files compiled for the device's GPU: the tinygrad models and
+# warp kernels of selfdrive/modeld. They are taken from the prebuilt branch sunnypilot builds on a
+# device, after checking that everything they are compiled from is the same in this branch.
+#
+# That device-built prebuilt is also what the build environment is checked against: before this
+# branch is built, the commit sunnypilot built is built here, and the result has to be the same.
+
+on:
+  push:
+    branches: [ ccnc-port-n ]
+  workflow_dispatch:
+    inputs:
+      publish:
+        description: 'Publish the result as <branch>-prebuilt'
+        type: boolean
+        default: true
+
+permissions:
+  contents: write
+
+concurrency:
+  group: prebuilt-hosted-${{ github.ref_name }}
+  cancel-in-progress: true
+
+env:
+  UPSTREAM_REPO: sunnypilot/sunnypilot
+  UPSTREAM_PREBUILT: ccnc-port-prebuilt
+  AGNOS_ROOT: /mnt/agnos
+  SCRIPTS: .github/workflows/prebuilt-hosted
+  MODELS_DIR: openpilot/selfdrive/modeld/models
+  # what the GPU-compiled files are made from
+  GPU_INPUTS: >-
+    tinygrad_repo
+    openpilot/selfdrive/modeld/SConscript
+    openpilot/selfdrive/modeld/models
+    openpilot/system/camerad/cameras/nv12_info.py
+    openpilot/common/transformations/camera.py
+    openpilot/common/transformations/model.py
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04-arm
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+          submodules: recursive
+
+      - name: Pull LFS files
+        # the big model is not part of a release (see tools/release/release_files.py)
+        run: git lfs pull --exclude="openpilot/selfdrive/modeld/models/big_*"
+
+      - name: Get the device-built prebuilt
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          PREBUILT_SHA=$(gh api "repos/$UPSTREAM_REPO/commits/$UPSTREAM_PREBUILT" --jq .sha)
+          SOURCE_SHA=$(gh api "repos/$UPSTREAM_REPO/commits/$PREBUILT_SHA" --jq .commit.message | sed -n 's/^master commit: //p')
+          echo "$UPSTREAM_REPO@$UPSTREAM_PREBUILT is $PREBUILT_SHA, built from $SOURCE_SHA"
+          [ -n "$SOURCE_SHA" ] || { echo "::error::$UPSTREAM_PREBUILT does not say which commit it was built from"; exit 1; }
+          echo "SOURCE_SHA=$SOURCE_SHA" >> "$GITHUB_ENV"
+
+          # trees only: files are fetched when their contents are asked for
+          git remote add prebuilt-source "https://github.com/$UPSTREAM_REPO.git"
+          git fetch --quiet --depth 1 --filter=blob:none prebuilt-source "$SOURCE_SHA"
+          if ! git diff --quiet "$SOURCE_SHA" HEAD -- $GPU_INPUTS; then
+            echo "::error::The models or what they are compiled with differ from $UPSTREAM_REPO@$SOURCE_SHA, so its GPU-compiled files do not fit this branch. They need a comma device to compile."
+            git diff --name-only "$SOURCE_SHA" HEAD -- $GPU_INPUTS
+            exit 1
+          fi
+          echo "Models, tinygrad and camera geometry are the same as in $SOURCE_SHA"
+
+          mkdir -p "$RUNNER_TEMP/device" "$RUNNER_TEMP/gpu"
+          curl -fsSL --retry 3 "https://codeload.github.com/$UPSTREAM_REPO/tar.gz/$PREBUILT_SHA" | tar xz -C "$RUNNER_TEMP/device" --strip-components=1
+          cp "$RUNNER_TEMP/device/$MODELS_DIR"/*.pkl "$RUNNER_TEMP/gpu/"
+          # the download against the list GitHub gives for that commit
+          gh api "repos/$UPSTREAM_REPO/contents/$MODELS_DIR?ref=$PREBUILT_SHA" \
+            --jq '.[] | select(.name | endswith(".pkl")) | "\(.sha) \(.name)"' > "$RUNNER_TEMP/gpu_files"
+          [ "$(wc -l < "$RUNNER_TEMP/gpu_files")" = "$(ls "$RUNNER_TEMP/gpu" | wc -l)" ]
+          while read -r sha name; do
+            [ "$(git hash-object --no-filters "$RUNNER_TEMP/gpu/$name")" = "$sha" ] || { echo "::error::$name does not match the file in $UPSTREAM_PREBUILT"; exit 1; }
+            echo "$(du -h "$RUNNER_TEMP/gpu/$name" | cut -f1)  $name"
+          done < "$RUNNER_TEMP/gpu_files"
+
+      - name: Get the AGNOS system image
+        id: agnos
+        run: |
+          set -euo pipefail
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq android-sdk-libsparse-utils
+          SYSTEM=$(jq -c '.[] | select(.name == "system")' openpilot/common/hardware/comma/agnos.json)
+          IMG="$RUNNER_TEMP/system.img"
+          echo "AGNOS $(set +u; . ./launch_env.sh; echo "$AGNOS_VERSION"): $(echo "$SYSTEM" | jq -r .url)"
+          if [ "$(echo "$SYSTEM" | jq -r .sparse)" = "true" ]; then
+            curl -fsSL --retry 3 "$(echo "$SYSTEM" | jq -r .url)" | xz -dc > "$RUNNER_TEMP/system.simg"
+            simg2img "$RUNNER_TEMP/system.simg" "$IMG"
+            rm "$RUNNER_TEMP/system.simg"
+          else
+            curl -fsSL --retry 3 "$(echo "$SYSTEM" | jq -r .url)" | xz -dc > "$IMG"
+          fi
+          # the same check the device makes after flashing
+          HASH=$(echo "$SYSTEM" | jq -r .hash_raw | tr 'A-F' 'a-f')
+          echo "$HASH  $IMG" | sha256sum -c -
+          echo "hash=$HASH" >> "$GITHUB_OUTPUT"
+
+      - name: Mount the AGNOS system
+        run: |
+          set -euo pipefail
+          BUILD_DIR="$RUNNER_TEMP/build"
+          SCONS_CACHE="$RUNNER_TEMP/scons_cache"
+          mkdir -p "$BUILD_DIR" "$SCONS_CACHE"
+          echo "BUILD_DIR=$BUILD_DIR" >> "$GITHUB_ENV"
+          echo "SCONS_CACHE=$SCONS_CACHE" >> "$GITHUB_ENV"
+
+          sudo mkdir -p /mnt/agnos-ro /mnt/agnos-upper /mnt/agnos-work "$AGNOS_ROOT"
+          sudo mount -o loop,ro "$RUNNER_TEMP/system.img" /mnt/agnos-ro
+          # the image stays untouched: everything written goes to the upper layer
+          sudo mount -t overlay overlay -o lowerdir=/mnt/agnos-ro,upperdir=/mnt/agnos-upper,workdir=/mnt/agnos-work "$AGNOS_ROOT"
+          test -f "$AGNOS_ROOT/AGNOS"
+          echo "AGNOS $(cat "$AGNOS_ROOT/VERSION"), $(. "$AGNOS_ROOT/etc/os-release"; echo "$PRETTY_NAME")"
+
+          sudo mount -t proc proc "$AGNOS_ROOT/proc"
+          sudo mount --rbind /sys "$AGNOS_ROOT/sys"
+          sudo mount --rbind /dev "$AGNOS_ROOT/dev"
+          # msgq builds the camera buffers for the device's memory allocator only where this
+          # device node exists. It is there on a device and not on this runner.
+          sudo touch "$AGNOS_ROOT/dev/ion"
+          sudo mkdir -p "$AGNOS_ROOT/data/openpilot" "$AGNOS_ROOT/scons_cache"
+          sudo mount --bind "$SCONS_CACHE" "$AGNOS_ROOT/scons_cache"
+          sudo rm -f "$AGNOS_ROOT/etc/resolv.conf"
+          sudo cp /etc/resolv.conf "$AGNOS_ROOT/etc/resolv.conf"
+
+      - name: Restore the build cache
+        uses: actions/cache/restore@v4
+        with:
+          path: ${{ runner.temp }}/scons_cache
+          # objects compiled in another AGNOS version must not be reused
+          key: scons-prebuilt-${{ steps.agnos.outputs.hash }}-${{ github.ref_name }}-${{ github.sha }}
+          restore-keys: |
+            scons-prebuilt-${{ steps.agnos.outputs.hash }}-${{ github.ref_name }}-
+            scons-prebuilt-${{ steps.agnos.outputs.hash }}-
+
+      - name: Copy the release files
+        run: |
+          set -euo pipefail
+          ./tools/release/release_files.py | xargs -0 cp -pR --parents -t "$BUILD_DIR" --
+          # This file only compiles the models and warp kernels for the GPU. Its outputs are
+          # added from the device-built prebuilt, so there is nothing for it to do here.
+          : > "$BUILD_DIR/$(dirname "$MODELS_DIR")/SConscript"
+          du -sh "$BUILD_DIR"
+
+      - name: Check the build environment against the device-built prebuilt
+        run: |
+          set -uo pipefail
+          REFERENCE="$RUNNER_TEMP/reference"
+          status=0
+          bash "$SCRIPTS/make_reference.sh" "$BUILD_DIR" "$REFERENCE" "$SOURCE_SHA" || status=$?
+          if [ "$status" = 2 ]; then
+            echo "Skipped: see the warning above."
+            exit 0
+          fi
+          [ "$status" = 0 ] || exit "$status"
+          set -e
+          bash "$SCRIPTS/build_in_agnos.sh" "$REFERENCE"
+          bash "$SCRIPTS/assemble.sh" "$REFERENCE" "$RUNNER_TEMP/gpu"
+          python3 "$SCRIPTS/compare.py" reference "$REFERENCE" "$RUNNER_TEMP/device"
+
+      - name: Build
+        run: |
+          set -euo pipefail
+          bash "$SCRIPTS/build_in_agnos.sh" "$BUILD_DIR"
+          bash "$SCRIPTS/assemble.sh" "$BUILD_DIR" "$RUNNER_TEMP/gpu"
+
+      - name: Save the build cache
+        if: always()
+        uses: actions/cache/save@v4
+        with:
+          path: ${{ runner.temp }}/scons_cache
+          key: scons-prebuilt-${{ steps.agnos.outputs.hash }}-${{ github.ref_name }}-${{ github.sha }}
+
+      - name: Check the result
+        run: |
+          set -euo pipefail
+          bash "$SCRIPTS/check_libraries.sh" "$BUILD_DIR"
+          git diff --name-only "$SOURCE_SHA" HEAD > "$RUNNER_TEMP/changed_here"
+          python3 "$SCRIPTS/compare.py" report "$BUILD_DIR" "$RUNNER_TEMP/device" "$RUNNER_TEMP/changed_here"
+
+      - name: Publish
+        if: github.event_name == 'push' || inputs.publish
+        run: |
+          set -euo pipefail
+          git config --global user.email "github-actions[bot]@users.noreply.github.com"
+          git config --global user.name "github-actions[bot]"
+          VERSION="$(date '+%Y.%m.%d')-${{ github.run_number }}"
+          release/ci/publish.sh \
+            "$GITHUB_WORKSPACE" \
+            "$BUILD_DIR" \
+            "${{ github.ref_name }}-prebuilt" \
+            "$VERSION" \
+            "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" \
+            "prebuilt-hosted"
