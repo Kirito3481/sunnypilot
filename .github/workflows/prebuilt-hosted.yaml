@@ -16,7 +16,7 @@ name: prebuilt (GitHub runner)
 
 on:
   push:
-    branches: [ ccnc-port-n, ci/prebuilt-hosted ]
+    branches: [ ccnc-port-n ]
   workflow_dispatch:
     inputs:
       publish:

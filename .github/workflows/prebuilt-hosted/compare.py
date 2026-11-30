@@ -20,8 +20,6 @@ import sys
 NEVER_THE_SAME = [
   # the Kalman filter code is generated with random names for its output arguments
   r".*/locationd/models/generated/[^/]+\.(cpp|h|so)$",
-  # lists the commands of this build
-  r"compile_commands\.json$",
   # written when the tree is published
   r"openpilot/sunnypilot/common/version\.h$",
 ]
