@@ -58,7 +58,10 @@ TAG_DELETE_PROFILE = 0xBF33
 TAG_BPP = 0xBF36
 TAG_PROFILE_INSTALL_RESULT = 0xBF37
 TAG_AUTH_SERVER = 0xBF38
+TAG_EUICC_DATA = 0xBF3E
 TAG_CANCEL_SESSION = 0xBF41
+TAG_TAG_LIST = 0x5C
+TAG_EID = 0x5A
 TAG_OK = 0xA0
 
 PROFILE_OK = 0x00
@@ -396,6 +399,12 @@ def list_profiles(client: AtClient) -> list[dict]:
   return decode_profiles(es10x_command(client, TAG_PROFILE_INFO_LIST.to_bytes(2, "big") + b"\x00"))
 
 
+def get_eid(client: AtClient) -> str:
+  """The eUICC's identifier (32 digits), which carriers ask for to issue a profile. SGP.22 §5.7.20."""
+  response = es10x_command(client, encode_tlv(TAG_EUICC_DATA, encode_tlv(TAG_TAG_LIST, bytes([TAG_EID]))))
+  return require_tag(require_tag(response, TAG_EUICC_DATA, "GetEuiccDataResponse"), TAG_EID, "EID").hex().upper()
+
+
 def set_profile_nickname(client: AtClient, iccid: str, nickname: str) -> None:
   nickname_bytes = nickname.encode("utf-8")
   if len(nickname_bytes) > 64:
@@ -727,6 +736,10 @@ class LPA(LPABase):
 
   def get_active_profile(self) -> Profile | None:
     return None
+
+  def get_eid(self) -> str:
+    with self._acquire_channel():
+      return get_eid(self._client)
 
   def process_notifications(self) -> None:
     if not system_time_valid():

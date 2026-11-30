@@ -101,6 +101,7 @@ msgid "A chime and on-screen alert will play when you are stopped, and the vehic
 msgstr ""
 
 #: openpilot/selfdrive/ui/mici/layouts/settings/firehose.py
+#: openpilot/selfdrive/ui/sunnypilot/layouts/settings/esim.py
 msgid "ACTIVE"
 msgstr ""
 
@@ -142,6 +143,10 @@ msgstr ""
 
 #: openpilot/selfdrive/selfdrived/events.py
 msgid "Adaptive Cruise Disabled"
+msgstr ""
+
+#: openpilot/selfdrive/ui/sunnypilot/layouts/settings/esim.py
+msgid "Add Profile"
 msgstr ""
 
 #: openpilot/selfdrive/ui/sunnypilot/layouts/settings/models.py
@@ -305,6 +310,7 @@ msgstr ""
 #: openpilot/selfdrive/ui/sunnypilot/layouts/onboarding.py
 #: openpilot/selfdrive/ui/sunnypilot/layouts/settings/cruise_sub_layouts/speed_limit_policy.py
 #: openpilot/selfdrive/ui/sunnypilot/layouts/settings/cruise_sub_layouts/speed_limit_settings.py
+#: openpilot/selfdrive/ui/sunnypilot/layouts/settings/esim.py
 #: openpilot/selfdrive/ui/sunnypilot/layouts/settings/steering_sub_layouts/lane_change_settings.py
 #: openpilot/selfdrive/ui/sunnypilot/layouts/settings/steering_sub_layouts/mads_settings.py
 #: openpilot/selfdrive/ui/sunnypilot/layouts/settings/steering_sub_layouts/torque_settings.py
@@ -474,6 +480,7 @@ msgstr ""
 msgid "Camera Malfunction: Reboot Your Device"
 msgstr ""
 
+#: openpilot/selfdrive/ui/sunnypilot/layouts/settings/esim.py
 #: openpilot/selfdrive/ui/sunnypilot/layouts/settings/models.py
 #: openpilot/system/ui/widgets/confirm_dialog.py
 #: openpilot/system/ui/widgets/keyboard.py
@@ -648,6 +655,10 @@ msgstr ""
 msgid "Cooperative Steering (Beta)"
 msgstr ""
 
+#: openpilot/selfdrive/ui/sunnypilot/layouts/settings/esim.py
+msgid "Could not read the SIM"
+msgstr ""
+
 #: openpilot/selfdrive/ui/sunnypilot/layouts/settings/osm.py
 msgid "Country"
 msgstr ""
@@ -696,8 +707,13 @@ msgstr ""
 msgid "Customize Torque Params"
 msgstr ""
 
+#: openpilot/selfdrive/ui/sunnypilot/layouts/settings/esim.py
 #: openpilot/selfdrive/ui/sunnypilot/layouts/settings/osm.py
 msgid "DELETE"
+msgstr ""
+
+#: openpilot/selfdrive/ui/sunnypilot/layouts/settings/esim.py
+msgid "DELETING..."
 msgstr ""
 
 #: openpilot/selfdrive/ui/sunnypilot/layouts/sidebar.py
@@ -748,6 +764,14 @@ msgstr ""
 
 #: openpilot/selfdrive/ui/sunnypilot/layouts/settings/steering.py
 msgid "Delay before lateral control resumes after the turn signal ends."
+msgstr ""
+
+#: openpilot/selfdrive/ui/sunnypilot/layouts/settings/esim.py
+msgid "Delete"
+msgstr ""
+
+#: openpilot/selfdrive/ui/sunnypilot/layouts/settings/esim.py
+msgid "Delete the eSIM profile \"{}\"? To use it again you will need a new QR code from your carrier."
 msgstr ""
 
 #: openpilot/selfdrive/ui/layouts/settings/settings.py
@@ -985,6 +1009,7 @@ msgstr ""
 msgid "Enable"
 msgstr "Увімкнути"
 
+#: openpilot/selfdrive/ui/sunnypilot/layouts/settings/esim.py
 #: openpilot/selfdrive/ui/sunnypilot/layouts/settings/vehicle/brands/tesla.py
 msgid "Enable \"Always Offroad\" in Device panel, or turn vehicle off to change."
 msgstr ""
@@ -1119,6 +1144,7 @@ msgid "Ensure road ahead is clear"
 msgstr ""
 
 #: openpilot/selfdrive/ui/mici/layouts/settings/network/esim_ui.py
+#: openpilot/selfdrive/ui/sunnypilot/layouts/settings/esim.py
 msgid "Ensure you're connected to the internet and try again."
 msgstr ""
 
@@ -1129,6 +1155,10 @@ msgstr "Введіть APN"
 #: openpilot/system/ui/widgets/network.py
 msgid "Enter SSID"
 msgstr "Введіть SSID"
+
+#: openpilot/selfdrive/ui/sunnypilot/layouts/settings/esim.py
+msgid "Enter a name"
+msgstr ""
 
 #: openpilot/selfdrive/ui/sunnypilot/layouts/settings/vehicle/platform_selector.py
 msgid "Enter model year (e.g., 2021) and model (Toyota Corolla):"
@@ -1350,6 +1380,10 @@ msgstr ""
 msgid "Hidden Network"
 msgstr "Прихована мережа"
 
+#: openpilot/selfdrive/ui/sunnypilot/layouts/settings/esim.py
+msgid "Hold the eSIM QR code up to the camera"
+msgstr ""
+
 #: openpilot/selfdrive/ui/sunnypilot/layouts/settings/trips.py
 msgid "Hours"
 msgstr ""
@@ -1401,6 +1435,10 @@ msgstr ""
 #: openpilot/selfdrive/ui/layouts/settings/software.py
 msgid "Install Update"
 msgstr "Встановити оновлення"
+
+#: openpilot/selfdrive/ui/sunnypilot/layouts/settings/esim.py
+msgid "Installing eSIM profile..."
+msgstr ""
 
 #: openpilot/selfdrive/ui/sunnypilot/layouts/settings/cruise.py
 msgid "Intelligent Cruise Button Management (ICBM) (Alpha)"
@@ -1505,6 +1543,7 @@ msgstr ""
 msgid "Live Steer Delay:"
 msgstr ""
 
+#: openpilot/selfdrive/ui/sunnypilot/layouts/settings/esim.py
 #: openpilot/selfdrive/ui/sunnypilot/layouts/settings/osm.py
 msgid "Loading..."
 msgstr ""
@@ -1536,6 +1575,10 @@ msgstr ""
 
 #: openpilot/selfdrive/ui/sunnypilot/layouts/settings/vehicle/brands/tesla.py
 msgid "MADS Screen Activation"
+msgstr ""
+
+#: openpilot/selfdrive/ui/sunnypilot/layouts/settings/network.py
+msgid "MANAGE"
 msgstr ""
 
 #: openpilot/selfdrive/ui/mici/onroad/hud_renderer.py
@@ -1651,6 +1694,10 @@ msgstr ""
 msgid "No SSH keys found for user '{}'"
 msgstr "Користувач '{}' не має ключів на GitHub"
 
+#: openpilot/selfdrive/ui/sunnypilot/layouts/settings/esim.py
+msgid "No eSIM detected"
+msgstr ""
+
 #: openpilot/selfdrive/ui/sunnypilot/layouts/settings/models.py
 #: openpilot/selfdrive/ui/sunnypilot/mici/layouts/models.py
 msgid "No models are available for this hardware yet. Connect to the internet and refresh the model list."
@@ -1658,6 +1705,10 @@ msgstr ""
 
 #: openpilot/selfdrive/ui/sunnypilot/mici/layouts/models.py
 msgid "No models available"
+msgstr ""
+
+#: openpilot/selfdrive/ui/sunnypilot/layouts/settings/esim.py
+msgid "No profiles"
 msgstr ""
 
 #: openpilot/selfdrive/ui/widgets/offroad_alerts.py
@@ -1694,6 +1745,10 @@ msgstr ""
 
 #: openpilot/selfdrive/ui/sunnypilot/layouts/settings/sunnylink.py
 msgid "Not Sponsor"
+msgstr ""
+
+#: openpilot/common/esim/lpa.py
+msgid "Not enough memory on the eUICC to install this profile."
 msgstr ""
 
 #: openpilot/selfdrive/ui/sunnypilot/layouts/settings/vehicle/platform_selector.py
@@ -1733,6 +1788,7 @@ msgstr ""
 msgid "OFFLINE"
 msgstr "ОФЛАЙН"
 
+#: openpilot/selfdrive/ui/sunnypilot/layouts/settings/esim.py
 #: openpilot/selfdrive/ui/sunnypilot/layouts/settings/sunnylink.py
 #: openpilot/system/ui/widgets/confirm_dialog.py
 #: openpilot/system/ui/widgets/html_render.py
@@ -1987,6 +2043,10 @@ msgstr "Попередньо перегляньте камеру, спрямов
 msgid "Process Not Running"
 msgstr ""
 
+#: openpilot/common/esim/lpa.py
+msgid "Profile installation failed. The QR code may have already been used."
+msgstr ""
+
 #: openpilot/selfdrive/ui/widgets/pairing_dialog.py
 msgid "QR Code Error"
 msgstr "Помилка QR-коду"
@@ -2015,6 +2075,10 @@ msgstr ""
 #: openpilot/selfdrive/ui/widgets/ssh_key.py
 msgid "REMOVE"
 msgstr "ВИДАЛИТИ"
+
+#: openpilot/selfdrive/ui/sunnypilot/layouts/settings/esim.py
+msgid "RENAME"
+msgstr ""
 
 #: openpilot/selfdrive/ui/layouts/settings/device.py
 msgid "RESET"
@@ -2225,6 +2289,14 @@ msgstr ""
 
 #: openpilot/selfdrive/ui/sunnypilot/layouts/sidebar.py
 msgid "SUNNYLINK"
+msgstr ""
+
+#: openpilot/selfdrive/ui/sunnypilot/layouts/settings/esim.py
+msgid "SWITCH"
+msgstr ""
+
+#: openpilot/selfdrive/ui/sunnypilot/layouts/settings/esim.py
+msgid "SWITCHING..."
 msgstr ""
 
 #: openpilot/selfdrive/ui/sunnypilot/layouts/settings/network.py
@@ -2641,6 +2713,18 @@ msgstr "Цільова гілка"
 msgid "Tethering Password"
 msgstr "Пароль для точки доступу"
 
+#: openpilot/common/esim/lpa.py
+msgid "The SM-DP+ server is temporarily unavailable. Try again later."
+msgstr ""
+
+#: openpilot/common/esim/lpa.py
+msgid "The SM-DP+ server refused this request."
+msgstr ""
+
+#: openpilot/common/esim/lpa.py
+msgid "The device is not compatible with this eSIM profile."
+msgstr ""
+
 #: openpilot/selfdrive/ui/sunnypilot/layouts/settings/device.py
 msgid "The reset cannot be undone. You have been warned."
 msgstr ""
@@ -2655,6 +2739,30 @@ msgstr ""
 
 #: openpilot/selfdrive/selfdrived/alerts_offroad.json
 msgid "This branch will not receive any more functional updates. ccNC support is moving to master. See the ccNC Port topic on community.sunnypilot.ai for what you need to do."
+msgstr ""
+
+#: openpilot/selfdrive/ui/sunnypilot/layouts/settings/esim.py
+msgid "This can take a minute. Keep the device connected to the internet."
+msgstr ""
+
+#: openpilot/common/esim/lpa.py
+msgid "This eSIM profile download has already been completed."
+msgstr ""
+
+#: openpilot/common/esim/lpa.py
+msgid "This eSIM profile has been revoked by the carrier."
+msgstr ""
+
+#: openpilot/common/esim/lpa.py
+msgid "This eSIM profile has expired. Please request a new QR code."
+msgstr ""
+
+#: openpilot/common/esim/lpa.py
+msgid "This eSIM profile is already installed on another device. Please use a new QR code."
+msgstr ""
+
+#: openpilot/common/esim/lpa.py
+msgid "This eSIM profile is already installed on this device."
 msgstr ""
 
 #: openpilot/selfdrive/ui/sunnypilot/layouts/settings/cruise.py
@@ -2688,6 +2796,10 @@ msgstr ""
 
 #: openpilot/selfdrive/ui/sunnypilot/layouts/settings/visuals.py
 msgid "This feature requires sunnypilot longitudinal control to be available."
+msgstr ""
+
+#: openpilot/selfdrive/ui/sunnypilot/layouts/settings/esim.py
+msgid "This is not an eSIM QR code"
 msgstr ""
 
 #: openpilot/selfdrive/ui/sunnypilot/layouts/settings/sunnylink.py
@@ -3079,6 +3191,7 @@ msgstr ""
 #: openpilot/selfdrive/ui/mici/layouts/settings/network/esim_ui.py
 #: openpilot/selfdrive/ui/mici/onroad/cabin_camera_dialog.py
 #: openpilot/selfdrive/ui/onroad/cabin_camera_dialog.py
+#: openpilot/selfdrive/ui/sunnypilot/layouts/settings/esim.py
 msgid "camera starting"
 msgstr "запуск камери"
 
@@ -3170,6 +3283,15 @@ msgstr ""
 msgid "downloading..."
 msgstr "завантажую..."
 
+#: openpilot/selfdrive/ui/sunnypilot/layouts/settings/esim.py
+#: openpilot/selfdrive/ui/sunnypilot/layouts/settings/network.py
+msgid "eSIM"
+msgstr ""
+
+#: openpilot/selfdrive/ui/sunnypilot/layouts/settings/esim.py
+msgid "eSIM profiles cannot be changed while comma prime is active."
+msgstr ""
+
 #: openpilot/selfdrive/ui/sunnypilot/mici/layouts/sunnylink.py
 msgid "enable sunnylink"
 msgstr ""
@@ -3194,9 +3316,14 @@ msgstr ""
 msgid "finalizing update..."
 msgstr "завершую..."
 
+#: openpilot/selfdrive/ui/sunnypilot/layouts/settings/esim.py
 #: openpilot/system/ui/widgets/network.py
 msgid "for \"{}\""
 msgstr "для \"{}\""
+
+#: openpilot/selfdrive/ui/sunnypilot/layouts/settings/esim.py
+msgid "for the new eSIM profile"
+msgstr ""
 
 #: openpilot/selfdrive/ui/sunnypilot/mici/layouts/models.py
 msgid "getting ready"

@@ -2,7 +2,7 @@ import tempfile
 from pathlib import Path
 
 from openpilot.common.test import OpenpilotTestCase
-from openpilot.selfdrive.ui.translations.potools import extract_alert_strings, extract_strings
+from openpilot.selfdrive.ui.translations.potools import extract_alert_strings, extract_message_tables, extract_strings
 
 UI_SOURCE = '''
 a = tr("One piece")
@@ -38,6 +38,16 @@ class SoftDisableAlert(Alert):
 EVENTS = {1: {"a": Alert("Static one", "Static two", 1, 2), "b": soft_disable_alert("From a factory")}}
 '''
 
+TABLE_SOURCE = '''
+PLAIN_ERROR_MESSAGES = {1: "First message", 2: "Second message"}
+TYPED_ERROR_MESSAGES: dict[tuple[str, str], str] = {("1", "2"): "Typed message " + "in two parts"}
+ERROR_CODES = {1: "notAMessage"}
+NOT_A_TABLE_MESSAGES = "Just a text"
+
+def f():
+  LOCAL_MESSAGES = {1: "Inside a function"}
+'''
+
 
 class TestExtraction(OpenpilotTestCase):
   def _extract(self, extractor, source: str) -> dict:
@@ -49,6 +59,10 @@ class TestExtraction(OpenpilotTestCase):
     entries = self._extract(extract_strings, UI_SOURCE)
     assert set(entries) == {"One piece", "Split over two lines or three", "Marked for later", "{} file"}
     assert entries["{} file"].msgid_plural == "{} files left"
+
+  def test_message_tables(self):
+    entries = self._extract(extract_message_tables, TABLE_SOURCE)
+    assert set(entries) == {"First message", "Second message", "Typed message in two parts"}
 
   def test_alert_texts(self):
     entries = self._extract(extract_alert_strings, ALERT_SOURCE)

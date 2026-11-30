@@ -8,7 +8,9 @@ import threading
 import time
 import pyray as rl
 
+from openpilot.selfdrive.ui.sunnypilot.layouts.settings.esim import EsimLayout
 from openpilot.system.ui.lib.multilang import tr
+from openpilot.system.ui.sunnypilot.widgets.list_view import button_item_sp
 from openpilot.system.ui.widgets.button import Button, ButtonStyle
 from openpilot.system.ui.widgets.network import NetworkUI, PanelType
 
@@ -22,6 +24,32 @@ class NetworkUISP(NetworkUI):
 
     self._scanning = False
     self._wifi_manager.add_callbacks(networks_updated=self._on_networks_updated)
+
+    # eSIM profiles: opened from the advanced panel, where the other cellular settings are
+    self._esim_panel = EsimLayout(self._close_esim)
+    self._esim_open = False
+    self._esim_btn = button_item_sp(lambda: tr("eSIM"), lambda: tr("MANAGE"), callback=self._open_esim)
+    advanced_items = self._advanced_panel._scroller
+    advanced_items.add_widget(self._esim_btn)
+    advanced_items._items.insert(advanced_items._items.index(self._advanced_panel._roaming_btn), advanced_items._items.pop())
+
+  def show_event(self):
+    super().show_event()
+    self._close_esim()
+
+  def hide_event(self):
+    super().hide_event()
+    self._close_esim()
+
+  def _open_esim(self):
+    if not self._esim_open:
+      self._esim_open = True
+      self._esim_panel.show_event()
+
+  def _close_esim(self):
+    if self._esim_open:
+      self._esim_open = False
+      self._esim_panel.hide_event()
 
   def _scan_clicked(self):
     self._scanning = True
@@ -39,6 +67,10 @@ class NetworkUISP(NetworkUI):
       self.scan_button.set_enabled(True)
 
   def _render(self, _):
+    if self._esim_open:
+      self._esim_panel.render(self._rect)
+      return
+
     super()._render(_)
 
     if self._current_panel == PanelType.WIFI:
