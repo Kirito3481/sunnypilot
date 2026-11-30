@@ -3328,7 +3328,16 @@ msgstr "다운로드됨"
 msgid "downloading"
 msgstr "다운로드 중"
 
+#: openpilot/selfdrive/ui/sunnypilot/layouts/settings/software.py
+msgid "downloading large files..."
+msgstr "대용량 파일 다운로드 중..."
+
+#: openpilot/selfdrive/ui/sunnypilot/layouts/settings/software.py
+msgid "downloading system update..."
+msgstr "시스템 업데이트 다운로드 중..."
+
 #: openpilot/selfdrive/ui/layouts/settings/software.py
+#: openpilot/selfdrive/ui/sunnypilot/layouts/settings/software.py
 msgid "downloading..."
 msgstr "다운로드 중..."
 
@@ -3497,6 +3506,10 @@ msgstr "Wi-Fi에 연결한 뒤 다시 시도해 주세요"
 #: openpilot/selfdrive/ui/sunnypilot/mici/layouts/sunnylink.py
 msgid "please reboot & try again"
 msgstr "재부팅한 뒤 다시 시도해 주세요"
+
+#: openpilot/selfdrive/ui/sunnypilot/layouts/settings/software.py
+msgid "preparing download..."
+msgstr "다운로드 준비 중..."
 
 #: openpilot/selfdrive/ui/sunnypilot/mici/layouts/models.py
 msgid "progress"
@@ -3680,6 +3693,10 @@ msgstr "사용할 수 없음"
 msgid "unmetered"
 msgstr "무제한"
 
+#: openpilot/selfdrive/ui/sunnypilot/layouts/settings/software.py
+msgid "unpacking..."
+msgstr "압축 해제 중..."
+
 #: openpilot/selfdrive/ui/layouts/settings/device.py
 msgid "up"
 msgstr "위쪽"
@@ -3695,6 +3712,14 @@ msgstr "최신 버전입니다. 마지막 확인: {}"
 #: openpilot/selfdrive/ui/layouts/settings/software.py
 msgid "update available"
 msgstr "업데이트 가능"
+
+#: openpilot/selfdrive/ui/sunnypilot/layouts/settings/software.py
+msgid "updating files..."
+msgstr "파일 업데이트 중..."
+
+#: openpilot/selfdrive/ui/sunnypilot/layouts/settings/software.py
+msgid "updating submodules..."
+msgstr "하위 모듈 업데이트 중..."
 
 #: openpilot/selfdrive/ui/sunnypilot/layouts/settings/models.py
 #: openpilot/selfdrive/ui/sunnypilot/mici/layouts/models.py
@@ -3733,6 +3758,10 @@ msgstr[0] "{}분 전"
 #: openpilot/selfdrive/selfdrived/events.py
 msgid "{} minutes Left"
 msgstr "{}분 남음"
+
+#: openpilot/selfdrive/ui/sunnypilot/layouts/settings/software.py
+msgid "{} of {} files"
+msgstr "{}/{}개 파일"
 
 #: openpilot/selfdrive/ui/mici/layouts/settings/firehose.py
 msgid "{} segment of your driving is in the training dataset so far."

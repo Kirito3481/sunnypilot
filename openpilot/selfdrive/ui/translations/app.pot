@@ -762,6 +762,7 @@ msgid "checking..."
 msgstr ""
 
 #: openpilot/selfdrive/ui/layouts/settings/software.py
+#: openpilot/selfdrive/ui/sunnypilot/layouts/settings/software.py
 msgid "downloading..."
 msgstr ""
 
@@ -3726,5 +3727,33 @@ msgstr ""
 
 #: openpilot/selfdrive/ui/sunnypilot/layouts/settings/esim.py
 msgid "To use eSIM profiles, insert a SIM card that supports them."
+msgstr ""
+
+#: openpilot/selfdrive/ui/sunnypilot/layouts/settings/software.py
+msgid "preparing download..."
+msgstr ""
+
+#: openpilot/selfdrive/ui/sunnypilot/layouts/settings/software.py
+msgid "unpacking..."
+msgstr ""
+
+#: openpilot/selfdrive/ui/sunnypilot/layouts/settings/software.py
+msgid "updating files..."
+msgstr ""
+
+#: openpilot/selfdrive/ui/sunnypilot/layouts/settings/software.py
+msgid "downloading large files..."
+msgstr ""
+
+#: openpilot/selfdrive/ui/sunnypilot/layouts/settings/software.py
+msgid "updating submodules..."
+msgstr ""
+
+#: openpilot/selfdrive/ui/sunnypilot/layouts/settings/software.py
+msgid "downloading system update..."
+msgstr ""
+
+#: openpilot/selfdrive/ui/sunnypilot/layouts/settings/software.py
+msgid "{} of {} files"
 msgstr ""
 

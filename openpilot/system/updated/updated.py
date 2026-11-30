@@ -19,6 +19,8 @@ from openpilot.selfdrive.selfdrived.alertmanager import set_offroad_alert
 from openpilot.common.hardware import AGNOS, HARDWARE
 from openpilot.common.version import get_build_metadata, SP_BRANCH_MIGRATIONS
 
+from openpilot.sunnypilot.system.updated.progress import UpdateProgress, run_with_progress
+
 LOCK_FILE = os.getenv("UPDATER_LOCK_FILE", "/tmp/safe_staging_overlay.lock")
 STAGING_ROOT = os.getenv("UPDATER_STAGING_ROOT", "/data/safe_staging")
 
@@ -192,7 +194,7 @@ def finalize_update() -> None:
   cloudlog.info("done finalizing overlay")
 
 
-def handle_agnos_update() -> None:
+def handle_agnos_update(progress: UpdateProgress | None = None) -> None:
   from openpilot.common.hardware.comma.agnos import flash_agnos_update, get_target_slot_number
 
   cur_version = HARDWARE.get_os_version()
@@ -212,7 +214,9 @@ def handle_agnos_update() -> None:
   if not os.path.isfile(manifest_path):  # releases before the openpilot/ move
     manifest_path = os.path.join(OVERLAY_MERGED, "system/hardware/tici/agnos.json")
   target_slot_number = get_target_slot_number()
-  flash_agnos_update(manifest_path, target_slot_number, cloudlog)
+  if progress is not None:
+    progress.start("agnos")
+  flash_agnos_update(manifest_path, target_slot_number, cloudlog, progress=progress.agnos if progress is not None else None)
 
 
 class Updater:
@@ -361,6 +365,8 @@ class Updater:
     cloudlog.info("attempting git fetch inside staging overlay")
 
     self.params.put("UpdaterState", "downloading...", block=True)
+    # the software settings show how far the download is; git only tells when asked with --progress
+    progress = UpdateProgress()
 
     # TODO: cleanly interrupt this and invalidate old update
     set_consistent_flag(False)
@@ -371,27 +377,32 @@ class Updater:
     run(["git", "config", "--replace-all", "remote.origin.fetch", "+refs/heads/*:refs/remotes/origin/*"], OVERLAY_MERGED)
 
     branch = self.target_branch
-    git_fetch_output = run(["git", "fetch", "origin", branch], OVERLAY_MERGED)
+    progress.start("download")
+    git_fetch_output = run_with_progress(["git", "fetch", "--progress", "origin", branch], OVERLAY_MERGED, progress)
     cloudlog.info("git fetch success: %s", git_fetch_output)
 
     cloudlog.info("git reset in progress")
     cmds = [
-      ["git", "checkout", "--force", "--no-recurse-submodules", "-B", branch, "FETCH_HEAD"],
-      ["git", "branch", "--set-upstream-to", f"origin/{branch}"],
-      ["git", "reset", "--hard"],
-      ["git", "clean", "-xdff"],
-      ["git", "submodule", "sync"],
-      ["git", "submodule", "update", "--init", "--recursive"],
-      ["git", "submodule", "foreach", "--recursive", "git", "reset", "--hard"],
+      ("files", ["git", "checkout", "--progress", "--force", "--no-recurse-submodules", "-B", branch, "FETCH_HEAD"]),
+      (None, ["git", "branch", "--set-upstream-to", f"origin/{branch}"]),
+      (None, ["git", "reset", "--hard"]),
+      (None, ["git", "clean", "-xdff"]),
+      (None, ["git", "submodule", "sync"]),
+      ("submodules", ["git", "submodule", "update", "--init", "--recursive", "--progress"]),
+      (None, ["git", "submodule", "foreach", "--recursive", "git", "reset", "--hard"]),
     ]
-    r = [run(cmd, OVERLAY_MERGED) for cmd in cmds]
+    r = []
+    for step, cmd in cmds:
+      if step is not None:
+        progress.start(step)
+      r.append(run_with_progress(cmd, OVERLAY_MERGED, progress))
     cloudlog.info("git reset success: %s", '\n'.join(r))
 
-    # TODO: show agnos download progress
     if AGNOS:
-      handle_agnos_update()
+      handle_agnos_update(progress)
 
     # Create the finalized, ready-to-swap update
+    progress.clear()
     self.params.put("UpdaterState", "finalizing update...", block=True)
     finalize_update()
     cloudlog.info("finalize success!")

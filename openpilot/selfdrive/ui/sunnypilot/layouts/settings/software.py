@@ -9,6 +9,7 @@ import subprocess
 from openpilot.selfdrive.ui.layouts.settings.software import SoftwareLayout
 from openpilot.selfdrive.ui.ui_state import ui_state
 from openpilot.common.hardware import HARDWARE
+from openpilot.sunnypilot.system.updated.progress import PROGRESS_PARAM, memory_params
 from openpilot.system.ui.lib.application import gui_app
 from openpilot.system.ui.lib.multilang import tr, tr_noop
 from openpilot.system.ui.widgets import DialogResult
@@ -28,9 +29,45 @@ DESCRIPTIONS = {
 }
 
 
+# The parts of an update download, as updated reports them while "downloading..."
+PROGRESS_LABELS = {
+  "prepare": tr_noop("preparing download..."),
+  "download": tr_noop("downloading..."),
+  "unpack": tr_noop("unpacking..."),
+  "files": tr_noop("updating files..."),
+  "lfs": tr_noop("downloading large files..."),
+  "submodules": tr_noop("updating submodules..."),
+  "agnos": tr_noop("downloading system update..."),
+}
+
+
+def progress_texts(progress) -> tuple[str, str]:
+  """What to show for a download in progress: the state with its percentage, and a line of detail.
+
+  ("", "") when there is nothing to show, e.g. for a part this version does not know.
+  """
+  if not isinstance(progress, dict) or progress.get("step") not in PROGRESS_LABELS:
+    return "", ""
+
+  status = tr(PROGRESS_LABELS[progress["step"]])
+  if isinstance(progress.get("percent"), int):
+    status += f" {progress['percent']}%"
+
+  details = []
+  if progress["step"] == "lfs" and progress.get("total"):
+    details.append(tr("{} of {} files").format(progress.get("done", 0), progress["total"]))
+  if progress.get("item"):
+    item_percent = progress.get("item_percent")
+    details.append(f"{progress['item']} {item_percent}%" if isinstance(item_percent, int) else str(progress["item"]))
+  details += [str(progress[key]) for key in ("size", "speed") if progress.get(key)]
+  return status, ", ".join(details)
+
+
 class SoftwareLayoutSP(SoftwareLayout):
   def __init__(self):
     super().__init__()
+    self._progress_params = memory_params()
+    self._download_detail = ""
     self.disable_updates_toggle = toggle_item_sp(
       lambda: tr("Disable Updates"),
       description="",
@@ -86,8 +123,25 @@ class SoftwareLayoutSP(SoftwareLayout):
 
     gui_app.push_widget(self._branch_dialog)
 
+  def _update_download_progress(self):
+    downloading = ui_state.params.get("UpdaterState") == "downloading..."
+    status, detail = progress_texts(self._progress_params.get(PROGRESS_PARAM) if downloading else None)
+    if status:
+      self._download_btn.action_item.set_value(status)
+
+    # the detail goes below the row, where a description is shown
+    if detail != self._download_detail:
+      if detail:
+        self._download_btn.set_description(detail)
+        self._download_btn.show_description(True)
+      else:
+        self._download_btn.show_description(False)
+        self._download_btn.set_description("")
+      self._download_detail = detail
+
   def _update_state(self):
     super()._update_state()
+    self._update_download_progress()
     show_advanced = ui_state.params.get_bool("ShowAdvancedControls")
     self.disable_updates_toggle.action_item.set_enabled(ui_state.is_offroad())
     self.disable_updates_toggle.set_visible(show_advanced)

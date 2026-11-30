@@ -3287,7 +3287,16 @@ msgstr ""
 msgid "downloading"
 msgstr ""
 
+#: openpilot/selfdrive/ui/sunnypilot/layouts/settings/software.py
+msgid "downloading large files..."
+msgstr ""
+
+#: openpilot/selfdrive/ui/sunnypilot/layouts/settings/software.py
+msgid "downloading system update..."
+msgstr ""
+
 #: openpilot/selfdrive/ui/layouts/settings/software.py
+#: openpilot/selfdrive/ui/sunnypilot/layouts/settings/software.py
 msgid "downloading..."
 msgstr "กำลังดาวน์โหลด..."
 
@@ -3453,6 +3462,10 @@ msgstr ""
 
 #: openpilot/selfdrive/ui/sunnypilot/mici/layouts/sunnylink.py
 msgid "please reboot & try again"
+msgstr ""
+
+#: openpilot/selfdrive/ui/sunnypilot/layouts/settings/software.py
+msgid "preparing download..."
 msgstr ""
 
 #: openpilot/selfdrive/ui/sunnypilot/mici/layouts/models.py
@@ -3634,6 +3647,10 @@ msgstr ""
 msgid "unmetered"
 msgstr "ไม่จำกัดปริมาณ"
 
+#: openpilot/selfdrive/ui/sunnypilot/layouts/settings/software.py
+msgid "unpacking..."
+msgstr ""
+
 #: openpilot/selfdrive/ui/layouts/settings/device.py
 msgid "up"
 msgstr "ขึ้น"
@@ -3649,6 +3666,14 @@ msgstr "เป็นเวอร์ชันล่าสุด ตรวจส�
 #: openpilot/selfdrive/ui/layouts/settings/software.py
 msgid "update available"
 msgstr "มีอัปเดตใหม่"
+
+#: openpilot/selfdrive/ui/sunnypilot/layouts/settings/software.py
+msgid "updating files..."
+msgstr ""
+
+#: openpilot/selfdrive/ui/sunnypilot/layouts/settings/software.py
+msgid "updating submodules..."
+msgstr ""
 
 #: openpilot/selfdrive/ui/sunnypilot/layouts/settings/models.py
 #: openpilot/selfdrive/ui/sunnypilot/mici/layouts/models.py
@@ -3686,6 +3711,10 @@ msgstr[0] "{} นาทีที่แล้ว"
 
 #: openpilot/selfdrive/selfdrived/events.py
 msgid "{} minutes Left"
+msgstr ""
+
+#: openpilot/selfdrive/ui/sunnypilot/layouts/settings/software.py
+msgid "{} of {} files"
 msgstr ""
 
 #: openpilot/selfdrive/ui/mici/layouts/settings/firehose.py
