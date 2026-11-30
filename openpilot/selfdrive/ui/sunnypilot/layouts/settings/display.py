@@ -92,6 +92,12 @@ class DisplayLayout(Widget):
       description=lambda: tr("Show the current frame rate of the screen in the top left corner."),
       callback=gui_app.set_show_frame_rate,
     )
+    # read by the sidebar every time the device reports its state, so there is nothing to call
+    self._sidebar_temperature_toggle = toggle_item_sp(
+      param="SidebarShowTemperature",
+      title=lambda: tr("Show Temperature on Sidebar"),
+      description=lambda: tr("Show the temperature of the hottest part of the device on the sidebar, instead of GOOD or HIGH."),
+    )
     items = [
       self._onroad_brightness,
       self._onroad_brightness_timer,
@@ -100,6 +106,7 @@ class DisplayLayout(Widget):
       self._screensaver_timeout,
       self._high_frame_rate_toggle,
       self._show_frame_rate_toggle,
+      self._sidebar_temperature_toggle,
     ]
     return items
 

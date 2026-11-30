@@ -56,12 +56,26 @@ class MetricData:
     self.color = color
 
 
+def temperature_text(temp_c: float, is_metric: bool) -> str:
+  """A temperature as the sidebar shows it, in Fahrenheit where speeds are shown in mph."""
+  return f"{round(temp_c)}°C" if is_metric else f"{round(temp_c * 9 / 5 + 32)}°F"
+
+
 class SidebarSP:
   def __init__(self):
     self._sunnylink_status = MetricData(tr_noop("SUNNYLINK"), tr_noop("OFFLINE"), Colors.WARNING)
     self._chestnut_green_img = gui_app.texture("icons_mici/chestnut_green.png", CHESTNUT_ICON_WIDTH, CHESTNUT_ICON_HEIGHT)
     self._chestnut_default_img = gui_app.texture("icons_mici/chestnut.png", CHESTNUT_ICON_WIDTH, CHESTNUT_ICON_HEIGHT)
     self._chestnut_orange_img = gui_app.texture("icons_mici/chestnut_orange.png", CHESTNUT_ICON_WIDTH, CHESTNUT_ICON_HEIGHT)
+
+  def _temperature_value(self, device_state) -> str:
+    """What to show in place of GOOD or HIGH when "SidebarShowTemperature" is on, "" when it is off.
+
+    It is the temperature the thermal status and the fan go by: the hottest of the device's chips.
+    """
+    if not ui_state.params.get_bool("SidebarShowTemperature"):
+      return ""
+    return temperature_text(device_state.maxTempC, ui_state.is_metric)
 
   def _update_sunnylink_status(self):
     if not ui_state.params.get_bool("SunnylinkEnabled"):

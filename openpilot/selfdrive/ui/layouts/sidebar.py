@@ -134,6 +134,10 @@ class Sidebar(Widget, SidebarSP):
     else:
       self._temp_status.update(tr_noop("TEMP"), tr_noop("HIGH"), Colors.DANGER)
 
+    # the temperature itself in place of the word, when that is turned on in the display settings
+    if gui_app.sunnypilot_ui() and (temperature := SidebarSP._temperature_value(self, device_state)):
+      self._temp_status.value = temperature
+
   def _update_connection_status(self, device_state):
     last_ping = device_state.lastAthenaPingTime
     if last_ping == 0:

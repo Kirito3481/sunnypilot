@@ -2485,6 +2485,10 @@ msgid "Show Frame Rate"
 msgstr "프레임 수 표시"
 
 #: openpilot/selfdrive/ui/sunnypilot/layouts/settings/display.py
+msgid "Show Temperature on Sidebar"
+msgstr "사이드바에 온도 표시"
+
+#: openpilot/selfdrive/ui/sunnypilot/layouts/settings/display.py
 msgid "Show a screen saver when the device is offroad and idle, instead of turning the screen off."
 msgstr "비주행 상태에서 장치를 사용하지 않을 때 화면을 끄는 대신 화면 보호기를 표시합니다."
 
@@ -2499,6 +2503,10 @@ msgstr "화면 왼쪽에 차량의 실시간 가속과 감속을 보여 주는 �
 #: openpilot/selfdrive/ui/sunnypilot/layouts/settings/display.py
 msgid "Show the current frame rate of the screen in the top left corner."
 msgstr "현재 화면의 프레임 수를 왼쪽 위에 표시합니다."
+
+#: openpilot/selfdrive/ui/sunnypilot/layouts/settings/display.py
+msgid "Show the temperature of the hottest part of the device on the sidebar, instead of GOOD or HIGH."
+msgstr "사이드바의 온도 칸에 '양호'나 '높음' 대신 장치에서 가장 뜨거운 부분의 온도를 표시합니다."
 
 #: openpilot/selfdrive/selfdrived/events.py
 msgid "Slow down to engage"

@@ -2455,6 +2455,10 @@ msgid "Show Frame Rate"
 msgstr ""
 
 #: openpilot/selfdrive/ui/sunnypilot/layouts/settings/display.py
+msgid "Show Temperature on Sidebar"
+msgstr ""
+
+#: openpilot/selfdrive/ui/sunnypilot/layouts/settings/display.py
 msgid "Show a screen saver when the device is offroad and idle, instead of turning the screen off."
 msgstr ""
 
@@ -2468,6 +2472,10 @@ msgstr ""
 
 #: openpilot/selfdrive/ui/sunnypilot/layouts/settings/display.py
 msgid "Show the current frame rate of the screen in the top left corner."
+msgstr ""
+
+#: openpilot/selfdrive/ui/sunnypilot/layouts/settings/display.py
+msgid "Show the temperature of the hottest part of the device on the sidebar, instead of GOOD or HIGH."
 msgstr ""
 
 #: openpilot/selfdrive/selfdrived/events.py

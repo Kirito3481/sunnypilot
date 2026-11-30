@@ -3757,3 +3757,11 @@ msgstr ""
 msgid "{} of {} files"
 msgstr ""
 
+#: openpilot/selfdrive/ui/sunnypilot/layouts/settings/display.py
+msgid "Show Temperature on Sidebar"
+msgstr ""
+
+#: openpilot/selfdrive/ui/sunnypilot/layouts/settings/display.py
+msgid "Show the temperature of the hottest part of the device on the sidebar, instead of GOOD or HIGH."
+msgstr ""
+
