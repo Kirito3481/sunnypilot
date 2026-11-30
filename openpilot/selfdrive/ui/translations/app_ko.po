@@ -1713,13 +1713,13 @@ msgstr "신경망 조향 제어 (NNLC)"
 msgid "No"
 msgstr "아니요"
 
+#: openpilot/selfdrive/ui/sunnypilot/layouts/settings/esim.py
+msgid "No SIM card"
+msgstr "SIM 카드 없음"
+
 #: openpilot/selfdrive/ui/widgets/ssh_key.py
 msgid "No SSH keys found for user '{}'"
 msgstr "'{}' 사용자의 SSH 키를 찾을 수 없습니다"
-
-#: openpilot/selfdrive/ui/sunnypilot/layouts/settings/esim.py
-msgid "No eSIM detected"
-msgstr "감지되지 않음"
 
 #: openpilot/selfdrive/ui/sunnypilot/layouts/settings/models.py
 #: openpilot/selfdrive/ui/sunnypilot/mici/layouts/models.py
@@ -1769,6 +1769,10 @@ msgstr "페어링되지 않음"
 #: openpilot/selfdrive/ui/sunnypilot/layouts/settings/sunnylink.py
 msgid "Not Sponsor"
 msgstr "후원자 아님"
+
+#: openpilot/selfdrive/ui/sunnypilot/layouts/settings/esim.py
+msgid "Not an eSIM (...{})"
+msgstr "eSIM 아님 (...{})"
 
 #: openpilot/common/esim/lpa.py
 msgid "Not enough memory on the eUICC to install this profile."
@@ -2881,6 +2885,10 @@ msgstr "다운로드를 시작합니다. 완료되기까지 시간이 걸릴 수
 #: openpilot/selfdrive/ui/sunnypilot/layouts/settings/visuals.py
 msgid "Time"
 msgstr "시간"
+
+#: openpilot/selfdrive/ui/sunnypilot/layouts/settings/esim.py
+msgid "To use eSIM profiles, insert a SIM card that supports them."
+msgstr "eSIM 프로필을 쓰려면 eSIM을 지원하는 SIM 카드를 넣으세요."
 
 #: openpilot/selfdrive/selfdrived/events.py
 msgid "Toggle stock LKAS on or off to engage"

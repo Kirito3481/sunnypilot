@@ -330,6 +330,10 @@ class Modem:
 
     identity = self._read_identity()
     if not identity["iccid"] or not identity["imei"]:
+      # The IMEI is the modem's own and can be read without a SIM. Make it known right away:
+      # it is needed to get a SIM or an eSIM profile registered in the first place.
+      if identity["imei"] and identity["imei"] != self.S["imei"]:
+        self._publish_state(imei=identity["imei"], modem_version=identity["modem_version"])
       logging.warning(f"identity read incomplete: {identity}, retrying")
       return State.INITIALIZING
 

@@ -3604,10 +3604,6 @@ msgid "Show the current frame rate of the screen in the top left corner."
 msgstr ""
 
 #: openpilot/selfdrive/ui/sunnypilot/layouts/settings/esim.py
-msgid "No eSIM detected"
-msgstr ""
-
-#: openpilot/selfdrive/ui/sunnypilot/layouts/settings/esim.py
 msgid "Installing eSIM profile..."
 msgstr ""
 
@@ -3718,5 +3714,17 @@ msgstr ""
 
 #: openpilot/common/esim/lpa.py
 msgid "The SM-DP+ server is temporarily unavailable. Try again later."
+msgstr ""
+
+#: openpilot/selfdrive/ui/sunnypilot/layouts/settings/esim.py
+msgid "No SIM card"
+msgstr ""
+
+#: openpilot/selfdrive/ui/sunnypilot/layouts/settings/esim.py
+msgid "Not an eSIM (...{})"
+msgstr ""
+
+#: openpilot/selfdrive/ui/sunnypilot/layouts/settings/esim.py
+msgid "To use eSIM profiles, insert a SIM card that supports them."
 msgstr ""
 

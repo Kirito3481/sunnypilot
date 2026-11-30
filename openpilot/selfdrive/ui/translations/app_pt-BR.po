@@ -1690,13 +1690,13 @@ msgstr ""
 msgid "No"
 msgstr ""
 
+#: openpilot/selfdrive/ui/sunnypilot/layouts/settings/esim.py
+msgid "No SIM card"
+msgstr ""
+
 #: openpilot/selfdrive/ui/widgets/ssh_key.py
 msgid "No SSH keys found for user '{}'"
 msgstr "Nenhuma chave SSH encontrada para o usuário '{}'"
-
-#: openpilot/selfdrive/ui/sunnypilot/layouts/settings/esim.py
-msgid "No eSIM detected"
-msgstr ""
 
 #: openpilot/selfdrive/ui/sunnypilot/layouts/settings/models.py
 #: openpilot/selfdrive/ui/sunnypilot/mici/layouts/models.py
@@ -1745,6 +1745,10 @@ msgstr ""
 
 #: openpilot/selfdrive/ui/sunnypilot/layouts/settings/sunnylink.py
 msgid "Not Sponsor"
+msgstr ""
+
+#: openpilot/selfdrive/ui/sunnypilot/layouts/settings/esim.py
+msgid "Not an eSIM (...{})"
 msgstr ""
 
 #: openpilot/common/esim/lpa.py
@@ -2847,6 +2851,10 @@ msgstr ""
 
 #: openpilot/selfdrive/ui/sunnypilot/layouts/settings/visuals.py
 msgid "Time"
+msgstr ""
+
+#: openpilot/selfdrive/ui/sunnypilot/layouts/settings/esim.py
+msgid "To use eSIM profiles, insert a SIM card that supports them."
 msgstr ""
 
 #: openpilot/selfdrive/selfdrived/events.py

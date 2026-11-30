@@ -78,6 +78,19 @@ def profile_actions(profile: Profile) -> tuple[bool, bool, bool]:
   return not profile.enabled, not profile.is_comma, not profile.enabled and not profile.is_comma
 
 
+def sim_status(is_euicc: bool | None, poll_failed: bool, iccid: str) -> str:
+  """What to show in place of the profiles when there are none."""
+  if is_euicc:
+    return tr("No profiles")
+  if poll_failed:
+    return tr("Could not read the SIM")
+  if is_euicc is None:
+    return tr("Loading...")
+  if not iccid:
+    return tr("No SIM card")
+  return tr("Not an eSIM (...{})").format(iccid[-4:])
+
+
 def sorted_profiles(profiles: list[Profile]) -> list[Profile]:
   """Profiles in a fixed order, comma prime first, so rows do not move when the active one changes."""
   return sorted(profiles, key=lambda p: (not p.is_comma, (p.nickname or p.provider).lower(), p.iccid))
@@ -364,13 +377,8 @@ class EsimLayout(Widget):
     return str(self._cellular_manager.modem_state.get("imei") or "")
 
   def _status_text(self) -> str:
-    if self._cellular_manager.is_euicc:
-      return tr("No profiles")
-    if self._cellular_manager.poll_failed:
-      return tr("Could not read the SIM")
-    if self._cellular_manager.is_euicc is None:
-      return tr("Loading...")
-    return tr("No eSIM detected")
+    manager = self._cellular_manager
+    return sim_status(manager.is_euicc, manager.poll_failed, str(manager.modem_state.get("iccid") or ""))
 
   @staticmethod
   def _can_manage() -> bool:
@@ -379,8 +387,9 @@ class EsimLayout(Widget):
   def _ready(self) -> bool:
     return self._can_manage() and not self._cellular_manager.busy
 
-  @staticmethod
-  def _notice() -> str:
+  def _notice(self) -> str:
+    if self._cellular_manager.is_euicc is False:
+      return tr("To use eSIM profiles, insert a SIM card that supports them.")
     if ui_state.prime_state.is_full_prime():
       return tr("eSIM profiles cannot be changed while comma prime is active.")
     if not ui_state.is_offroad():

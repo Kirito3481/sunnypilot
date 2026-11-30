@@ -8,7 +8,7 @@ from openpilot.common import qrcode
 from openpilot.common.esim import lpa
 from openpilot.common.esim.base import LPABase, Profile, WEBBING_ICCID_PREFIX
 from openpilot.common.test import OpenpilotTestCase
-from openpilot.selfdrive.ui.sunnypilot.layouts.settings.esim import profile_actions, scan_image, sorted_profiles, visible_frame_crop
+from openpilot.selfdrive.ui.sunnypilot.layouts.settings.esim import profile_actions, scan_image, sim_status, sorted_profiles, visible_frame_crop
 from openpilot.selfdrive.ui.translations.potools import parse_po
 from openpilot.system.ui.lib.cellular_manager import CellularManager
 from openpilot.system.ui.lib.multilang import TRANSLATIONS_DIR
@@ -83,6 +83,23 @@ class TestProfiles(OpenpilotTestCase):
     assert sorted_profiles(profiles) == expected
     switched = [Profile(p.iccid, p.nickname, p.iccid == CARRIER.iccid, p.provider) for p in profiles]
     assert [p.iccid for p in sorted_profiles(switched)] == [p.iccid for p in expected]
+
+
+class TestSimStatus(OpenpilotTestCase):
+  def test_esim_without_profiles(self):
+    assert sim_status(True, False, CARRIER.iccid) == "No profiles"
+
+  def test_not_known_yet(self):
+    assert sim_status(None, False, "") == "Loading..."
+
+  def test_modem_does_not_answer(self):
+    assert sim_status(None, True, "") == "Could not read the SIM"
+
+  def test_no_sim_in_the_device(self):
+    assert sim_status(False, False, "") == "No SIM card"
+
+  def test_ordinary_sim(self):
+    assert sim_status(False, False, "8982300000000017365") == "Not an eSIM (...7365)"
 
 
 class FakeLPA(LPABase):
