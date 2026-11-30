@@ -59,10 +59,6 @@ class LPABase(ABC):
   def process_notifications(self) -> None:
     pass
 
-  def get_eid(self) -> str:
-    """The eUICC's identifier, or "" where it cannot be read."""
-    return ""
-
   @abstractmethod
   def is_euicc(self) -> bool:
     pass

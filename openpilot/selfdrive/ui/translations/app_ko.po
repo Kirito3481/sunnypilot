@@ -101,7 +101,6 @@ msgid "A chime and on-screen alert will play when you are stopped, and the vehic
 msgstr "정차 중 앞차가 출발하면 알림음이 울리고 화면에 알림이 표시됩니다.<br>참고: 이 알림음은 단순히 알려 주기 위한 기능입니다. 주변 상황을 살피고 그에 맞게 판단할 책임은 운전자에게 있습니다."
 
 #: openpilot/selfdrive/ui/mici/layouts/settings/firehose.py
-#: openpilot/selfdrive/ui/sunnypilot/layouts/settings/esim.py
 msgid "ACTIVE"
 msgstr "활성"
 
@@ -144,10 +143,6 @@ msgstr "액추에이터 지연:"
 #: openpilot/selfdrive/selfdrived/events.py
 msgid "Adaptive Cruise Disabled"
 msgstr "어댑티브 크루즈 꺼짐"
-
-#: openpilot/selfdrive/ui/sunnypilot/layouts/settings/esim.py
-msgid "Add Profile"
-msgstr "프로필 추가"
 
 #: openpilot/selfdrive/ui/sunnypilot/layouts/settings/models.py
 #: openpilot/selfdrive/ui/sunnypilot/mici/layouts/models.py
@@ -310,7 +305,6 @@ msgstr "브레이크!"
 #: openpilot/selfdrive/ui/sunnypilot/layouts/onboarding.py
 #: openpilot/selfdrive/ui/sunnypilot/layouts/settings/cruise_sub_layouts/speed_limit_policy.py
 #: openpilot/selfdrive/ui/sunnypilot/layouts/settings/cruise_sub_layouts/speed_limit_settings.py
-#: openpilot/selfdrive/ui/sunnypilot/layouts/settings/esim.py
 #: openpilot/selfdrive/ui/sunnypilot/layouts/settings/steering_sub_layouts/lane_change_settings.py
 #: openpilot/selfdrive/ui/sunnypilot/layouts/settings/steering_sub_layouts/mads_settings.py
 #: openpilot/selfdrive/ui/sunnypilot/layouts/settings/steering_sub_layouts/torque_settings.py
@@ -480,7 +474,6 @@ msgstr "카메라 오작동"
 msgid "Camera Malfunction: Reboot Your Device"
 msgstr "카메라 오작동: 장치를 재부팅하세요"
 
-#: openpilot/selfdrive/ui/sunnypilot/layouts/settings/esim.py
 #: openpilot/selfdrive/ui/sunnypilot/layouts/settings/models.py
 #: openpilot/system/ui/widgets/confirm_dialog.py
 #: openpilot/system/ui/widgets/keyboard.py
@@ -655,10 +648,6 @@ msgstr "장치가 부팅되거나 절전 모드에서 깨어난 후의 상태를
 msgid "Cooperative Steering (Beta)"
 msgstr "협조 조향 (베타)"
 
-#: openpilot/selfdrive/ui/sunnypilot/layouts/settings/esim.py
-msgid "Could not read the SIM"
-msgstr "SIM을 읽을 수 없음"
-
 #: openpilot/selfdrive/ui/sunnypilot/layouts/settings/osm.py
 msgid "Country"
 msgstr "국가"
@@ -707,14 +696,9 @@ msgstr "정보 출처 사용자 지정"
 msgid "Customize Torque Params"
 msgstr "토크 설정값 사용자 지정"
 
-#: openpilot/selfdrive/ui/sunnypilot/layouts/settings/esim.py
 #: openpilot/selfdrive/ui/sunnypilot/layouts/settings/osm.py
 msgid "DELETE"
 msgstr "삭제"
-
-#: openpilot/selfdrive/ui/sunnypilot/layouts/settings/esim.py
-msgid "DELETING..."
-msgstr "삭제 중..."
 
 #: openpilot/selfdrive/ui/sunnypilot/layouts/sidebar.py
 msgid "DISABLED"
@@ -765,14 +749,6 @@ msgstr "기본값: 장치가 평소처럼 부팅되거나 절전 모드에서 �
 #: openpilot/selfdrive/ui/sunnypilot/layouts/settings/steering.py
 msgid "Delay before lateral control resumes after the turn signal ends."
 msgstr "방향지시등이 꺼진 뒤 조향 제어가 다시 시작되기까지의 지연 시간입니다."
-
-#: openpilot/selfdrive/ui/sunnypilot/layouts/settings/esim.py
-msgid "Delete"
-msgstr "삭제"
-
-#: openpilot/selfdrive/ui/sunnypilot/layouts/settings/esim.py
-msgid "Delete the eSIM profile \"{}\"? To use it again you will need a new QR code from your carrier."
-msgstr "eSIM 프로필 \"{}\"을(를) 삭제하시겠습니까? 다시 사용하려면 통신사에서 새 QR 코드를 받아야 합니다."
 
 #: openpilot/selfdrive/ui/layouts/settings/settings.py
 #: openpilot/selfdrive/ui/sunnypilot/layouts/settings/settings.py
@@ -1011,7 +987,6 @@ msgstr "긴급 제동: 충돌 위험"
 msgid "Enable"
 msgstr "활성화"
 
-#: openpilot/selfdrive/ui/sunnypilot/layouts/settings/esim.py
 #: openpilot/selfdrive/ui/sunnypilot/layouts/settings/vehicle/brands/tesla.py
 msgid "Enable \"Always Offroad\" in Device panel, or turn vehicle off to change."
 msgstr "변경하려면 '장치' 메뉴에서 '상시 비주행'을 켜거나 차량 시동을 끄세요."
@@ -1146,7 +1121,6 @@ msgid "Ensure road ahead is clear"
 msgstr "전방 도로가 비어 있는지 확인하세요"
 
 #: openpilot/selfdrive/ui/mici/layouts/settings/network/esim_ui.py
-#: openpilot/selfdrive/ui/sunnypilot/layouts/settings/esim.py
 msgid "Ensure you're connected to the internet and try again."
 msgstr "인터넷 연결을 확인한 뒤 다시 시도해 주세요."
 
@@ -1157,10 +1131,6 @@ msgstr "APN 입력"
 #: openpilot/system/ui/widgets/network.py
 msgid "Enter SSID"
 msgstr "SSID 입력"
-
-#: openpilot/selfdrive/ui/sunnypilot/layouts/settings/esim.py
-msgid "Enter a name"
-msgstr "이름 입력"
 
 #: openpilot/selfdrive/ui/sunnypilot/layouts/settings/vehicle/platform_selector.py
 msgid "Enter model year (e.g., 2021) and model (Toyota Corolla):"
@@ -1401,10 +1371,6 @@ msgstr "하네스 릴레이 오작동"
 msgid "Hidden Network"
 msgstr "숨겨진 네트워크"
 
-#: openpilot/selfdrive/ui/sunnypilot/layouts/settings/esim.py
-msgid "Hold the eSIM QR code up to the camera"
-msgstr "eSIM QR 코드를 카메라에 비춰 주세요"
-
 #: openpilot/selfdrive/ui/sunnypilot/layouts/settings/trips.py
 msgid "Hours"
 msgstr "시간"
@@ -1456,10 +1422,6 @@ msgstr "초기 최대 속도"
 #: openpilot/selfdrive/ui/layouts/settings/software.py
 msgid "Install Update"
 msgstr "업데이트 설치"
-
-#: openpilot/selfdrive/ui/sunnypilot/layouts/settings/esim.py
-msgid "Installing eSIM profile..."
-msgstr "eSIM 프로필 설치 중..."
 
 #: openpilot/selfdrive/ui/sunnypilot/layouts/settings/cruise.py
 msgid "Intelligent Cruise Button Management (ICBM) (Alpha)"
@@ -1566,7 +1528,6 @@ msgstr "실시간 학습 조향 지연"
 msgid "Live Steer Delay:"
 msgstr "실시간 조향 지연:"
 
-#: openpilot/selfdrive/ui/sunnypilot/layouts/settings/esim.py
 #: openpilot/selfdrive/ui/sunnypilot/layouts/settings/osm.py
 msgid "Loading..."
 msgstr "불러오는 중..."
@@ -1599,10 +1560,6 @@ msgstr "메모리 부족: 장치를 재부팅하세요"
 #: openpilot/selfdrive/ui/sunnypilot/layouts/settings/vehicle/brands/tesla.py
 msgid "MADS Screen Activation"
 msgstr "화면에서 MADS 활성화"
-
-#: openpilot/selfdrive/ui/sunnypilot/layouts/settings/network.py
-msgid "MANAGE"
-msgstr "관리"
 
 #: openpilot/selfdrive/ui/mici/onroad/hud_renderer.py
 #: openpilot/selfdrive/ui/onroad/hud_renderer.py
@@ -1713,10 +1670,6 @@ msgstr "신경망 조향 제어 (NNLC)"
 msgid "No"
 msgstr "아니요"
 
-#: openpilot/selfdrive/ui/sunnypilot/layouts/settings/esim.py
-msgid "No SIM card"
-msgstr "SIM 카드 없음"
-
 #: openpilot/selfdrive/ui/widgets/ssh_key.py
 msgid "No SSH keys found for user '{}'"
 msgstr "'{}' 사용자의 SSH 키를 찾을 수 없습니다"
@@ -1729,10 +1682,6 @@ msgstr "이 하드웨어에서 사용할 수 있는 모델이 아직 없습니�
 #: openpilot/selfdrive/ui/sunnypilot/mici/layouts/models.py
 msgid "No models available"
 msgstr "사용 가능한 모델 없음"
-
-#: openpilot/selfdrive/ui/sunnypilot/layouts/settings/esim.py
-msgid "No profiles"
-msgstr "프로필 없음"
 
 #: openpilot/selfdrive/ui/widgets/offroad_alerts.py
 msgid "No release notes available."
@@ -1769,14 +1718,6 @@ msgstr "페어링되지 않음"
 #: openpilot/selfdrive/ui/sunnypilot/layouts/settings/sunnylink.py
 msgid "Not Sponsor"
 msgstr "후원자 아님"
-
-#: openpilot/selfdrive/ui/sunnypilot/layouts/settings/esim.py
-msgid "Not an eSIM (...{})"
-msgstr "eSIM 아님 (...{})"
-
-#: openpilot/common/esim/lpa.py
-msgid "Not enough memory on the eUICC to install this profile."
-msgstr "eSIM 칩(eUICC)의 저장 공간이 부족해 이 프로필을 설치할 수 없습니다."
 
 #: openpilot/selfdrive/ui/sunnypilot/layouts/settings/vehicle/platform_selector.py
 msgid "Not fingerprinted or manually selected"
@@ -1815,7 +1756,6 @@ msgstr "핸들 조작 없음"
 msgid "OFFLINE"
 msgstr "오프라인"
 
-#: openpilot/selfdrive/ui/sunnypilot/layouts/settings/esim.py
 #: openpilot/selfdrive/ui/sunnypilot/layouts/settings/sunnylink.py
 #: openpilot/system/ui/widgets/confirm_dialog.py
 #: openpilot/system/ui/widgets/html_render.py
@@ -2073,10 +2013,6 @@ msgstr "운전자 모니터링이 잘 보이는지 확인하려면 운전자 카
 msgid "Process Not Running"
 msgstr "프로세스가 실행되지 않음"
 
-#: openpilot/common/esim/lpa.py
-msgid "Profile installation failed. The QR code may have already been used."
-msgstr "프로필을 설치하지 못했습니다. 이미 사용된 QR 코드일 수 있습니다."
-
 #: openpilot/selfdrive/ui/widgets/pairing_dialog.py
 msgid "QR Code Error"
 msgstr "QR 코드 오류"
@@ -2105,10 +2041,6 @@ msgstr "등록 중..."
 #: openpilot/selfdrive/ui/widgets/ssh_key.py
 msgid "REMOVE"
 msgstr "제거"
-
-#: openpilot/selfdrive/ui/sunnypilot/layouts/settings/esim.py
-msgid "RENAME"
-msgstr "이름 변경"
 
 #: openpilot/selfdrive/ui/layouts/settings/device.py
 msgid "RESET"
@@ -2324,14 +2256,6 @@ msgstr "정차 중"
 #: openpilot/selfdrive/ui/sunnypilot/layouts/sidebar.py
 msgid "SUNNYLINK"
 msgstr "SUNNYLINK"
-
-#: openpilot/selfdrive/ui/sunnypilot/layouts/settings/esim.py
-msgid "SWITCH"
-msgstr "전환"
-
-#: openpilot/selfdrive/ui/sunnypilot/layouts/settings/esim.py
-msgid "SWITCHING..."
-msgstr "전환 중..."
 
 #: openpilot/selfdrive/ui/sunnypilot/layouts/settings/network.py
 msgid "Scan"
@@ -2755,18 +2679,6 @@ msgstr "대상 브랜치"
 msgid "Tethering Password"
 msgstr "테더링 비밀번호"
 
-#: openpilot/common/esim/lpa.py
-msgid "The SM-DP+ server is temporarily unavailable. Try again later."
-msgstr "SM-DP+ 서버를 일시적으로 사용할 수 없습니다. 나중에 다시 시도해 주세요."
-
-#: openpilot/common/esim/lpa.py
-msgid "The SM-DP+ server refused this request."
-msgstr "SM-DP+ 서버가 요청을 거부했습니다."
-
-#: openpilot/common/esim/lpa.py
-msgid "The device is not compatible with this eSIM profile."
-msgstr "이 장치는 이 eSIM 프로필과 호환되지 않습니다."
-
 #: openpilot/selfdrive/ui/sunnypilot/layouts/settings/device.py
 msgid "The reset cannot be undone. You have been warned."
 msgstr "초기화는 되돌릴 수 없습니다. 이 점을 꼭 유의하세요."
@@ -2782,30 +2694,6 @@ msgstr "이 브랜치는 더 이상 업데이트되지 않습니다"
 #: openpilot/selfdrive/selfdrived/alerts_offroad.json
 msgid "This branch will not receive any more functional updates. ccNC support is moving to master. See the ccNC Port topic on community.sunnypilot.ai for what you need to do."
 msgstr "이 브랜치는 더 이상 기능 업데이트를 받지 않습니다. ccNC 지원은 master로 이전됩니다. 필요한 조치는 community.sunnypilot.ai의 ccNC Port 주제에서 확인하세요."
-
-#: openpilot/selfdrive/ui/sunnypilot/layouts/settings/esim.py
-msgid "This can take a minute. Keep the device connected to the internet."
-msgstr "1분 정도 걸릴 수 있습니다. 장치의 인터넷 연결을 유지해 주세요."
-
-#: openpilot/common/esim/lpa.py
-msgid "This eSIM profile download has already been completed."
-msgstr "이 eSIM 프로필은 이미 다운로드가 완료되었습니다."
-
-#: openpilot/common/esim/lpa.py
-msgid "This eSIM profile has been revoked by the carrier."
-msgstr "통신사가 이 eSIM 프로필을 취소했습니다."
-
-#: openpilot/common/esim/lpa.py
-msgid "This eSIM profile has expired. Please request a new QR code."
-msgstr "이 eSIM 프로필은 만료되었습니다. 새 QR 코드를 요청해 주세요."
-
-#: openpilot/common/esim/lpa.py
-msgid "This eSIM profile is already installed on another device. Please use a new QR code."
-msgstr "이 eSIM 프로필은 이미 다른 장치에 설치되어 있습니다. 새 QR 코드를 사용해 주세요."
-
-#: openpilot/common/esim/lpa.py
-msgid "This eSIM profile is already installed on this device."
-msgstr "이 eSIM 프로필은 이미 이 장치에 설치되어 있습니다."
 
 #: openpilot/selfdrive/ui/sunnypilot/layouts/settings/cruise.py
 msgid "This feature can only be used with sunnypilot longitudinal control enabled."
@@ -2839,10 +2727,6 @@ msgstr "주행 중에는 이 기능을 사용할 수 없습니다."
 #: openpilot/selfdrive/ui/sunnypilot/layouts/settings/visuals.py
 msgid "This feature requires sunnypilot longitudinal control to be available."
 msgstr "이 기능을 사용하려면 sunnypilot 가감속 제어를 지원하는 차량이어야 합니다."
-
-#: openpilot/selfdrive/ui/sunnypilot/layouts/settings/esim.py
-msgid "This is not an eSIM QR code"
-msgstr "eSIM QR 코드가 아닙니다"
 
 #: openpilot/selfdrive/ui/sunnypilot/layouts/settings/sunnylink.py
 msgid "This is the master switch, it will allow you to cutoff any sunnylink requests should you want to do that."
@@ -2893,10 +2777,6 @@ msgstr "다운로드를 시작합니다. 완료되기까지 시간이 걸릴 수
 #: openpilot/selfdrive/ui/sunnypilot/layouts/settings/visuals.py
 msgid "Time"
 msgstr "시간"
-
-#: openpilot/selfdrive/ui/sunnypilot/layouts/settings/esim.py
-msgid "To use eSIM profiles, insert a SIM card that supports them."
-msgstr "eSIM 프로필을 쓰려면 eSIM을 지원하는 SIM 카드를 넣으세요."
 
 #: openpilot/selfdrive/selfdrived/events.py
 msgid "Toggle stock LKAS on or off to engage"
@@ -3242,7 +3122,6 @@ msgstr "blendful (알파)"
 #: openpilot/selfdrive/ui/mici/layouts/settings/network/esim_ui.py
 #: openpilot/selfdrive/ui/mici/onroad/cabin_camera_dialog.py
 #: openpilot/selfdrive/ui/onroad/cabin_camera_dialog.py
-#: openpilot/selfdrive/ui/sunnypilot/layouts/settings/esim.py
 msgid "camera starting"
 msgstr "카메라 시작 중"
 
@@ -3349,15 +3228,6 @@ msgstr "시스템 업데이트 다운로드 중..."
 msgid "downloading..."
 msgstr "다운로드 중..."
 
-#: openpilot/selfdrive/ui/sunnypilot/layouts/settings/esim.py
-#: openpilot/selfdrive/ui/sunnypilot/layouts/settings/network.py
-msgid "eSIM"
-msgstr "eSIM"
-
-#: openpilot/selfdrive/ui/sunnypilot/layouts/settings/esim.py
-msgid "eSIM profiles cannot be changed while comma prime is active."
-msgstr "comma prime 사용 중에는 eSIM 프로필을 변경할 수 없습니다."
-
 #: openpilot/selfdrive/ui/sunnypilot/mici/layouts/sunnylink.py
 msgid "enable sunnylink"
 msgstr "sunnylink 활성화"
@@ -3382,14 +3252,9 @@ msgstr "불러오는 중..."
 msgid "finalizing update..."
 msgstr "업데이트 마무리 중..."
 
-#: openpilot/selfdrive/ui/sunnypilot/layouts/settings/esim.py
 #: openpilot/system/ui/widgets/network.py
 msgid "for \"{}\""
 msgstr "(\"{}\")"
-
-#: openpilot/selfdrive/ui/sunnypilot/layouts/settings/esim.py
-msgid "for the new eSIM profile"
-msgstr "새 eSIM 프로필"
 
 #: openpilot/selfdrive/ui/sunnypilot/mici/layouts/models.py
 msgid "getting ready"

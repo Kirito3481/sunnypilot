@@ -391,34 +391,6 @@ def extract_offroad_alert_strings(filepath: str, basedir: str) -> list[POEntry]:
   return list(seen.values())
 
 
-def extract_message_tables(files: list[str], basedir: str, suffix: str = "_MESSAGES") -> list[POEntry]:
-  """Extract the texts of message tables: module-level dicts whose name ends in the suffix.
-
-  Like alerts, some errors are worded outside the UI (eSIM errors, where the eUICC is talked to)
-  and the UI looks their text up in the translations when it shows them.
-  """
-  seen: dict[str, POEntry] = {}
-  for filepath in files:
-    with open(os.path.join(basedir, filepath), encoding='utf-8') as f:
-      tree = ast.parse(f.read(), filename=filepath)
-
-    for node in tree.body:
-      if isinstance(node, ast.Assign) and len(node.targets) == 1:
-        target, value = node.targets[0], node.value
-      elif isinstance(node, ast.AnnAssign):
-        target, value = node.target, node.value
-      else:
-        continue
-      if not (isinstance(target, ast.Name) and target.id.endswith(suffix) and isinstance(value, ast.Dict)):
-        continue
-
-      for item in value.values:
-        text = _literal_text(item)
-        if text and _has_words(text) and text not in seen:
-          seen[text] = POEntry(msgid=text, source_refs=[f'{filepath}:{item.lineno}'])
-  return list(seen.values())
-
-
 def merge_entries(entries: list[POEntry], extra: list[POEntry]) -> list[POEntry]:
   """Add entries to a list, joining the source references of texts that are already in it."""
   by_msgid = {e.msgid: e for e in entries}

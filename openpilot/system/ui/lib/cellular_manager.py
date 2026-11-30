@@ -18,9 +18,6 @@ class CellularManager:
     self._busy: bool = False
     # re-probed every poll; SIM may be swapped at runtime on tray-accessible devices
     self._is_euicc: bool | None = None
-    self._eid: str = ""
-    self._eid_read: bool = False
-    self._poll_failed: bool = False
     self._modem_state: dict = {}
 
     self._lock = threading.Lock()
@@ -63,16 +60,6 @@ class CellularManager:
   @property
   def is_euicc(self) -> bool | None:
     return self._is_euicc
-
-  @property
-  def eid(self) -> str:
-    """The eUICC's identifier, "" until it has been read."""
-    return self._eid
-
-  @property
-  def poll_failed(self) -> bool:
-    """Whether the last attempt to read the SIM raised an error, e.g. because the modem did not answer."""
-    return self._poll_failed
 
   def _ensure_lpa(self) -> LPABase:
     if self._lpa is None:
@@ -131,30 +118,15 @@ class CellularManager:
           lpa = self._ensure_lpa()
           is_euicc = lpa.is_euicc()
           profiles = lpa.list_profiles() if is_euicc else []
-          # the EID never changes for an eUICC, so it is read once, also when reading it fails
-          eid = (self._eid if self._eid_read else self._read_eid(lpa)) if is_euicc else ""
-        self._enqueue(lambda: self._finish_poll(is_euicc, profiles, eid))
+        self._enqueue(lambda: self._finish_poll(is_euicc, profiles))
       except Exception:
         cloudlog.exception("Failed to poll eSIM profiles")
-        self._enqueue(self._fail_poll)
+        self._enqueue(self._stop_polling)
 
     threading.Thread(target=worker, daemon=True).start()
 
-  def _fail_poll(self):
-    self._poll_failed = True
-    self._stop_polling()
-
-  @staticmethod
-  def _read_eid(lpa: LPABase) -> str:
-    try:
-      return lpa.get_eid()
-    except Exception:
-      cloudlog.exception("Failed to read the EID")
-      return ""
-
-  def _finish_poll(self, is_euicc: bool, profiles: list[Profile], eid: str = ""):
+  def _finish_poll(self, is_euicc: bool, profiles: list[Profile]):
     self._polling = False
-    self._poll_failed = False
     if self._busy:
       return
     if not is_euicc and self._is_euicc:
@@ -162,8 +134,6 @@ class CellularManager:
       self._is_euicc = None
       return
     self._is_euicc = is_euicc
-    self._eid = eid
-    self._eid_read = is_euicc
     self._set_profiles(profiles)
 
   def switch_profile(self, iccid: str):
