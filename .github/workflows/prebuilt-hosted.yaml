@@ -10,6 +10,9 @@ name: prebuilt (GitHub runner)
 # What cannot be made there are the files compiled for the device's GPU: the tinygrad models and
 # warp kernels of selfdrive/modeld. They are taken from the prebuilt branch sunnypilot builds on a
 # device, after checking that everything they are compiled from is the same in this branch.
+#
+# That device-built prebuilt is also what the build environment is checked against: before this
+# branch is built, the commit sunnypilot built is built here, and the result has to be the same.
 
 on:
   push:
@@ -32,6 +35,8 @@ env:
   UPSTREAM_REPO: sunnypilot/sunnypilot
   UPSTREAM_PREBUILT: ccnc-port-prebuilt
   AGNOS_ROOT: /mnt/agnos
+  SCRIPTS: .github/workflows/prebuilt-hosted
+  MODELS_DIR: openpilot/selfdrive/modeld/models
   # what the GPU-compiled files are made from
   GPU_INPUTS: >-
     tinygrad_repo
@@ -40,31 +45,22 @@ env:
     openpilot/system/camerad/cameras/nv12_info.py
     openpilot/common/transformations/camera.py
     openpilot/common/transformations/model.py
-  MODELS_DIR: openpilot/selfdrive/modeld/models
 
 jobs:
   build:
     runs-on: ubuntu-24.04-arm
-    timeout-minutes: 150
+    timeout-minutes: 90
     steps:
       - uses: actions/checkout@v4
         with:
           fetch-depth: 1
           submodules: recursive
 
-      - name: Runner
-        run: |
-          uname -a
-          nproc
-          free -g
-          df -h / /mnt "$RUNNER_TEMP" || true
-
       - name: Pull LFS files
         # the big model is not part of a release (see tools/release/release_files.py)
         run: git lfs pull --exclude="openpilot/selfdrive/modeld/models/big_*"
 
-      - name: Find the files compiled for the GPU
-        id: gpu
+      - name: Get the device-built prebuilt
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
@@ -73,8 +69,9 @@ jobs:
           SOURCE_SHA=$(gh api "repos/$UPSTREAM_REPO/commits/$PREBUILT_SHA" --jq .commit.message | sed -n 's/^master commit: //p')
           echo "$UPSTREAM_REPO@$UPSTREAM_PREBUILT is $PREBUILT_SHA, built from $SOURCE_SHA"
           [ -n "$SOURCE_SHA" ] || { echo "::error::$UPSTREAM_PREBUILT does not say which commit it was built from"; exit 1; }
+          echo "SOURCE_SHA=$SOURCE_SHA" >> "$GITHUB_ENV"
 
-          # trees only: the comparison below needs no file contents
+          # trees only: files are fetched when their contents are asked for
           git remote add prebuilt-source "https://github.com/$UPSTREAM_REPO.git"
           git fetch --quiet --depth 1 --filter=blob:none prebuilt-source "$SOURCE_SHA"
           if ! git diff --quiet "$SOURCE_SHA" HEAD -- $GPU_INPUTS; then
@@ -83,10 +80,21 @@ jobs:
             exit 1
           fi
           echo "Models, tinygrad and camera geometry are the same as in $SOURCE_SHA"
-          echo "prebuilt_sha=$PREBUILT_SHA" >> "$GITHUB_OUTPUT"
-          echo "source_sha=$SOURCE_SHA" >> "$GITHUB_OUTPUT"
+
+          mkdir -p "$RUNNER_TEMP/device" "$RUNNER_TEMP/gpu"
+          curl -fsSL --retry 3 "https://codeload.github.com/$UPSTREAM_REPO/tar.gz/$PREBUILT_SHA" | tar xz -C "$RUNNER_TEMP/device" --strip-components=1
+          cp "$RUNNER_TEMP/device/$MODELS_DIR"/*.pkl "$RUNNER_TEMP/gpu/"
+          # the download against the list GitHub gives for that commit
+          gh api "repos/$UPSTREAM_REPO/contents/$MODELS_DIR?ref=$PREBUILT_SHA" \
+            --jq '.[] | select(.name | endswith(".pkl")) | "\(.sha) \(.name)"' > "$RUNNER_TEMP/gpu_files"
+          [ "$(wc -l < "$RUNNER_TEMP/gpu_files")" = "$(ls "$RUNNER_TEMP/gpu" | wc -l)" ]
+          while read -r sha name; do
+            [ "$(git hash-object --no-filters "$RUNNER_TEMP/gpu/$name")" = "$sha" ] || { echo "::error::$name does not match the file in $UPSTREAM_PREBUILT"; exit 1; }
+            echo "$(du -h "$RUNNER_TEMP/gpu/$name" | cut -f1)  $name"
+          done < "$RUNNER_TEMP/gpu_files"
 
       - name: Get the AGNOS system image
+        id: agnos
         run: |
           set -euo pipefail
           sudo apt-get update -qq
@@ -102,9 +110,9 @@ jobs:
             curl -fsSL --retry 3 "$(echo "$SYSTEM" | jq -r .url)" | xz -dc > "$IMG"
           fi
           # the same check the device makes after flashing
-          echo "$(echo "$SYSTEM" | jq -r .hash_raw | tr 'A-F' 'a-f')  $IMG" | sha256sum -c -
-          ls -la "$IMG"
-          df -h "$RUNNER_TEMP"
+          HASH=$(echo "$SYSTEM" | jq -r .hash_raw | tr 'A-F' 'a-f')
+          echo "$HASH  $IMG" | sha256sum -c -
+          echo "hash=$HASH" >> "$GITHUB_OUTPUT"
 
       - name: Mount the AGNOS system
         run: |
@@ -120,14 +128,15 @@ jobs:
           # the image stays untouched: everything written goes to the upper layer
           sudo mount -t overlay overlay -o lowerdir=/mnt/agnos-ro,upperdir=/mnt/agnos-upper,workdir=/mnt/agnos-work "$AGNOS_ROOT"
           test -f "$AGNOS_ROOT/AGNOS"
-          cat "$AGNOS_ROOT/VERSION" || true
-          cat "$AGNOS_ROOT/etc/os-release" | head -4
+          echo "AGNOS $(cat "$AGNOS_ROOT/VERSION"), $(. "$AGNOS_ROOT/etc/os-release"; echo "$PRETTY_NAME")"
 
           sudo mount -t proc proc "$AGNOS_ROOT/proc"
           sudo mount --rbind /sys "$AGNOS_ROOT/sys"
           sudo mount --rbind /dev "$AGNOS_ROOT/dev"
+          # msgq builds the camera buffers for the device's memory allocator only where this
+          # device node exists. It is there on a device and not on this runner.
+          sudo touch "$AGNOS_ROOT/dev/ion"
           sudo mkdir -p "$AGNOS_ROOT/data/openpilot" "$AGNOS_ROOT/scons_cache"
-          sudo mount --bind "$BUILD_DIR" "$AGNOS_ROOT/data/openpilot"
           sudo mount --bind "$SCONS_CACHE" "$AGNOS_ROOT/scons_cache"
           sudo rm -f "$AGNOS_ROOT/etc/resolv.conf"
           sudo cp /etc/resolv.conf "$AGNOS_ROOT/etc/resolv.conf"
@@ -136,196 +145,56 @@ jobs:
         uses: actions/cache/restore@v4
         with:
           path: ${{ runner.temp }}/scons_cache
-          key: scons-prebuilt-${{ github.ref_name }}-${{ github.sha }}
+          # objects compiled in another AGNOS version must not be reused
+          key: scons-prebuilt-${{ steps.agnos.outputs.hash }}-${{ github.ref_name }}-${{ github.sha }}
           restore-keys: |
-            scons-prebuilt-${{ github.ref_name }}-
-            scons-prebuilt-
+            scons-prebuilt-${{ steps.agnos.outputs.hash }}-${{ github.ref_name }}-
+            scons-prebuilt-${{ steps.agnos.outputs.hash }}-
 
       - name: Copy the release files
         run: |
           set -euo pipefail
           ./tools/release/release_files.py | xargs -0 cp -pR --parents -t "$BUILD_DIR" --
-          # This file only compiles the models and warp kernels for the GPU. Its outputs are added
-          # below from the device-built prebuilt, so there is nothing for it to do here.
-          : > "$BUILD_DIR/openpilot/selfdrive/modeld/SConscript"
+          # This file only compiles the models and warp kernels for the GPU. Its outputs are
+          # added from the device-built prebuilt, so there is nothing for it to do here.
+          : > "$BUILD_DIR/$(dirname "$MODELS_DIR")/SConscript"
           du -sh "$BUILD_DIR"
+
+      - name: Check the build environment against the device-built prebuilt
+        run: |
+          set -uo pipefail
+          REFERENCE="$RUNNER_TEMP/reference"
+          status=0
+          bash "$SCRIPTS/make_reference.sh" "$BUILD_DIR" "$REFERENCE" "$SOURCE_SHA" || status=$?
+          if [ "$status" = 2 ]; then
+            echo "Skipped: see the warning above."
+            exit 0
+          fi
+          [ "$status" = 0 ] || exit "$status"
+          set -e
+          bash "$SCRIPTS/build_in_agnos.sh" "$REFERENCE"
+          bash "$SCRIPTS/assemble.sh" "$REFERENCE" "$RUNNER_TEMP/gpu"
+          python3 "$SCRIPTS/compare.py" reference "$REFERENCE" "$RUNNER_TEMP/device"
 
       - name: Build
         run: |
           set -euo pipefail
-          cat > "$RUNNER_TEMP/build.sh" <<'EOF'
-          set -eo pipefail
-          source /etc/profile
-          set -u
-          cd /data/openpilot
-          export PYTHONPATH="/data/openpilot:/data/openpilot/msgq_repo:/data/openpilot/opendbc_repo:/data/openpilot/rednose_repo:/data/openpilot/teleoprtc_repo:/data/openpilot/tinygrad_repo"
-          export CI=1
-          echo "python: $(which python3) $(python3 --version)"
-          echo "scons:  $(which scons)"
-          clang --version | head -1
-          echo "Building locationd..."
-          scons -j2 cache_dir=/scons_cache --minimal openpilot/selfdrive/locationd openpilot/sunnypilot/selfdrive/locationd
-          echo "Building the rest..."
-          SKIP_TINYGRAD_COMPILE=1 scons -j"$(nproc)" cache_dir=/scons_cache --minimal
-          EOF
-          sudo cp "$RUNNER_TEMP/build.sh" "$AGNOS_ROOT/build.sh"
-          sudo chroot "$AGNOS_ROOT" /bin/bash /build.sh
-          sudo chown -R "$(id -u):$(id -g)" "$BUILD_DIR" "$SCONS_CACHE"
+          bash "$SCRIPTS/build_in_agnos.sh" "$BUILD_DIR"
+          bash "$SCRIPTS/assemble.sh" "$BUILD_DIR" "$RUNNER_TEMP/gpu"
 
       - name: Save the build cache
         if: always()
         uses: actions/cache/save@v4
         with:
           path: ${{ runner.temp }}/scons_cache
-          key: scons-prebuilt-${{ github.ref_name }}-${{ github.sha }}
+          key: scons-prebuilt-${{ steps.agnos.outputs.hash }}-${{ github.ref_name }}-${{ github.sha }}
 
-      - name: Add the files compiled for the GPU
-        env:
-          GH_TOKEN: ${{ github.token }}
-          PREBUILT_SHA: ${{ steps.gpu.outputs.prebuilt_sha }}
+      - name: Check the result
         run: |
           set -euo pipefail
-          gh api "repos/$UPSTREAM_REPO/contents/$MODELS_DIR?ref=$PREBUILT_SHA" \
-            --jq '.[] | select(.name | endswith(".pkl")) | "\(.sha) \(.name)"' > "$RUNNER_TEMP/gpu_files"
-          [ -s "$RUNNER_TEMP/gpu_files" ] || { echo "::error::no compiled models in $UPSTREAM_PREBUILT"; exit 1; }
-          while read -r sha name; do
-            dest="$BUILD_DIR/$MODELS_DIR/$name"
-            curl -fsSL --retry 3 -o "$dest" "https://raw.githubusercontent.com/$UPSTREAM_REPO/$PREBUILT_SHA/$MODELS_DIR/$name"
-            [ "$(git hash-object --no-filters "$dest")" = "$sha" ] || { echo "::error::$name does not match the file in $UPSTREAM_PREBUILT"; exit 1; }
-            echo "$(du -h "$dest" | cut -f1)  $name"
-          done < "$RUNNER_TEMP/gpu_files"
-
-      - name: Strip the release tree
-        run: |
-          set -euo pipefail
-          cd "$BUILD_DIR"
-          touch prebuilt
-          find . -name '*.a' -delete
-          find . -name '*.o' -delete
-          find . -name '*.os' -delete
-          find . -name '*.pyc' -delete
-          find . -name 'moc_*' -delete
-          find . -name '__pycache__' -type d -exec rm -rf {} +
-          find . -name 'SConstruct' -delete
-          find . -name 'SConscript' -delete
-          rm -rf .sconsign.dblite Jenkinsfile tools/release/ release/
-          rm -f openpilot/selfdrive/modeld/models/*.onnx*
-          rm -f openpilot/sunnypilot/modeld*/models/*.onnx*
-          find openpilot/third_party/ -name '*x86*' -exec rm -r {} +
-          find openpilot/third_party/ -name '*Darwin*' -exec rm -r {} +
-          du -sh .
-
-      - name: Check the result against the device-built prebuilt
-        env:
-          PREBUILT_SHA: ${{ steps.gpu.outputs.prebuilt_sha }}
-          SOURCE_SHA: ${{ steps.gpu.outputs.source_sha }}
-        run: |
-          set +e
-          set -uo pipefail
-          FAILED=0
-
-          echo "::group::Libraries the compiled files need, resolved inside AGNOS"
-          cat > "$RUNNER_TEMP/check.sh" <<'EOF'
-          cd /data/openpilot
-          missing=0
-          while IFS= read -r -d '' f; do
-            # ldd prints nothing for a file that is not a compiled one. Libraries that are built
-            # into the same folder are looked for there.
-            out=$(LD_LIBRARY_PATH="$(dirname "$f")" ldd "$f" 2>/dev/null | grep 'not found' || true)
-            if [ -n "$out" ]; then echo "$f:"; echo "$out"; missing=1; fi
-          done < <(find . -type f \( -name '*.so' -o -name '*.so.*' -o -perm -u+x \) -print0)
-          [ "$missing" = 0 ] && echo "all found"
-          exit $missing
-          EOF
-          sudo cp "$RUNNER_TEMP/check.sh" "$AGNOS_ROOT/check.sh"
-          sudo chroot "$AGNOS_ROOT" /bin/bash /check.sh || FAILED=1
-          echo "::endgroup::"
-
-          # sunnypilot's prebuilt was compiled on a device from $SOURCE_SHA. Whatever this branch
-          # has not changed since should come out the same here.
-          mkdir -p "$RUNNER_TEMP/theirs"
-          curl -fsSL "https://codeload.github.com/$UPSTREAM_REPO/tar.gz/$PREBUILT_SHA" | tar xz -C "$RUNNER_TEMP/theirs" --strip-components=1
-          git -C "$GITHUB_WORKSPACE" diff --name-only "$SOURCE_SHA" HEAD > "$RUNNER_TEMP/changed_here"
-          cat > "$RUNNER_TEMP/compare.py" <<'EOF'
-          import filecmp
-          import os
-          import subprocess
-          import sys
-
-          ours, theirs, changed_list = sys.argv[1:4]
-          changed_here = set(open(changed_list).read().split("\n"))
-
-
-          def files(root):
-            found = set()
-            for folder, _, names in os.walk(root):
-              if ".git" in folder.split(os.sep):
-                continue
-              found.update(os.path.relpath(os.path.join(folder, n), root) for n in names)
-            return found
-
-
-          def is_elf(path):
-            if os.path.islink(path) or not os.path.isfile(path):
-              return False
-            with open(path, "rb") as f:
-              return f.read(4) == b"\x7fELF"
-
-
-          def dynamic(path):
-            """What the loader goes by: the libraries a file asks for, and where it looks for them."""
-            out = subprocess.run(["readelf", "-d", path], capture_output=True, text=True).stdout
-            return sorted(line.split(")", 1)[1].strip() for line in out.splitlines()
-                          if any(tag in line for tag in ("(NEEDED)", "(RUNPATH)", "(RPATH)", "(SONAME)")))
-
-
-          def group(title, items, limit=80):
-            items = sorted(items)
-            print(f"::group::{title}: {len(items)}")
-            for item in items[:limit]:
-              print("  " + item)
-            if len(items) > limit:
-              print(f"  ... and {len(items) - limit} more")
-            print("::endgroup::")
-
-
-          a, b = files(ours), files(theirs)
-          common = a & b
-          only_theirs, only_ours = b - a, a - b
-          failed = False
-
-          group("Only in the device-built prebuilt", only_theirs)
-          group("Only in this build", only_ours)
-
-          missing_compiled = sorted(p for p in only_theirs if is_elf(os.path.join(theirs, p)))
-          if missing_compiled:
-            failed = True
-            group("::error::Compiled files of the device-built prebuilt that this build does not have", missing_compiled)
-
-          differing = sorted(p for p in common if not filecmp.cmp(os.path.join(ours, p), os.path.join(theirs, p), shallow=False))
-          elf = [p for p in differing if is_elf(os.path.join(ours, p))]
-          other = [p for p in differing if p not in elf]
-          print(f"{len(common)} files in both, {len(common) - len(differing)} identical")
-          group("Differing files that this branch changed", [p for p in other if p in changed_here])
-          group("Differing files that this branch did not change (generated or built)", [p for p in other if p not in changed_here], limit=200)
-
-          print("::group::Compiled files: what they load, and their size")
-          for p in sorted(x for x in common if is_elf(os.path.join(ours, x))):
-            mine, their = dynamic(os.path.join(ours, p)), dynamic(os.path.join(theirs, p))
-            size, their_size = os.path.getsize(os.path.join(ours, p)), os.path.getsize(os.path.join(theirs, p))
-            same = "identical" if p not in differing else "differs"
-            verdict = "loads the same" if mine == their else "LOADS DIFFERENTLY"
-            print(f"  {p}: {same}, {size} bytes here / {their_size} on the device build, {verdict}")
-            if mine != their:
-              failed = True
-              print(f"::error::{p} asks for different libraries than the device build")
-              print("    here:   " + ", ".join(mine))
-              print("    device: " + ", ".join(their))
-          print("::endgroup::")
-          sys.exit(1 if failed else 0)
-          EOF
-          python3 "$RUNNER_TEMP/compare.py" "$BUILD_DIR" "$RUNNER_TEMP/theirs" "$RUNNER_TEMP/changed_here" || FAILED=1
-          exit $FAILED
+          bash "$SCRIPTS/check_libraries.sh" "$BUILD_DIR"
+          git diff --name-only "$SOURCE_SHA" HEAD > "$RUNNER_TEMP/changed_here"
+          python3 "$SCRIPTS/compare.py" report "$BUILD_DIR" "$RUNNER_TEMP/device" "$RUNNER_TEMP/changed_here"
 
       - name: Publish
         if: github.event_name == 'push' || inputs.publish
