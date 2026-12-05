@@ -240,10 +240,12 @@ msgstr ""
 msgid "Remote snapshots"
 msgstr ""
 
+#: openpilot/selfdrive/ui/sunnypilot/layouts/ccnc_home.py
 #: openpilot/selfdrive/ui/widgets/prime.py
 msgid "✓ SUBSCRIBED"
 msgstr ""
 
+#: openpilot/selfdrive/ui/sunnypilot/layouts/ccnc_home.py
 #: openpilot/selfdrive/ui/widgets/prime.py
 msgid "comma prime"
 msgstr ""
@@ -285,6 +287,7 @@ msgstr ""
 msgid "Finish Setup"
 msgstr ""
 
+#: openpilot/selfdrive/ui/sunnypilot/layouts/ccnc_home.py
 #: openpilot/selfdrive/ui/widgets/setup.py
 msgid "Pair device"
 msgstr ""
@@ -295,10 +298,12 @@ msgstr ""
 
 #: openpilot/selfdrive/ui/layouts/settings/firehose.py
 #: openpilot/selfdrive/ui/mici/layouts/settings/firehose.py
+#: openpilot/selfdrive/ui/sunnypilot/layouts/ccnc_home.py
 #: openpilot/selfdrive/ui/widgets/setup.py
 msgid "Firehose Mode"
 msgstr ""
 
+#: openpilot/selfdrive/ui/sunnypilot/layouts/ccnc_home.py
 #: openpilot/selfdrive/ui/widgets/setup.py
 msgid "Please connect to Wi-Fi to complete initial pairing"
 msgstr ""
@@ -352,6 +357,7 @@ msgid "5G"
 msgstr ""
 
 #: openpilot/selfdrive/ui/layouts/sidebar.py
+#: openpilot/selfdrive/ui/sunnypilot/layouts/ccnc_home.py
 msgid "TEMP"
 msgstr ""
 
@@ -395,11 +401,13 @@ msgid "ERROR"
 msgstr ""
 
 #: openpilot/selfdrive/ui/layouts/home.py
+#: openpilot/selfdrive/ui/sunnypilot/layouts/ccnc_home.py
 #: openpilot/selfdrive/ui/sunnypilot/layouts/home.py
 msgid "UPDATE"
 msgstr ""
 
 #: openpilot/selfdrive/ui/layouts/home.py
+#: openpilot/selfdrive/ui/sunnypilot/layouts/ccnc_home.py
 #: openpilot/selfdrive/ui/sunnypilot/layouts/home.py
 msgid "{} ALERT"
 msgid_plural "{} ALERTS"
@@ -689,6 +697,7 @@ msgid "Device"
 msgstr ""
 
 #: openpilot/selfdrive/ui/layouts/settings/settings.py
+#: openpilot/selfdrive/ui/sunnypilot/layouts/ccnc_home.py
 #: openpilot/selfdrive/ui/sunnypilot/layouts/settings/settings.py
 msgid "Network"
 msgstr ""
@@ -699,6 +708,7 @@ msgid "Toggles"
 msgstr ""
 
 #: openpilot/selfdrive/ui/layouts/settings/settings.py
+#: openpilot/selfdrive/ui/sunnypilot/layouts/ccnc_home.py
 #: openpilot/selfdrive/ui/sunnypilot/layouts/settings/settings.py
 msgid "Software"
 msgstr ""
@@ -1701,6 +1711,7 @@ msgstr ""
 msgid "OSM"
 msgstr ""
 
+#: openpilot/selfdrive/ui/sunnypilot/layouts/ccnc_home.py
 #: openpilot/selfdrive/ui/sunnypilot/layouts/settings/settings.py
 msgid "Trips"
 msgstr ""
@@ -1726,6 +1737,7 @@ msgstr ""
 msgid "Not Sponsor"
 msgstr ""
 
+#: openpilot/selfdrive/ui/sunnypilot/layouts/ccnc_home.py
 #: openpilot/selfdrive/ui/sunnypilot/layouts/settings/sunnylink.py
 msgid "Paired"
 msgstr ""
@@ -2031,10 +2043,12 @@ msgstr ""
 msgid "Hours"
 msgstr ""
 
+#: openpilot/selfdrive/ui/sunnypilot/layouts/ccnc_home.py
 #: openpilot/selfdrive/ui/sunnypilot/layouts/settings/trips.py
 msgid "ALL TIME"
 msgstr ""
 
+#: openpilot/selfdrive/ui/sunnypilot/layouts/ccnc_home.py
 #: openpilot/selfdrive/ui/sunnypilot/layouts/settings/trips.py
 msgid "PAST WEEK"
 msgstr ""
@@ -2353,6 +2367,7 @@ msgstr ""
 msgid "Assist"
 msgstr ""
 
+#: openpilot/selfdrive/ui/sunnypilot/layouts/ccnc_home.py
 #: openpilot/selfdrive/ui/sunnypilot/layouts/settings/cruise_sub_layouts/speed_limit_settings.py
 msgid "None"
 msgstr ""
@@ -3628,5 +3643,37 @@ msgstr ""
 
 #: openpilot/selfdrive/ui/sunnypilot/layouts/settings/display.py
 msgid "Show the temperature of the hottest part of the device on the sidebar, instead of GOOD or HIGH."
+msgstr ""
+
+#: openpilot/selfdrive/ui/sunnypilot/layouts/ccnc_home.py
+msgid "Alerts"
+msgstr ""
+
+#: openpilot/selfdrive/ui/sunnypilot/layouts/ccnc_home.py
+msgid "Vehicle connected"
+msgstr ""
+
+#: openpilot/selfdrive/ui/sunnypilot/layouts/ccnc_home.py
+msgid "Vehicle not connected"
+msgstr ""
+
+#: openpilot/selfdrive/ui/sunnypilot/layouts/ccnc_home.py
+msgid "Storage"
+msgstr ""
+
+#: openpilot/selfdrive/ui/sunnypilot/layouts/ccnc_home.py
+msgid "{} drive"
+msgid_plural "{} drives"
+msgstr[0] ""
+msgstr[1] ""
+
+#: openpilot/selfdrive/ui/sunnypilot/layouts/ccnc_home.py
+msgid "{} hour"
+msgid_plural "{} hours"
+msgstr[0] ""
+msgstr[1] ""
+
+#: openpilot/selfdrive/ui/sunnypilot/layouts/ccnc_home.py
+msgid "Ready to drive"
 msgstr ""
 

@@ -95,7 +95,7 @@ FONT_SCALE = 1.242 if BIG_UI else 1.16
 
 ASSETS_DIR = files("openpilot.selfdrive").joinpath("assets")
 FONT_DIR = ASSETS_DIR.joinpath("fonts")
-EXTRA_FONT_CHARS = "–‑✓×°§•X⚙✕◀▶✔⌫⇧␣○●↳çêüñ–‑✓×°§•€£¥"
+EXTRA_FONT_CHARS = "–‑✓×°§•X⚙✕◀▶✔⌫⇧␣○●↳çêüñ–‑✓×°§•€£¥·"
 # None of the text fonts has emoji, so they are drawn from this font instead (monochrome outlines)
 EMOJI_FONT = "NotoEmoji.ttf"
 _EMOJI_RE = re.compile("[\U0001F000-\U0001FAFF️‍]+")

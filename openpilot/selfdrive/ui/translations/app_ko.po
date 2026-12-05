@@ -116,6 +116,7 @@ msgstr "추가"
 msgid "AEB: Risk of Collision"
 msgstr "AEB: 충돌 위험"
 
+#: openpilot/selfdrive/ui/sunnypilot/layouts/ccnc_home.py
 #: openpilot/selfdrive/ui/sunnypilot/layouts/settings/trips.py
 msgid "ALL TIME"
 msgstr "전체 기간"
@@ -188,6 +189,10 @@ msgstr "스포티"
 #: openpilot/selfdrive/ui/layouts/onboarding.py
 msgid "Agree"
 msgstr "동의"
+
+#: openpilot/selfdrive/ui/sunnypilot/layouts/ccnc_home.py
+msgid "Alerts"
+msgstr "알림"
 
 #: openpilot/selfdrive/ui/sunnypilot/layouts/settings/visuals.py
 msgid "All"
@@ -1232,6 +1237,7 @@ msgstr "Firehose"
 
 #: openpilot/selfdrive/ui/layouts/settings/firehose.py
 #: openpilot/selfdrive/ui/mici/layouts/settings/firehose.py
+#: openpilot/selfdrive/ui/sunnypilot/layouts/ccnc_home.py
 #: openpilot/selfdrive/ui/widgets/setup.py
 msgid "Firehose Mode"
 msgstr "Firehose 모드"
@@ -1658,6 +1664,7 @@ msgid "Near"
 msgstr "가까움"
 
 #: openpilot/selfdrive/ui/layouts/settings/settings.py
+#: openpilot/selfdrive/ui/sunnypilot/layouts/ccnc_home.py
 #: openpilot/selfdrive/ui/sunnypilot/layouts/settings/settings.py
 msgid "Network"
 msgstr "네트워크"
@@ -1699,6 +1706,7 @@ msgstr "아니요, 세그먼트 중 일부만 선별해서 수집합니다."
 msgid "Non-Prebuilt Branches"
 msgstr "사전 빌드되지 않은 브랜치"
 
+#: openpilot/selfdrive/ui/sunnypilot/layouts/ccnc_home.py
 #: openpilot/selfdrive/ui/sunnypilot/layouts/settings/cruise_sub_layouts/speed_limit_settings.py
 msgid "None"
 msgstr "없음"
@@ -1841,6 +1849,7 @@ msgstr "페어링"
 msgid "PANDA"
 msgstr "없음"
 
+#: openpilot/selfdrive/ui/sunnypilot/layouts/ccnc_home.py
 #: openpilot/selfdrive/ui/sunnypilot/layouts/settings/trips.py
 msgid "PAST WEEK"
 msgstr "최근 1주"
@@ -1861,6 +1870,7 @@ msgstr "장치 페어링"
 msgid "Pair GitHub Account"
 msgstr "GitHub 계정 연결"
 
+#: openpilot/selfdrive/ui/sunnypilot/layouts/ccnc_home.py
 #: openpilot/selfdrive/ui/widgets/setup.py
 msgid "Pair device"
 msgstr "장치 페어링"
@@ -1882,6 +1892,7 @@ msgstr "장치를 comma 계정에 페어링하세요"
 msgid "Pair your device with comma connect (connect.comma.ai) and claim your comma prime offer."
 msgstr "comma connect(connect.comma.ai)에서 장치를 페어링하고 comma prime 혜택을 받으세요."
 
+#: openpilot/selfdrive/ui/sunnypilot/layouts/ccnc_home.py
 #: openpilot/selfdrive/ui/sunnypilot/layouts/settings/sunnylink.py
 msgid "Paired"
 msgstr "페어링됨"
@@ -1928,6 +1939,7 @@ msgstr "퍼센트: 제한 속도의 일정 비율을 더합니다 [제한 속도
 msgid "Perform a search"
 msgstr "검색하기"
 
+#: openpilot/selfdrive/ui/sunnypilot/layouts/ccnc_home.py
 #: openpilot/selfdrive/ui/widgets/setup.py
 msgid "Please connect to Wi-Fi to complete initial pairing"
 msgstr "처음 페어링을 완료하려면 Wi-Fi에 연결해 주세요"
@@ -2061,6 +2073,10 @@ msgstr "레이더를 일시적으로 사용할 수 없음"
 #: openpilot/system/ui/sunnypilot/widgets/sunnylink_pairing_dialog.py
 msgid "Re-enter the \"sunnylink\" panel to verify sponsorship status"
 msgstr "후원 상태를 확인하려면 'sunnylink' 메뉴에 다시 들어가세요"
+
+#: openpilot/selfdrive/ui/sunnypilot/layouts/ccnc_home.py
+msgid "Ready to drive"
+msgstr "주행 준비 완료"
 
 #: openpilot/selfdrive/ui/sunnypilot/layouts/settings/steering_sub_layouts/torque_settings.py
 msgid "Real-Time & Offline"
@@ -2457,6 +2473,7 @@ msgid "Snooze Update"
 msgstr "업데이트 나중에 알림"
 
 #: openpilot/selfdrive/ui/layouts/settings/settings.py
+#: openpilot/selfdrive/ui/sunnypilot/layouts/ccnc_home.py
 #: openpilot/selfdrive/ui/sunnypilot/layouts/settings/settings.py
 msgid "Software"
 msgstr "소프트웨어"
@@ -2617,6 +2634,10 @@ msgstr "정차 후 재출발 우회 기능 (알파)"
 msgid "Stop and Go for Manual Parking Brake (Beta)"
 msgstr "수동식 주차 브레이크 차량용 정차 후 재출발 (베타)"
 
+#: openpilot/selfdrive/ui/sunnypilot/layouts/ccnc_home.py
+msgid "Storage"
+msgstr "저장 공간"
+
 #: openpilot/selfdrive/selfdrived/events.py
 msgid "Switch to Traffic-Aware Cruise Control to engage"
 msgstr "작동하려면 트래픽 어웨어 크루즈 컨트롤로 전환하세요"
@@ -2656,6 +2677,7 @@ msgid "TAKE CONTROL IMMEDIATELY"
 msgstr "즉시 직접 운전하세요"
 
 #: openpilot/selfdrive/ui/layouts/sidebar.py
+#: openpilot/selfdrive/ui/sunnypilot/layouts/ccnc_home.py
 msgid "TEMP"
 msgstr "온도"
 
@@ -2823,6 +2845,7 @@ msgstr "핸들을 잡으세요: 얼굴이 감지되지 않음"
 msgid "Training Guide"
 msgstr "사용 안내"
 
+#: openpilot/selfdrive/ui/sunnypilot/layouts/ccnc_home.py
 #: openpilot/selfdrive/ui/sunnypilot/layouts/settings/settings.py
 msgid "Trips"
 msgstr "주행 기록"
@@ -2848,6 +2871,7 @@ msgid "UNINSTALL"
 msgstr "제거"
 
 #: openpilot/selfdrive/ui/layouts/home.py
+#: openpilot/selfdrive/ui/sunnypilot/layouts/ccnc_home.py
 #: openpilot/selfdrive/ui/sunnypilot/layouts/home.py
 msgid "UPDATE"
 msgstr "업데이트"
@@ -2949,6 +2973,14 @@ msgstr "차량 센서 값이 올바르지 않음"
 #: openpilot/selfdrive/selfdrived/events.py
 msgid "Vehicle Steering Time Limit"
 msgstr "차량 조향 시간 제한"
+
+#: openpilot/selfdrive/ui/sunnypilot/layouts/ccnc_home.py
+msgid "Vehicle connected"
+msgstr "차량 연결됨"
+
+#: openpilot/selfdrive/ui/sunnypilot/layouts/ccnc_home.py
+msgid "Vehicle not connected"
+msgstr "차량 연결 안 됨"
 
 #: openpilot/selfdrive/ui/sunnypilot/layouts/settings/developer.py
 msgid "View the error log for sunnypilot crashes."
@@ -3170,6 +3202,7 @@ msgstr "캐시 지우기"
 msgid "clearing..."
 msgstr "지우는 중..."
 
+#: openpilot/selfdrive/ui/sunnypilot/layouts/ccnc_home.py
 #: openpilot/selfdrive/ui/widgets/prime.py
 msgid "comma prime"
 msgstr "comma prime"
@@ -3600,6 +3633,7 @@ msgid "verifying"
 msgstr "검증 중"
 
 #: openpilot/selfdrive/ui/layouts/home.py
+#: openpilot/selfdrive/ui/sunnypilot/layouts/ccnc_home.py
 #: openpilot/selfdrive/ui/sunnypilot/layouts/home.py
 msgid "{} ALERT"
 msgid_plural "{} ALERTS"
@@ -3610,9 +3644,19 @@ msgid "{} day ago"
 msgid_plural "{} days ago"
 msgstr[0] "{}일 전"
 
+#: openpilot/selfdrive/ui/sunnypilot/layouts/ccnc_home.py
+msgid "{} drive"
+msgid_plural "{} drives"
+msgstr[0] "{}회 주행"
+
 #: openpilot/selfdrive/ui/sunnypilot/layouts/settings/models.py
 msgid "{} drives until the big model is ready."
 msgstr "대형 모델이 준비되기까지 주행이 {}회 남았습니다."
+
+#: openpilot/selfdrive/ui/sunnypilot/layouts/ccnc_home.py
+msgid "{} hour"
+msgid_plural "{} hours"
+msgstr[0] "{}시간"
 
 #: openpilot/selfdrive/ui/layouts/settings/software.py
 msgid "{} hour ago"
@@ -3669,6 +3713,7 @@ msgstr "{}% 사용됨"
 msgid "{}% used"
 msgstr "{}% 사용 중"
 
+#: openpilot/selfdrive/ui/sunnypilot/layouts/ccnc_home.py
 #: openpilot/selfdrive/ui/widgets/prime.py
 msgid "✓ SUBSCRIBED"
 msgstr "✓ 구독 중"

@@ -116,6 +116,7 @@ msgstr "添加"
 msgid "AEB: Risk of Collision"
 msgstr ""
 
+#: openpilot/selfdrive/ui/sunnypilot/layouts/ccnc_home.py
 #: openpilot/selfdrive/ui/sunnypilot/layouts/settings/trips.py
 msgid "ALL TIME"
 msgstr ""
@@ -188,6 +189,10 @@ msgstr "激进"
 #: openpilot/selfdrive/ui/layouts/onboarding.py
 msgid "Agree"
 msgstr "同意"
+
+#: openpilot/selfdrive/ui/sunnypilot/layouts/ccnc_home.py
+msgid "Alerts"
+msgstr ""
 
 #: openpilot/selfdrive/ui/sunnypilot/layouts/settings/visuals.py
 msgid "All"
@@ -1230,6 +1235,7 @@ msgstr "数据洪流"
 
 #: openpilot/selfdrive/ui/layouts/settings/firehose.py
 #: openpilot/selfdrive/ui/mici/layouts/settings/firehose.py
+#: openpilot/selfdrive/ui/sunnypilot/layouts/ccnc_home.py
 #: openpilot/selfdrive/ui/widgets/setup.py
 msgid "Firehose Mode"
 msgstr "Firehose 模式"
@@ -1635,6 +1641,7 @@ msgid "Near"
 msgstr ""
 
 #: openpilot/selfdrive/ui/layouts/settings/settings.py
+#: openpilot/selfdrive/ui/sunnypilot/layouts/ccnc_home.py
 #: openpilot/selfdrive/ui/sunnypilot/layouts/settings/settings.py
 msgid "Network"
 msgstr "网络"
@@ -1676,6 +1683,7 @@ msgstr ""
 msgid "Non-Prebuilt Branches"
 msgstr ""
 
+#: openpilot/selfdrive/ui/sunnypilot/layouts/ccnc_home.py
 #: openpilot/selfdrive/ui/sunnypilot/layouts/settings/cruise_sub_layouts/speed_limit_settings.py
 msgid "None"
 msgstr ""
@@ -1815,6 +1823,7 @@ msgstr "配对"
 msgid "PANDA"
 msgstr "PANDA"
 
+#: openpilot/selfdrive/ui/sunnypilot/layouts/ccnc_home.py
 #: openpilot/selfdrive/ui/sunnypilot/layouts/settings/trips.py
 msgid "PAST WEEK"
 msgstr ""
@@ -1835,6 +1844,7 @@ msgstr "配对设备"
 msgid "Pair GitHub Account"
 msgstr ""
 
+#: openpilot/selfdrive/ui/sunnypilot/layouts/ccnc_home.py
 #: openpilot/selfdrive/ui/widgets/setup.py
 msgid "Pair device"
 msgstr "配对设备"
@@ -1856,6 +1866,7 @@ msgstr "将设备配对到您的 comma 账号"
 msgid "Pair your device with comma connect (connect.comma.ai) and claim your comma prime offer."
 msgstr "将设备与 comma connect（connect.comma.ai）配对，领取您的 comma prime 优惠。"
 
+#: openpilot/selfdrive/ui/sunnypilot/layouts/ccnc_home.py
 #: openpilot/selfdrive/ui/sunnypilot/layouts/settings/sunnylink.py
 msgid "Paired"
 msgstr ""
@@ -1902,6 +1913,7 @@ msgstr ""
 msgid "Perform a search"
 msgstr ""
 
+#: openpilot/selfdrive/ui/sunnypilot/layouts/ccnc_home.py
 #: openpilot/selfdrive/ui/widgets/setup.py
 msgid "Please connect to Wi-Fi to complete initial pairing"
 msgstr "请连接 Wi‑Fi 以完成初始配对"
@@ -2034,6 +2046,10 @@ msgstr ""
 
 #: openpilot/system/ui/sunnypilot/widgets/sunnylink_pairing_dialog.py
 msgid "Re-enter the \"sunnylink\" panel to verify sponsorship status"
+msgstr ""
+
+#: openpilot/selfdrive/ui/sunnypilot/layouts/ccnc_home.py
+msgid "Ready to drive"
 msgstr ""
 
 #: openpilot/selfdrive/ui/sunnypilot/layouts/settings/steering_sub_layouts/torque_settings.py
@@ -2427,6 +2443,7 @@ msgid "Snooze Update"
 msgstr "延后更新"
 
 #: openpilot/selfdrive/ui/layouts/settings/settings.py
+#: openpilot/selfdrive/ui/sunnypilot/layouts/ccnc_home.py
 #: openpilot/selfdrive/ui/sunnypilot/layouts/settings/settings.py
 msgid "Software"
 msgstr "软件"
@@ -2587,6 +2604,10 @@ msgstr ""
 msgid "Stop and Go for Manual Parking Brake (Beta)"
 msgstr ""
 
+#: openpilot/selfdrive/ui/sunnypilot/layouts/ccnc_home.py
+msgid "Storage"
+msgstr ""
+
 #: openpilot/selfdrive/selfdrived/events.py
 msgid "Switch to Traffic-Aware Cruise Control to engage"
 msgstr ""
@@ -2626,6 +2647,7 @@ msgid "TAKE CONTROL IMMEDIATELY"
 msgstr "请立即接管控制"
 
 #: openpilot/selfdrive/ui/layouts/sidebar.py
+#: openpilot/selfdrive/ui/sunnypilot/layouts/ccnc_home.py
 msgid "TEMP"
 msgstr "温度"
 
@@ -2790,6 +2812,7 @@ msgstr ""
 msgid "Training Guide"
 msgstr ""
 
+#: openpilot/selfdrive/ui/sunnypilot/layouts/ccnc_home.py
 #: openpilot/selfdrive/ui/sunnypilot/layouts/settings/settings.py
 msgid "Trips"
 msgstr ""
@@ -2815,6 +2838,7 @@ msgid "UNINSTALL"
 msgstr "卸载"
 
 #: openpilot/selfdrive/ui/layouts/home.py
+#: openpilot/selfdrive/ui/sunnypilot/layouts/ccnc_home.py
 #: openpilot/selfdrive/ui/sunnypilot/layouts/home.py
 msgid "UPDATE"
 msgstr "更新"
@@ -2913,6 +2937,14 @@ msgstr ""
 
 #: openpilot/selfdrive/selfdrived/events.py
 msgid "Vehicle Steering Time Limit"
+msgstr ""
+
+#: openpilot/selfdrive/ui/sunnypilot/layouts/ccnc_home.py
+msgid "Vehicle connected"
+msgstr ""
+
+#: openpilot/selfdrive/ui/sunnypilot/layouts/ccnc_home.py
+msgid "Vehicle not connected"
 msgstr ""
 
 #: openpilot/selfdrive/ui/sunnypilot/layouts/settings/developer.py
@@ -3129,6 +3161,7 @@ msgstr ""
 msgid "clearing..."
 msgstr ""
 
+#: openpilot/selfdrive/ui/sunnypilot/layouts/ccnc_home.py
 #: openpilot/selfdrive/ui/widgets/prime.py
 msgid "comma prime"
 msgstr "comma prime"
@@ -3554,6 +3587,7 @@ msgid "verifying"
 msgstr ""
 
 #: openpilot/selfdrive/ui/layouts/home.py
+#: openpilot/selfdrive/ui/sunnypilot/layouts/ccnc_home.py
 #: openpilot/selfdrive/ui/sunnypilot/layouts/home.py
 msgid "{} ALERT"
 msgid_plural "{} ALERTS"
@@ -3566,9 +3600,21 @@ msgid_plural "{} days ago"
 msgstr[0] "{} 天前"
 msgstr[1] "{} 天前"
 
+#: openpilot/selfdrive/ui/sunnypilot/layouts/ccnc_home.py
+msgid "{} drive"
+msgid_plural "{} drives"
+msgstr[0] ""
+msgstr[1] ""
+
 #: openpilot/selfdrive/ui/sunnypilot/layouts/settings/models.py
 msgid "{} drives until the big model is ready."
 msgstr ""
+
+#: openpilot/selfdrive/ui/sunnypilot/layouts/ccnc_home.py
+msgid "{} hour"
+msgid_plural "{} hours"
+msgstr[0] ""
+msgstr[1] ""
 
 #: openpilot/selfdrive/ui/layouts/settings/software.py
 msgid "{} hour ago"
@@ -3628,6 +3674,7 @@ msgstr ""
 msgid "{}% used"
 msgstr ""
 
+#: openpilot/selfdrive/ui/sunnypilot/layouts/ccnc_home.py
 #: openpilot/selfdrive/ui/widgets/prime.py
 msgid "✓ SUBSCRIBED"
 msgstr "✓ 已订阅"

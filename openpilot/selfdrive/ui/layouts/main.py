@@ -14,7 +14,7 @@ from openpilot.selfdrive.ui.sunnypilot.layouts.ccnc_port_eol import CcncPortEolG
 
 if gui_app.sunnypilot_ui():
   from openpilot.selfdrive.ui.sunnypilot.layouts.settings.settings import SettingsLayoutSP as SettingsLayout
-  from openpilot.selfdrive.ui.sunnypilot.layouts.home import HomeLayoutSP as HomeLayout
+  from openpilot.selfdrive.ui.sunnypilot.layouts.ccnc_home import CcncHomeLayout as HomeLayout
 
 
 class MainState(IntEnum):
@@ -47,6 +47,7 @@ class MainLayout(Widget):
 
     # Set callbacks
     self._setup_callbacks()
+    self._sidebar.set_visible(self._home_shows_sidebar())
 
     gui_app.push_widget(self)
 
@@ -66,6 +67,8 @@ class MainLayout(Widget):
                                 on_flag=self._on_bookmark_clicked,
                                 open_settings=lambda: self.open_settings(PanelType.TOGGLES))
     self._layouts[MainState.HOME]._setup_widget.set_open_settings_callback(lambda: self.open_settings(PanelType.FIREHOSE))
+    if hasattr(self._home_layout, "set_ccnc_callbacks"):
+      self._home_layout.set_ccnc_callbacks(open_settings=self.open_settings, sidebar=self._sidebar)
     self._layouts[MainState.SETTINGS].set_callbacks(on_close=self._set_mode_for_state)
 
     for layout in (self._layouts[MainState.ONROAD], self._home_body_layout):
@@ -100,7 +103,11 @@ class MainLayout(Widget):
       self._set_current_layout(MainState.ONROAD)
     else:
       self._set_current_layout(MainState.HOME)
-      self._sidebar.set_visible(True)
+      self._sidebar.set_visible(self._home_shows_sidebar())
+
+  def _home_shows_sidebar(self) -> bool:
+    # the ccNC home screen has the sidebar's status in its own top row
+    return not getattr(self._home_layout, "HIDES_SIDEBAR", False)
 
   def _set_current_layout(self, layout: MainState):
     if layout != self._current_mode:
