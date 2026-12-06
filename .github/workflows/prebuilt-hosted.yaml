@@ -65,10 +65,17 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
-          PREBUILT_SHA=$(gh api "repos/$UPSTREAM_REPO/commits/$UPSTREAM_PREBUILT" --jq .sha)
-          SOURCE_SHA=$(gh api "repos/$UPSTREAM_REPO/commits/$PREBUILT_SHA" --jq .commit.message | sed -n 's/^master commit: //p')
-          echo "$UPSTREAM_REPO@$UPSTREAM_PREBUILT is $PREBUILT_SHA, built from $SOURCE_SHA"
-          [ -n "$SOURCE_SHA" ] || { echo "::error::$UPSTREAM_PREBUILT does not say which commit it was built from"; exit 1; }
+          # What a device built is the newest commit of the branch that names its source. sunnypilot
+          # at times puts commits on top of it by hand (a changed .py file, nothing compiled anew).
+          # Those name no source and are passed over: this branch has its own source for such files.
+          gh api "repos/$UPSTREAM_REPO/commits?sha=$UPSTREAM_PREBUILT&per_page=30" --jq '
+            def source: .commit.message | split("\n") | map(select(startswith("master commit: "))) | first // "" | ltrimstr("master commit: ");
+            to_entries | map(select(.value | source != "")) | first // empty | "\(.key) \(.value.sha) \(.value | source)"
+          ' > "$RUNNER_TEMP/device_built"
+          read -r ON_TOP PREBUILT_SHA SOURCE_SHA < "$RUNNER_TEMP/device_built" || true
+          [ -n "${SOURCE_SHA:-}" ] || { echo "::error::None of the last 30 commits of $UPSTREAM_PREBUILT says which commit it was built from"; exit 1; }
+          echo "$UPSTREAM_REPO@$UPSTREAM_PREBUILT: $PREBUILT_SHA was built from $SOURCE_SHA"
+          [ "$ON_TOP" = 0 ] || echo "::notice::$ON_TOP commit(s) on top of it in $UPSTREAM_PREBUILT were not built on a device and are not used"
           echo "SOURCE_SHA=$SOURCE_SHA" >> "$GITHUB_ENV"
 
           # trees only: files are fetched when their contents are asked for
