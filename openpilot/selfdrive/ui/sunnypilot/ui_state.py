@@ -14,6 +14,7 @@ from openpilot.selfdrive.ui.sunnypilot.layouts.settings.display import OnroadBri
 from openpilot.sunnypilot.models.helpers import ACTIVE_BUNDLE_KEYS, get_active_source
 from openpilot.sunnypilot.sunnylink.sunnylink_state import SunnylinkState
 from openpilot.system.ui.lib.application import gui_app
+from openpilot.system.ui.sunnypilot.lib.application import retime_filter
 from openpilot.system.ui.sunnypilot.widgets.screen_saver import ScreenSaverSP
 
 OpenpilotState = log.SelfdriveState.OpenpilotState
@@ -97,10 +98,11 @@ class UIStateSP:
     # Toggling from a previously inactive state or resetting an active timer
     elif (self.onroad_brightness_timer_param >= 0 and self.onroad_brightness != OnroadBrightness.AUTO and
           self.onroad_brightness_timer != ONROAD_BRIGHTNESS_TIMER_PAUSED) or timer_status == OnroadTimerStatus.RESUME:
+      # the timer is counted down once for every frame of the driving view, whatever is on screen now
       if self.onroad_brightness == OnroadBrightness.AUTO_DARK:
-        self.onroad_brightness_timer = 15 * gui_app.target_fps
+        self.onroad_brightness_timer = 15 * gui_app.driving_fps
       else:
-        self.onroad_brightness_timer = self.onroad_brightness_timer_param * gui_app.target_fps
+        self.onroad_brightness_timer = self.onroad_brightness_timer_param * gui_app.driving_fps
 
   @property
   def onroad_brightness_timer_expired(self) -> bool:
@@ -252,6 +254,11 @@ class UIStateSP:
 class DeviceSP:
   def __init__(self):
     self._blocked_by_screensaver: bool = False
+    gui_app.on_frame_rate_change(self._retime_brightness)
+
+  def _retime_brightness(self, fps: int) -> None:
+    # the brightness filter (Device) takes a step in every turn of the frame loop
+    retime_filter(self._brightness_filter, 1 / fps)
 
   def _set_awake(self, on: bool, _ui_state=None):
     self._blocked_by_screensaver = False

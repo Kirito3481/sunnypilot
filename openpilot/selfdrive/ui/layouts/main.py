@@ -39,7 +39,7 @@ class MainLayout(Widget):
     self._layouts: dict[MainState, Widget] = {
       MainState.HOME: self._home_layout,
       MainState.SETTINGS: SettingsLayout(),
-      MainState.ONROAD: AugmentedRoadView(),
+      MainState.ONROAD: gui_app.built_for_driving(AugmentedRoadView),  # sunnypilot: see frame_rate()
     }
 
     self._sidebar_rect = rl.Rectangle(0, 0, 0, 0)
@@ -61,6 +61,18 @@ class MainLayout(Widget):
   def _render(self, _):
     self._handle_onroad_transition()
     self._render_main_content()
+
+  def frame_can_wait(self) -> bool:
+    # sunnypilot: whether the screen stands still, see GuiApplicationExt._still_frame. Only a home
+    # screen that says so of itself does, and not while a change of driving state is to be taken in.
+    layout = self._layouts[self._current_mode]
+    return (self._current_mode == MainState.HOME and ui_state.started == self._prev_onroad and not self._sidebar.is_visible
+            and hasattr(layout, "frame_can_wait") and layout.frame_can_wait())
+
+  def frame_rate(self) -> int | None:
+    # sunnypilot: the rate this is drawn at, see GuiApplicationExt.follow_frame_rate. The driving
+    # view has its own, and is built for it; everything else is drawn at the UI's.
+    return gui_app.driving_fps if self._current_mode == MainState.ONROAD else None
 
   def _setup_callbacks(self):
     self._sidebar.set_callbacks(on_settings=self._on_settings_clicked,
@@ -115,6 +127,7 @@ class MainLayout(Widget):
     if layout != self._current_mode:
       self._layouts[self._current_mode].hide_event()
       self._current_mode = layout
+      gui_app.follow_frame_rate()  # sunnypilot: before the layout is shown and drawn, see frame_rate()
       self._layouts[self._current_mode].show_event()
 
   def open_settings(self, panel_type: PanelType):

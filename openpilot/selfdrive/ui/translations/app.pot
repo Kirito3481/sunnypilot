@@ -3598,10 +3598,6 @@ msgid "60 FPS Screen"
 msgstr ""
 
 #: openpilot/selfdrive/ui/sunnypilot/layouts/settings/display.py
-msgid "Draw the screen at 60 frames per second instead of 20, for smoother scrolling and animations. The device uses more power and runs warmer.<br><b>This requires a reboot to take effect.</b>"
-msgstr ""
-
-#: openpilot/selfdrive/ui/sunnypilot/layouts/settings/display.py
 msgid "Show Frame Rate"
 msgstr ""
 
@@ -3675,5 +3671,9 @@ msgstr[1] ""
 
 #: openpilot/selfdrive/ui/sunnypilot/layouts/ccnc_home.py
 msgid "Ready to drive"
+msgstr ""
+
+#: openpilot/selfdrive/ui/sunnypilot/layouts/settings/display.py
+msgid "Draw the home screen and the menus at 60 frames per second instead of 20, for smoother scrolling and animations. The driving view stays at 20, the rate of the camera picture it shows.<br><b>This requires a reboot to take effect.</b>"
 msgstr ""
 

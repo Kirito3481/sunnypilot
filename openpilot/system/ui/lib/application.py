@@ -681,8 +681,20 @@ class GuiApplication(GuiApplicationExt):
         if len(self._mouse_events) > 0:
           self._last_mouse_event = self._mouse_events[-1]
 
+        self.follow_frame_rate()  # sunnypilot: the driving view can have a frame rate of its own
+
         # Skip rendering when screen is off
         if not self._should_render:
+          if PC:
+            rl.poll_input_events()
+          time.sleep(1 / self._target_fps)
+          yield False, 0.0, 0.0
+          continue
+
+        # sunnypilot: a screen that stands still is not drawn again, the last frame stays up
+        if self._still_frame(frame_start):
+          for tick in self._nav_stack_ticks:
+            tick()
           if PC:
             rl.poll_input_events()
           time.sleep(1 / self._target_fps)
@@ -946,6 +958,8 @@ class GuiApplication(GuiApplicationExt):
 
   def _monitor_fps(self):
     fps = rl.get_fps()
+    if self._frame_rate_settling():  # sunnypilot: frames left out on purpose, or a change of rate, are no drop
+      return
 
     # Log FPS drop below threshold at regular intervals
     if fps < self._target_fps * FPS_DROP_THRESHOLD:

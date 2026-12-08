@@ -102,11 +102,16 @@ def car_name() -> str:
   return " ".join(parts[1:] if len(parts) > 1 else parts)
 
 
-def _is_white(color) -> bool:
+def _rgb(color) -> tuple:
+  """A status colour is an rl.Color in some places and a plain tuple in others."""
   try:
-    return (color.r, color.g, color.b) == (255, 255, 255)
+    return (color.r, color.g, color.b)
   except AttributeError:
-    return tuple(color[:3]) == (255, 255, 255)
+    return tuple(color[:3])
+
+
+def _is_white(color) -> bool:
+  return _rgb(color) == (255, 255, 255)
 
 
 def _text(text: str, x: float, y: float, px: float, color: rl.Color, weight: FontWeight = FontWeight.MEDIUM, align: int = 0) -> float:
@@ -195,6 +200,8 @@ class CcncHomeLayout(HomeLayoutSP):
     self._swiping = False         # a touch is moving the page right now
     self._swiped = False          # the touch that is down, or was just lifted, moved the page: it is no tap
     self._hits: list[tuple[rl.Rectangle, Callable[[], None]]] = []
+    self._at_rest = False         # the last frame drew the home page standing still
+    self._status_drawn: tuple = ()  # the status that frame showed, see _status_shown()
 
     self._stats: dict = {}
     self._car_name = "sunnypilot"
@@ -228,6 +235,32 @@ class CcncHomeLayout(HomeLayoutSP):
     gui_app.push_widget(PairingDialog())
 
   # ---- state ----
+
+  def show_event(self):
+    super().show_event()
+    self._at_rest = False  # another screen's picture is up
+
+  def frame_can_wait(self) -> bool:
+    """Whether the screen already shows this page as it is (GuiApplicationExt._still_frame).
+
+    Nothing here moves by itself but the turning page. A touch is drawn at once, and so is a status
+    that changed. The clock and the figures move on with the frame that is drawn every second anyway.
+    """
+    if not self._at_rest or self.current_state != HomeLayoutState.HOME:
+      return False
+    # This is asked in every turn of the frame loop that draws nothing. The sidebar takes its status
+    # from the message of the very turn it is asked in, so it has to be asked in each of them too.
+    if self._sidebar is not None:
+      self._sidebar._update_state()
+    return self._status_shown() == self._status_drawn
+
+  def _status_shown(self) -> tuple:
+    """What the status in the top row and in the first widget reads right now."""
+    sb = self._sidebar
+    if sb is None:
+      return (ui_state.panda_type,)
+    statuses = (sb._temp_status, sb._connect_status, sb._sunnylink_status)
+    return (ui_state.panda_type, sb._net_type, sb._net_strength, *((s.label, s.value, _rgb(s.color)) for s in statuses))
 
   def _update_state(self):
     r = self._rect
@@ -290,6 +323,7 @@ class CcncHomeLayout(HomeLayoutSP):
       self.last_refresh = now
 
     self._hits = []
+    self._at_rest = False
     self._draw_background(rect)
     self._draw_top_row(rect)
 
@@ -305,6 +339,8 @@ class CcncHomeLayout(HomeLayoutSP):
     if self._page_pos > 0.001:
       self._draw_tiles(rect, (1.0 - self._page_pos) * rect.width)
     self._draw_page_marks(rect)
+    self._at_rest = not self._swiping and self._page_pos == float(self._page)
+    self._status_drawn = self._status_shown()
 
   def _draw_background(self, rect: rl.Rectangle):
     rl.draw_rectangle_rec(rect, rl.BLACK)

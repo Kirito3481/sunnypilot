@@ -80,8 +80,9 @@ class DisplayLayout(Widget):
     self._high_frame_rate_toggle = toggle_item_sp(
       param="ScreenHighFrameRate",
       title=lambda: tr("60 FPS Screen"),
-      description=lambda: tr("Draw the screen at 60 frames per second instead of 20, for smoother scrolling and animations. " +
-                             "The device uses more power and runs warmer.<br><b>This requires a reboot to take effect.</b>"),
+      description=lambda: tr("Draw the home screen and the menus at 60 frames per second instead of 20, for smoother scrolling and animations. " +
+                             "The driving view stays at 20, the rate of the camera picture it shows." +
+                             "<br><b>This requires a reboot to take effect.</b>"),
       callback=self._on_high_frame_rate_toggled,
     )
     # only where the screen normally runs below 60 FPS (comma 3X)
