@@ -80,7 +80,9 @@ class MainLayout(Widget):
   def _update_layout_rects(self):
     self._sidebar_rect = rl.Rectangle(self._rect.x, self._rect.y, SIDEBAR_WIDTH, self._rect.height)
 
-    x_offset = SIDEBAR_WIDTH if self._sidebar.is_visible else 0
+    # sunnypilot: always the rect beside the sidebar. This is worked out once, when the UI starts, and the
+    # ccNC home screen starts with the sidebar hidden; _render_main_content takes the whole rect while it is.
+    x_offset = SIDEBAR_WIDTH
     self._content_rect = rl.Rectangle(self._rect.x + x_offset, self._rect.y, self._rect.width - x_offset, self._rect.height)
 
   def _handle_onroad_transition(self):
