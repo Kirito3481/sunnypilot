@@ -973,6 +973,10 @@ msgid "Display Road Name"
 msgstr "도로명 표시"
 
 #: openpilot/selfdrive/ui/sunnypilot/layouts/settings/visuals.py
+msgid "Display Temperature in Sidebar"
+msgstr "사이드바에 온도 표시"
+
+#: openpilot/selfdrive/ui/sunnypilot/layouts/settings/visuals.py
 msgid "Display Turn Signals"
 msgstr "방향지시등 표시"
 
@@ -2730,6 +2734,10 @@ msgstr "차량이 정차해 있을 때 주행 화면에 타이머를 표시합�
 #: openpilot/selfdrive/ui/sunnypilot/layouts/settings/visuals.py
 msgid "Show an indicator on the left side of the screen to display real-time vehicle acceleration and deceleration. This displays what the car is currently doing, not what the planner is requesting."
 msgstr "화면 왼쪽에 차량의 실시간 가속과 감속을 보여 주는 표시기를 표시합니다. 플래너가 요청하는 값이 아니라 차량이 실제로 움직이는 상태를 보여 줍니다."
+
+#: openpilot/selfdrive/ui/sunnypilot/layouts/settings/visuals.py
+msgid "Show the temperature of the device's hottest part in the sidebar, instead of GOOD or HIGH. The fan curve uses the same temperature.<br>The bar on its left still turns red when the device is too hot."
+msgstr "사이드바에 양호/높음 대신 장치에서 가장 뜨거운 부분의 온도를 표시합니다. 팬 커브가 쓰는 온도와 같습니다.<br>너무 뜨거우면 왼쪽 막대가 빨간색으로 바뀌는 것은 그대로입니다."
 
 #: openpilot/selfdrive/selfdrived/events.py
 msgid "Sleep Detected"

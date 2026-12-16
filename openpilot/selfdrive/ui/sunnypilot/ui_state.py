@@ -65,6 +65,7 @@ class UIStateSP:
     self.onroad_brightness_timer_param: int = 0
     self.rainbow_path: bool = False
     self.road_name_toggle: bool = False
+    self.sidebar_temperature: bool = False
     self.rocket_fuel: bool = False
     self.speed_limit_mode = None
     self.standstill_timer: bool = False
@@ -154,6 +155,7 @@ class UIStateSP:
     self.onroad_brightness_timer_param = self.params.get("OnroadScreenOffTimer", return_default=True)
     self.rainbow_path = self.params.get_bool("RainbowMode")
     self.road_name_toggle = self.params.get_bool("RoadNameToggle")
+    self.sidebar_temperature = self.params.get_bool("SidebarTemperature")
     self.rocket_fuel = self.params.get_bool("RocketFuel")
     self.speed_limit_mode = self.params.get("SpeedLimitMode", return_default=True)
     self.standstill_timer = self.params.get_bool("StandstillTimer")

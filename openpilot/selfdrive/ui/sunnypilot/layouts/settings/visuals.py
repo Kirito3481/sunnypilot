@@ -93,6 +93,13 @@ class VisualsLayout(Widget):
            "This displays what the car is currently doing, not what the planner is requesting."),
         None,
       ),
+      "SidebarTemperature": (
+        lambda: tr("Display Temperature in Sidebar"),
+        tr("Show the temperature of the device's hottest part in the sidebar, instead of GOOD or HIGH. " +
+           "The fan curve uses the same temperature." +
+           "<br>The bar on its left still turns red when the device is too hot."),
+        None,
+      ),
     }
     self._toggles = {}
     for param, (title, desc, callback) in self._toggle_defs.items():

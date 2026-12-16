@@ -4159,3 +4159,11 @@ msgstr ""
 msgid "Can exceed the curve when hot."
 msgstr ""
 
+#: openpilot/selfdrive/ui/sunnypilot/layouts/settings/visuals.py
+msgid "Show the temperature of the device's hottest part in the sidebar, instead of GOOD or HIGH. The fan curve uses the same temperature.<br>The bar on its left still turns red when the device is too hot."
+msgstr ""
+
+#: openpilot/selfdrive/ui/sunnypilot/layouts/settings/visuals.py
+msgid "Display Temperature in Sidebar"
+msgstr ""
+

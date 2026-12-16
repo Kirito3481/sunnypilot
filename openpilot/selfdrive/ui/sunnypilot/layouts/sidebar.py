@@ -125,6 +125,9 @@ class SidebarSP:
     return icon, rl.Vector2(x, y), opacity
 
   def _draw_metrics_w_sunnylink(self, rect: rl.Rectangle, _temp, _panda, _connect):
+    if ui_state.sidebar_temperature and ui_state.sm.seen["deviceState"]:
+      _temp = MetricData(_temp.label, f"{round(ui_state.sm['deviceState'].maxTempC)}°C", _temp.color)
+
     metrics = [_temp, _panda, _connect, self._sunnylink_status]
     start_y = int(rect.y) + METRIC_START_Y
     available_height = max(0, int(HOME_BTN.y) - METRIC_MARGIN - METRIC_HEIGHT - start_y)
