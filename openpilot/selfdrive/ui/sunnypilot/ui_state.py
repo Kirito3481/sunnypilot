@@ -105,10 +105,11 @@ class UIStateSP:
     # Toggling from a previously inactive state or resetting an active timer
     elif (self.onroad_brightness_timer_param >= 0 and self.onroad_brightness != OnroadBrightness.AUTO and
           self.onroad_brightness_timer != ONROAD_BRIGHTNESS_TIMER_PAUSED) or timer_status == OnroadTimerStatus.RESUME:
+      # counted down by the driving view, whatever is on screen now
       if self.onroad_brightness == OnroadBrightness.AUTO_DARK:
-        self.onroad_brightness_timer = 15 * gui_app.target_fps
+        self.onroad_brightness_timer = 15 * gui_app.device_fps
       else:
-        self.onroad_brightness_timer = self.onroad_brightness_timer_param * gui_app.target_fps
+        self.onroad_brightness_timer = self.onroad_brightness_timer_param * gui_app.device_fps
 
   @property
   def onroad_brightness_timer_expired(self) -> bool:
@@ -168,6 +169,7 @@ class UIStateSP:
     self.boot_offroad_mode = self.params.get("DeviceBootMode", return_default=True)
     self.always_offroad = self.params.get_bool("OffroadMode")
     self.screensaver_enabled = self.params.get_bool("ScreenSaverEnabled")
+    gui_app.set_smooth_screen(self.params.get_bool("ScreenHighFrameRate"))
 
     if not self._sp_initialized:
       self._sp_initialized = True

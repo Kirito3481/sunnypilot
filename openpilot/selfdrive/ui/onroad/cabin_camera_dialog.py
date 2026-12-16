@@ -10,6 +10,8 @@ from openpilot.system.ui.widgets.label import gui_label
 
 
 class CabinCameraDialog(CameraView):
+  keeps_device_fps = True  # sunnypilot: see GuiApplicationExt.update_frame_rate
+
   def __init__(self):
     super().__init__("camerad", VisionStreamType.VISION_STREAM_CABIN)
     self.driver_state_renderer = DriverStateRenderer()

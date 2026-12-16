@@ -6,6 +6,7 @@ See the LICENSE.md file in the root directory for more details.
 """
 from enum import IntEnum
 
+from openpilot.system.ui.lib.application import gui_app
 from openpilot.system.ui.widgets import Widget
 from openpilot.system.ui.lib.multilang import tr
 from openpilot.system.ui.widgets.scroller_tici import Scroller
@@ -75,7 +76,19 @@ class DisplayLayout(Widget):
       value_change_step=60,
       label_callback=lambda value: f"{int(value/60)} m"
     )
+    # applies at once. Only where the screen normally runs below 60 FPS (comma 3X)
+    self._smooth_screen_toggle = toggle_item_sp(
+      param="ScreenHighFrameRate",
+      title=lambda: tr("Smooth Screen"),
+      description=lambda: tr("On: smooth screen. The home screen and the menus are drawn at up to 60 frames per second, " +
+                             "for smoother scrolling and animations." +
+                             "<br>Off: normal screen, 20 frames per second, which uses less power." +
+                             "<br>The driving view always stays at 20, the rate of the camera picture."),
+      callback=gui_app.set_smooth_screen,
+    )
+    self._smooth_screen_toggle.set_visible(gui_app.smooth_screen_available)
     items = [
+      self._smooth_screen_toggle,
       self._onroad_brightness,
       self._onroad_brightness_timer,
       self._interactivity_timeout,

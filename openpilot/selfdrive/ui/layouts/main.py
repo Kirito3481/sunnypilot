@@ -59,6 +59,11 @@ class MainLayout(Widget):
     self._handle_onroad_transition()
     self._render_main_content()
 
+  @property
+  def keeps_device_fps(self) -> bool:
+    # sunnypilot: see GuiApplicationExt.update_frame_rate
+    return self._current_mode == MainState.ONROAD
+
   def _setup_callbacks(self):
     self._sidebar.set_callbacks(on_settings=self._on_settings_clicked,
                                 on_flag=self._on_bookmark_clicked,
@@ -104,6 +109,7 @@ class MainLayout(Widget):
     if layout != self._current_mode:
       self._layouts[self._current_mode].hide_event()
       self._current_mode = layout
+      gui_app.update_frame_rate()  # sunnypilot: before the layout is shown and drawn
       self._layouts[self._current_mode].show_event()
 
   def open_settings(self, panel_type: PanelType):

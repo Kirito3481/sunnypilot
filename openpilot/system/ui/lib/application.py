@@ -331,7 +331,7 @@ class GuiApplication(GuiApplicationExt):
       vblank_control = HARDWARE.get_device_type() == 'mici'
       rl.set_target_fps(0 if OFFSCREEN or vblank_control else fps)
 
-      self._target_fps = fps
+      self._target_fps = self._device_fps = fps
       self._load_fonts()
       self._patch_text_functions()
       self._patch_scissor_mode()
@@ -606,6 +606,8 @@ class GuiApplication(GuiApplicationExt):
         for mouse_event in self._mouse_events:
           if mouse_event.slot == 0:
             self._last_mouse_event = mouse_event
+
+        self.update_frame_rate()  # sunnypilot: the "Smooth Screen" setting
 
         # Skip rendering when screen is off
         if not self._should_render:

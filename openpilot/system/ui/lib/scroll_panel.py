@@ -3,6 +3,7 @@ import raylib_nb as rl
 from enum import IntEnum
 from openpilot.system.ui.lib.application import gui_app, MouseEvent
 from openpilot.common.filter_simple import FirstOrderFilter
+from openpilot.system.ui.sunnypilot.lib.application import retime_filter
 
 # Scroll constants for smooth scrolling behavior
 MOUSE_WHEEL_SCROLL_SPEED = 50
@@ -29,6 +30,9 @@ class GuiScrollPanel:
     self._last_drag_time: float = 0.0
 
   def update(self, bounds: rl.Rectangle, content: rl.Rectangle) -> float:
+    for f in (self._offset_filter_y, self._velocity_filter_y):
+      retime_filter(f, 1 / gui_app.target_fps)  # sunnypilot: the frame rate can change
+
     for mouse_event in gui_app.mouse_events:
       if mouse_event.slot == 0:
         self._handle_mouse_event(mouse_event, bounds, content)

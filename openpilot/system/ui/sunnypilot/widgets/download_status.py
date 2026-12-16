@@ -15,6 +15,7 @@ from openpilot.common.filter_simple import FirstOrderFilter
 from openpilot.system.ui.lib.application import gui_app, FontWeight
 from openpilot.system.ui.lib.polygon import draw_polygon, Gradient
 from openpilot.system.ui.lib.text_measure import measure_text_cached
+from openpilot.system.ui.sunnypilot.lib.application import retime_filter
 from openpilot.system.ui.sunnypilot.lib.styles import style
 from openpilot.system.ui.sunnypilot.widgets.list_view import ListItemSP
 from openpilot.system.ui.widgets.label import UnifiedLabel
@@ -83,6 +84,7 @@ class DownloadStatusAction(ItemAction):
     self.icon_color = icon_color
     self._name_label._shimmer = downloading
     if downloading:
+      retime_filter(self._progress, 1 / gui_app.target_fps)
       self._progress.update(progress)
       self._sweep += SWEEP_SPEED / gui_app.target_fps
 

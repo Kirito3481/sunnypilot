@@ -1978,6 +1978,10 @@ msgstr "비주행"
 msgid "Offroad: Device will be in Always Offroad mode after boot/wake-up."
 msgstr "비주행: 장치가 부팅되거나 절전 모드에서 깨어나면 상시 비주행 모드로 시작합니다."
 
+#: openpilot/selfdrive/ui/sunnypilot/layouts/settings/display.py
+msgid "On: smooth screen. The home screen and the menus are drawn at up to 60 frames per second, for smoother scrolling and animations.<br>Off: normal screen, 20 frames per second, which uses less power.<br>The driving view always stays at 20, the rate of the camera picture."
+msgstr "켜짐: 부드러운 화면. 홈 화면과 메뉴를 초당 최대 60프레임으로 그려 스크롤과 애니메이션이 더 부드러워집니다.<br>꺼짐: 일반 화면. 초당 20프레임으로 그려 전력을 덜 씁니다.<br>주행 화면은 카메라 영상 속도에 맞춰 항상 초당 20프레임입니다."
+
 #: openpilot/selfdrive/ui/layouts/training_guide.py
 msgid "Once initiated, openpilot will change lanes regardless if another vehicle is present."
 msgstr "차선 변경이 시작되면 openpilot은 다른 차량이 있더라도 차선을 변경합니다."
@@ -2699,6 +2703,10 @@ msgstr "스마트 크루즈 컨트롤 - 비전"
 #: openpilot/sunnypilot/selfdrive/selfdrived/events.py
 msgid "Smart/Adaptive Cruise Control: OFF"
 msgstr "스마트/어댑티브 크루즈 컨트롤: 꺼짐"
+
+#: openpilot/selfdrive/ui/sunnypilot/layouts/settings/display.py
+msgid "Smooth Screen"
+msgstr "부드러운 화면"
 
 #: openpilot/selfdrive/ui/widgets/offroad_alerts.py
 msgid "Snooze Update"
