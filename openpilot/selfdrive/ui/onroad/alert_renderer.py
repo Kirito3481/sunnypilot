@@ -1,8 +1,9 @@
 import time
 import raylib_nb as rl
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from openpilot.cereal import messaging, log
 from opendbc.car.structs import car
+from openpilot.selfdrive.ui.lib.alert_translation import tr_alert
 from openpilot.selfdrive.ui.ui_state import ui_state
 from openpilot.common.hardware import COMMA_HARDWARE
 from openpilot.system.ui.lib.application import gui_app, FontWeight, TextAlignment, TextAlignmentVertical
@@ -106,6 +107,15 @@ def get_alert(sm: messaging.SubMaster) -> Alert | None:
                visual_alert=ss.alertHudVisual, alert_type=ss.alertType)
 
 
+def get_translated_alert(sm: messaging.SubMaster) -> Alert | None:
+  """The current alert in the language of the UI.
+
+  Separate from get_alert, because the small screen lays its alerts out by their English text.
+  """
+  alert = get_alert(sm)
+  return replace(alert, text1=tr_alert(alert.text1), text2=tr_alert(alert.text2)) if alert else None
+
+
 class AlertRenderer(Widget):
   def __init__(self):
     super().__init__()
@@ -119,7 +129,7 @@ class AlertRenderer(Widget):
                                    text_alignment_vertical=TextAlignmentVertical.TOP)
 
   def _render(self, rect: rl.Rectangle):
-    alert = get_alert(ui_state.sm)
+    alert = get_translated_alert(ui_state.sm)
 
     if gui_app.sunnypilot_ui():
       ui_state.onroad_brightness_handle_alerts(ui_state, alert)

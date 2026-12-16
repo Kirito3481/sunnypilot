@@ -5,7 +5,7 @@ This file is part of sunnypilot and is licensed under the MIT License.
 See the LICENSE.md file in the root directory for more details.
 """
 import raylib_nb as rl
-from openpilot.selfdrive.ui.onroad.alert_renderer import AlertRenderer, get_alert, AlertSize, ALERT_FONT_MEDIUM, ALERT_FONT_BIG, \
+from openpilot.selfdrive.ui.onroad.alert_renderer import AlertRenderer, get_translated_alert, AlertSize, ALERT_FONT_MEDIUM, ALERT_FONT_BIG, \
   ALERT_FONT_SMALL, ALERT_MARGIN, ALERT_HEIGHTS, ALERT_PADDING, Alert
 from openpilot.selfdrive.ui.ui_state import ui_state
 from openpilot.system.ui.lib.text_measure import measure_text_cached
@@ -77,7 +77,7 @@ class AlertRendererSP(AlertRenderer):
                         h - ALERT_MARGIN * 2)
 
   def _calculate_dynamic_height(self, size: int, width: int) -> int:
-    alert = get_alert(ui_state.sm)
+    alert = get_translated_alert(ui_state.sm)
     if not alert:
       return ALERT_HEIGHTS.get(size, 271)
 
