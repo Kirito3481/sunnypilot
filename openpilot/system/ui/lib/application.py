@@ -72,11 +72,13 @@ FONT_DIR = ASSETS_DIR.joinpath("fonts")
 EXTRA_FONT_CHARS = "–‑✓×°§•X⚙✕◀▶✔⌫⇧␣○●↳çêüñ–‑✓×°§•€£¥"
 NOTO_FONTS = {
   "ja": "NotoSansCJKjp-Regular.otf",
-  "ko": "NotoSansKR-Regular.ttf",  # all of Hangul: the CJKkr file only has the characters of the upstream translation
   "th": "NotoSansThai-Regular.ttf",
   "zh-CHS": "NotoSansCJKsc-Regular.otf",
   "zh-CHT": "NotoSansCJKtc-Regular.otf",
 }
+# Inter with the Hangul of Pretendard added, one file per weight
+KOREAN_FONTS = {f"Inter-{weight}.ttf": f"InterKR-{weight}.ttf" for weight in ("Regular", "Medium", "SemiBold", "Bold")}
+KOREAN_FONT_SIZE = 116  # px the glyphs are rasterized at: small enough for a 4096x2048 atlas per weight, like the base fonts
 
 
 class FontWeight(StrEnum):
@@ -105,8 +107,10 @@ class TextAlignmentVertical(IntEnum):
   BOTTOM = 2
 
 
-def font_fallback(font: rl.Font) -> rl.Font:
-  """Use a Noto fallback for languages not covered by Inter."""
+def font_fallback(font: rl.Font, text: str) -> rl.Font:
+  """Use a fallback for languages not covered by Inter."""
+  if multilang.language == "ko":
+    return gui_app.korean_font(font, text)
   if multilang.requires_font_fallback():
     return gui_app.fallback_font()
   return font
@@ -198,6 +202,9 @@ class GuiApplication(GuiApplicationExt):
     self._fonts: dict[FontWeight, rl.Font] = {}
     self._fallback_fonts: dict[str, rl.Font] = {}
     self._font_chars: set[str] = set()
+    self._unifont_chars: set[str] = set()
+    self._korean_chars: set[str] = set()
+    self._font_files: dict[int, str] = {}  # texture id of a base font -> its file
     self._width = width if width is not None else GuiApplication._default_width()
     self._height = height if height is not None else GuiApplication._default_height()
 
@@ -561,6 +568,7 @@ class GuiApplication(GuiApplicationExt):
     for font in self._fallback_fonts.values():
       rl.unload_font(font)
     self._fallback_fonts = {}
+    self._font_files = {}
 
     if not PC:
       self._mouse.stop()
@@ -683,6 +691,28 @@ class GuiApplication(GuiApplicationExt):
       self._fallback_fonts[language] = font
     return self._fallback_fonts[language]
 
+  def korean_font(self, font: rl.Font, text: str) -> rl.Font:
+    """Inter with Hangul, in the weight of the given font, for text with Hangul. Other text keeps its font, so English looks the same as in English."""
+    file = self._font_files.get(font.texture.id)
+    if file is None:
+      return font
+    if not self._korean_chars:
+      self._korean_chars = set(TRANSLATIONS_DIR.joinpath("app_ko.po").read_text(encoding="utf-8")) - self._font_chars
+    if self._korean_chars.isdisjoint(text) or (file == FontWeight.UNIFONT and self._unifont_chars.issuperset(text)):
+      return font
+    return self._load_korean_font(KOREAN_FONTS.get(file, KOREAN_FONTS[FontWeight.ROMAN]))
+
+  def _load_korean_font(self, file: str) -> rl.Font:
+    if file not in self._fallback_fonts:
+      chars = set(map(chr, range(32, 127))) | set(EXTRA_FONT_CHARS)
+      chars.update(TRANSLATIONS_DIR.joinpath("app_ko.po").read_text(encoding="utf-8"))
+      codepoints = sorted(map(ord, chars))
+      with as_file(FONT_DIR) as fspath:
+        font = rl.load_font_ex((fspath / file).as_posix(), KOREAN_FONT_SIZE, codepoints, len(codepoints))
+      rl.set_texture_filter(font.texture, rl.TextureFilter.TEXTURE_FILTER_BILINEAR)
+      self._fallback_fonts[file] = font
+    return self._fallback_fonts[file]
+
   @property
   def width(self):
     return self._width
@@ -700,6 +730,7 @@ class GuiApplication(GuiApplicationExt):
         base_chars.update(TRANSLATIONS_DIR.joinpath(f"app_{code}.po").read_text(encoding="utf-8"))
 
     self._font_chars = base_chars
+    self._unifont_chars = unifont_chars
     for font_weight_file in FontWeight:
       with as_file(FONT_DIR) as fspath:
         unifont = font_weight_file == FontWeight.UNIFONT
@@ -709,7 +740,11 @@ class GuiApplication(GuiApplicationExt):
         if font_weight_file != FontWeight.UNIFONT:
           rl.set_texture_filter(font.texture, rl.TextureFilter.TEXTURE_FILTER_BILINEAR)
         self._fonts[font_weight_file] = font
-    if multilang.requires_font_fallback():
+        self._font_files[font.texture.id] = font_weight_file
+    if multilang.language == "ko":
+      for file in KOREAN_FONTS.values():
+        self._load_korean_font(file)
+    elif multilang.requires_font_fallback():
       self.fallback_font()
 
   def _patch_text_functions(self):
@@ -717,7 +752,7 @@ class GuiApplication(GuiApplicationExt):
     orig_draw_text_ex = vars(rl).setdefault("_orig_draw_text_ex", rl.draw_text_ex)
 
     def _draw_text_ex_scaled(font, text, position, font_size, spacing, tint):
-      font = font_fallback(font)
+      font = font_fallback(font, text)
       return orig_draw_text_ex(font, text, position, font_size * FONT_SCALE, spacing, tint)
 
     vars(rl).update(draw_text_ex=_draw_text_ex_scaled)
