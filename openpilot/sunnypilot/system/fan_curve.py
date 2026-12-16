@@ -10,6 +10,7 @@ from enum import IntEnum
 import numpy as np
 
 from openpilot.common.params import Params
+from openpilot.common.realtime import DT_HW
 from openpilot.system.hardware.fan_controller import OFFSET
 
 TEMPS = tuple(range(45, 91, 5))  # C, where the points of a curve are
@@ -18,6 +19,11 @@ HYSTERESIS = 5   # C, the fan stops this far below the temperature it starts at,
 MIN_SPEED = 20   # %, the panda doesn't run the fan any slower
 IGNITION_MIN_SPEED = 30  # %, FanController's minimum with the ignition on
 SPEED_STEP = 5
+
+# FanStarter, in updates
+STALLED = round(3 / DT_HW)
+PUSH = round(2 / DT_HW)
+PUSH_AGAIN = round(60 / DT_HW)
 
 
 class FanStrength(IntEnum):
@@ -106,3 +112,29 @@ class FanCurve:
     if not self._on:
       return default_speed
     return max(default_speed, int(np.interp(cur_temp, TEMPS[start:], points[start:])))
+
+
+class FanStarter:
+  """Gives a fan that should run but stands still a short push. On USB power (5 V) the comma 3X's fan doesn't start below
+  100 %, but once it turns, it keeps turning at any speed. On the car's 12 V it starts by itself."""
+  def __init__(self) -> None:
+    self._stalled = 0
+    self._push = 0
+    self._wait = 0
+
+  def update(self, speed: int, rpm: int | None) -> int:
+    """speed is what the fan should run at, rpm what is measured, None if that isn't known."""
+    if speed == 0 or rpm is None:
+      self._stalled = self._push = self._wait = 0
+      return speed
+
+    self._wait = max(self._wait - 1, 0)
+    self._stalled = self._stalled + 1 if rpm == 0 else 0
+    if self._stalled >= STALLED and self._wait == 0:
+      self._push = PUSH
+      self._wait = PUSH_AGAIN
+
+    if self._push > 0:
+      self._push -= 1
+      return 100
+    return speed

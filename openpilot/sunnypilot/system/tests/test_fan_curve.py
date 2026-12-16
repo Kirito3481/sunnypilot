@@ -9,8 +9,8 @@ import random
 
 from openpilot.common.params import Params
 from openpilot.common.test import OpenpilotTestCase
-from openpilot.sunnypilot.system.fan_curve import (DEFAULT_START_TEMP, HYSTERESIS, IGNITION_MIN_SPEED, MIN_SPEED, TEMPS, FanCurve, FanStrength,
-                                                   load_curve, move_point, preset, save_curve, start_index)
+from openpilot.sunnypilot.system.fan_curve import (DEFAULT_START_TEMP, HYSTERESIS, IGNITION_MIN_SPEED, MIN_SPEED, PUSH, PUSH_AGAIN, STALLED, TEMPS,
+                                                   FanCurve, FanStarter, FanStrength, load_curve, move_point, preset, save_curve, start_index)
 from openpilot.system.hardware.fan_controller import FanController
 
 STATES = (False, True)  # ignition
@@ -124,3 +124,35 @@ class TestFanCurve(OpenpilotTestCase):
     assert curve.update(0, 57, False) == 22  # 20 % at 55 C, 25 % at 60 C
     with_curve(False, preset(False))
     assert curve.update(0, 57, False) == 0
+
+
+class TestFanStarter(OpenpilotTestCase):
+  def test_leaves_a_running_fan_alone(self):
+    starter = FanStarter()
+    assert [starter.update(30, rpm) for rpm in (0, 0, 800, *[2400] * 300)] == [30] * 303  # it takes a moment to start
+
+  def test_leaves_a_stopped_fan_alone(self):
+    starter = FanStarter()
+    assert [starter.update(0, 0) for _ in range(300)] == [0] * 300
+
+  def test_pushes_a_fan_that_does_not_start(self):
+    starter, rpm, speeds = FanStarter(), 0, []
+    for _ in range(300):
+      speeds.append(starter.update(20, rpm))
+      rpm = 2000 if speeds[-1] == 100 else 180 if rpm else 0  # on 5 V
+    assert speeds == [20] * (STALLED - 1) + [100] * PUSH + [20] * (300 - STALLED + 1 - PUSH)
+
+  def test_tries_again_now_and_then(self):
+    starter = FanStarter()
+    speeds = [starter.update(20, 0) for _ in range(STALLED - 1 + 3 * PUSH_AGAIN)]
+    assert speeds == [20] * (STALLED - 1) + ([100] * PUSH + [20] * (PUSH_AGAIN - PUSH)) * 3
+
+  def test_pushes_at_once_after_a_stop(self):
+    starter = FanStarter()
+    for _ in range(2):
+      assert [starter.update(20, 0) for _ in range(STALLED)] == [20] * (STALLED - 1) + [100]
+      assert starter.update(0, 1500) == 0
+
+  def test_does_nothing_without_a_measurement(self):
+    starter = FanStarter()
+    assert [starter.update(20, None) for _ in range(300)] == [20] * 300

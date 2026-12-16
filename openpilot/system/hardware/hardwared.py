@@ -24,7 +24,7 @@ from openpilot.common.hardware.usb import CHESTNUT_FW_VERSION, CHESTNUT_USB_PROD
 from openpilot.common.linux import LinuxSystemStats
 from openpilot.system.loggerd.config import get_available_percent
 from openpilot.common.swaglog import cloudlog
-from openpilot.sunnypilot.system.fan_curve import FanCurve
+from openpilot.sunnypilot.system.fan_curve import FanCurve, FanStarter
 from openpilot.sunnypilot.system.statsd import statlog
 from openpilot.system.hardware.power_monitoring import PowerMonitoring
 from openpilot.system.hardware.fan_controller import FanController
@@ -251,6 +251,7 @@ def hardware_thread(end_event, hw_queue) -> None:
 
   fan_controller = FanController(int(1./DT_HW))
   fan_curve = FanCurve()
+  fan_starter = FanStarter()
   chestnut = Chestnut()
   chestnut_status = ChestnutStatus()
   branch = get_short_branch()
@@ -343,7 +344,9 @@ def hardware_thread(end_event, hw_queue) -> None:
     msg.deviceState.maxTempC = all_comp_temp
 
     fan_speed = fan_controller.update(all_comp_temp, onroad_conditions["ignition"])
-    msg.deviceState.fanSpeedPercentDesired = fan_curve.update(fan_speed, all_comp_temp, onroad_conditions["ignition"])
+    fan_speed = fan_curve.update(fan_speed, all_comp_temp, onroad_conditions["ignition"])
+    fan_rpm_known = sm.alive["peripheralState"] and peripheralState.pandaType != log.PandaState.PandaType.unknown
+    msg.deviceState.fanSpeedPercentDesired = fan_starter.update(fan_speed, peripheralState.fanSpeedRpm if fan_rpm_known else None)
 
     is_offroad_for_5_min = (started_ts is None) and ((not started_seen) or (off_ts is None) or (time.monotonic() - off_ts > 60 * 5))
     if is_offroad_for_5_min and offroad_comp_temp > OFFROAD_DANGER_TEMP:
