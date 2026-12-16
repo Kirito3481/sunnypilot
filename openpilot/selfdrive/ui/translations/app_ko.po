@@ -1897,6 +1897,14 @@ msgstr "없음"
 msgid "None: No Offset"
 msgstr "없음: 오프셋을 적용하지 않습니다"
 
+#: openpilot/selfdrive/ui/sunnypilot/layouts/settings/display.py
+msgid "Normal Screen"
+msgstr "일반 화면"
+
+#: openpilot/selfdrive/ui/sunnypilot/layouts/settings/display.py
+msgid "Normal screen: 20 frames per second, which uses less power.<br>Smooth screen: the home screen and the menus are drawn at up to 60 frames per second, for smoother scrolling and animations.<br>The driving view always stays at 20, the rate of the camera picture."
+msgstr "일반 화면: 초당 20프레임으로 그려 전력을 덜 씁니다.<br>부드러운 화면: 홈 화면과 메뉴를 초당 최대 60프레임으로 그려 스크롤과 애니메이션이 더 부드러워집니다.<br>주행 화면은 카메라 영상 속도에 맞춰 항상 초당 20프레임입니다."
+
 #: openpilot/selfdrive/ui/sunnypilot/layouts/settings/sunnylink.py
 msgid "Not Paired"
 msgstr "페어링되지 않음"
@@ -1977,10 +1985,6 @@ msgstr "비주행"
 #: openpilot/selfdrive/ui/sunnypilot/layouts/settings/device.py
 msgid "Offroad: Device will be in Always Offroad mode after boot/wake-up."
 msgstr "비주행: 장치가 부팅되거나 절전 모드에서 깨어나면 상시 비주행 모드로 시작합니다."
-
-#: openpilot/selfdrive/ui/sunnypilot/layouts/settings/display.py
-msgid "On: smooth screen. The home screen and the menus are drawn at up to 60 frames per second, for smoother scrolling and animations.<br>Off: normal screen, 20 frames per second, which uses less power.<br>The driving view always stays at 20, the rate of the camera picture."
-msgstr "켜짐: 부드러운 화면. 홈 화면과 메뉴를 초당 최대 60프레임으로 그려 스크롤과 애니메이션이 더 부드러워집니다.<br>꺼짐: 일반 화면. 초당 20프레임으로 그려 전력을 덜 씁니다.<br>주행 화면은 카메라 영상 속도에 맞춰 항상 초당 20프레임입니다."
 
 #: openpilot/selfdrive/ui/layouts/training_guide.py
 msgid "Once initiated, openpilot will change lanes regardless if another vehicle is present."
@@ -2536,6 +2540,10 @@ msgstr "Wi-Fi 네트워크 검색 중..."
 #: openpilot/selfdrive/ui/sunnypilot/layouts/settings/network.py
 msgid "Scanning..."
 msgstr "검색 중..."
+
+#: openpilot/selfdrive/ui/sunnypilot/layouts/settings/display.py
+msgid "Screen Mode"
+msgstr "화면 모드"
 
 #: openpilot/selfdrive/ui/sunnypilot/layouts/settings/display.py
 msgid "Screen Off"

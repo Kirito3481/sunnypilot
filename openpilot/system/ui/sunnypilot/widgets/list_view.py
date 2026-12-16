@@ -161,7 +161,8 @@ class MultipleButtonActionSP(MultipleButtonAction):
     target_x = rect.x + self.selected_button * self.button_width
     if not self._anim_x:
       self._anim_x = target_x
-    self._anim_x += (target_x - self._anim_x) * 0.2
+    # a fifth of the way per frame at the device's frame rate, and as fast at another one
+    self._anim_x += (target_x - self._anim_x) * (1 - 0.8 ** (gui_app.device_fps / gui_app.target_fps))
 
     highlight_rect = rl.Rectangle(self._anim_x, button_y, self.button_width, style.BUTTON_HEIGHT)
     rl.draw_rectangle_rounded(highlight_rect, 0.2, 20, highlight_color)

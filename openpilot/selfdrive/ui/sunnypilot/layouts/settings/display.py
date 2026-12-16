@@ -6,11 +6,12 @@ See the LICENSE.md file in the root directory for more details.
 """
 from enum import IntEnum
 
+from openpilot.common.params import Params
 from openpilot.system.ui.lib.application import gui_app
 from openpilot.system.ui.widgets import Widget
 from openpilot.system.ui.lib.multilang import tr
 from openpilot.system.ui.widgets.scroller_tici import Scroller
-from openpilot.system.ui.sunnypilot.widgets.list_view import toggle_item_sp, option_item_sp
+from openpilot.system.ui.sunnypilot.widgets.list_view import toggle_item_sp, option_item_sp, multiple_button_item_sp
 from openpilot.sunnypilot.system.params_migration import ONROAD_BRIGHTNESS_TIMER_VALUES
 
 
@@ -23,6 +24,7 @@ class OnroadBrightness(IntEnum):
 class DisplayLayout(Widget):
   def __init__(self):
     super().__init__()
+    self._params = Params()
 
     items = self._initialize_items()
     self._scroller = Scroller(items, line_separator=True, spacing=0)
@@ -77,18 +79,21 @@ class DisplayLayout(Widget):
       label_callback=lambda value: f"{int(value/60)} m"
     )
     # applies at once. Only where the screen normally runs below 60 FPS (comma 3X)
-    self._smooth_screen_toggle = toggle_item_sp(
-      param="ScreenHighFrameRate",
-      title=lambda: tr("Smooth Screen"),
-      description=lambda: tr("On: smooth screen. The home screen and the menus are drawn at up to 60 frames per second, " +
+    self._screen_mode = multiple_button_item_sp(
+      title=lambda: tr("Screen Mode"),
+      description=lambda: tr("Normal screen: 20 frames per second, which uses less power." +
+                             "<br>Smooth screen: the home screen and the menus are drawn at up to 60 frames per second, " +
                              "for smoother scrolling and animations." +
-                             "<br>Off: normal screen, 20 frames per second, which uses less power." +
                              "<br>The driving view always stays at 20, the rate of the camera picture."),
-      callback=gui_app.set_smooth_screen,
+      buttons=[lambda: tr("Normal Screen"), lambda: tr("Smooth Screen")],
+      selected_index=int(self._params.get_bool("ScreenHighFrameRate")),
+      button_width=320,
+      callback=self._on_screen_mode_selected,
+      inline=True,
     )
-    self._smooth_screen_toggle.set_visible(gui_app.smooth_screen_available)
+    self._screen_mode.set_visible(gui_app.smooth_screen_available)
     items = [
-      self._smooth_screen_toggle,
+      self._screen_mode,
       self._onroad_brightness,
       self._onroad_brightness_timer,
       self._interactivity_timeout,
@@ -96,6 +101,10 @@ class DisplayLayout(Widget):
       self._screensaver_timeout,
     ]
     return items
+
+  def _on_screen_mode_selected(self, index: int):
+    self._params.put_bool("ScreenHighFrameRate", bool(index))
+    gui_app.set_smooth_screen(bool(index))
 
   @staticmethod
   def update_onroad_brightness(val):

@@ -4097,6 +4097,14 @@ msgid "Smooth Screen"
 msgstr ""
 
 #: openpilot/selfdrive/ui/sunnypilot/layouts/settings/display.py
-msgid "On: smooth screen. The home screen and the menus are drawn at up to 60 frames per second, for smoother scrolling and animations.<br>Off: normal screen, 20 frames per second, which uses less power.<br>The driving view always stays at 20, the rate of the camera picture."
+msgid "Screen Mode"
+msgstr ""
+
+#: openpilot/selfdrive/ui/sunnypilot/layouts/settings/display.py
+msgid "Normal screen: 20 frames per second, which uses less power.<br>Smooth screen: the home screen and the menus are drawn at up to 60 frames per second, for smoother scrolling and animations.<br>The driving view always stays at 20, the rate of the camera picture."
+msgstr ""
+
+#: openpilot/selfdrive/ui/sunnypilot/layouts/settings/display.py
+msgid "Normal Screen"
 msgstr ""
 
