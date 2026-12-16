@@ -64,6 +64,7 @@ msgstr ""
 #: openpilot/selfdrive/ui/sunnypilot/layouts/onboarding.py
 #: openpilot/selfdrive/ui/sunnypilot/layouts/settings/cruise_sub_layouts/speed_limit_policy.py
 #: openpilot/selfdrive/ui/sunnypilot/layouts/settings/cruise_sub_layouts/speed_limit_settings.py
+#: openpilot/selfdrive/ui/sunnypilot/layouts/settings/fan_curve.py
 #: openpilot/selfdrive/ui/sunnypilot/layouts/settings/steering_sub_layouts/lane_change_settings.py
 #: openpilot/selfdrive/ui/sunnypilot/layouts/settings/steering_sub_layouts/mads_settings.py
 #: openpilot/selfdrive/ui/sunnypilot/layouts/settings/steering_sub_layouts/torque_settings.py
@@ -91,6 +92,7 @@ msgstr ""
 msgid "Enable Tethering"
 msgstr ""
 
+#: openpilot/selfdrive/ui/sunnypilot/layouts/settings/device.py
 #: openpilot/system/ui/widgets/network.py
 msgid "EDIT"
 msgstr ""
@@ -1647,6 +1649,7 @@ msgstr ""
 
 #: openpilot/selfdrive/ui/sunnypilot/layouts/settings/device.py
 #: openpilot/selfdrive/ui/sunnypilot/layouts/settings/display.py
+#: openpilot/selfdrive/ui/sunnypilot/layouts/settings/fan_curve.py
 msgid "Default"
 msgstr ""
 
@@ -4106,5 +4109,53 @@ msgstr ""
 
 #: openpilot/selfdrive/ui/sunnypilot/layouts/settings/display.py
 msgid "Normal Screen"
+msgstr ""
+
+#: openpilot/selfdrive/ui/sunnypilot/layouts/settings/fan_curve.py
+msgid "Strong"
+msgstr ""
+
+#: openpilot/selfdrive/ui/sunnypilot/layouts/settings/fan_curve.py
+msgid "Maximum"
+msgstr ""
+
+#: openpilot/selfdrive/ui/sunnypilot/layouts/settings/fan_curve.py
+msgid "Now: {}°C, fan at {}%"
+msgstr ""
+
+#: openpilot/selfdrive/ui/sunnypilot/layouts/settings/device.py
+msgid "Fan Curve"
+msgstr ""
+
+#: openpilot/selfdrive/ui/sunnypilot/layouts/settings/device.py
+msgid "How fast the fan runs at each temperature. Starting it earlier keeps the device cooler, but it is heard more often and uses more power while parked."
+msgstr ""
+
+#: openpilot/selfdrive/ui/sunnypilot/layouts/settings/fan_curve.py
+msgid "Drag the points up or down. The gray area is the default, and the lowest you can set."
+msgstr ""
+
+#: openpilot/selfdrive/ui/sunnypilot/layouts/settings/fan_curve.py
+msgid "Always runs at 30% or more."
+msgstr ""
+
+#: openpilot/selfdrive/ui/sunnypilot/layouts/settings/fan_curve.py
+msgid "Starts at"
+msgstr ""
+
+#: openpilot/selfdrive/ui/sunnypilot/layouts/settings/fan_curve.py
+msgid "Parked"
+msgstr ""
+
+#: openpilot/selfdrive/ui/sunnypilot/layouts/settings/fan_curve.py
+msgid "Ignition On"
+msgstr ""
+
+#: openpilot/selfdrive/ui/sunnypilot/layouts/settings/fan_curve.py
+msgid "Custom"
+msgstr ""
+
+#: openpilot/selfdrive/ui/sunnypilot/layouts/settings/fan_curve.py
+msgid "Can exceed the curve when hot."
 msgstr ""
 

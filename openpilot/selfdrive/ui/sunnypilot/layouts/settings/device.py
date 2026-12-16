@@ -6,6 +6,7 @@ See the LICENSE.md file in the root directory for more details.
 """
 from openpilot.selfdrive.ui.layouts.settings.device import DeviceLayout
 from openpilot.selfdrive.ui.onroad.cabin_camera_dialog import CabinCameraDialog
+from openpilot.selfdrive.ui.sunnypilot.layouts.settings.fan_curve import FanCurveLayout
 from openpilot.selfdrive.ui.ui_state import ui_state
 from openpilot.common.hardware import HARDWARE
 from openpilot.system.ui.lib.application import gui_app
@@ -36,6 +37,8 @@ offroad_time_options = {
 
 class DeviceLayoutSP(DeviceLayout):
   def __init__(self):
+    self._fan_curve_shown = False
+    self._fan_curve_layout = FanCurveLayout(lambda: self._show_fan_curve(False))
     DeviceLayout.__init__(self)
     self._scroller._line_separator = None
 
@@ -76,6 +79,14 @@ class DeviceLayoutSP(DeviceLayout):
       button_width=364,
       callback=None,
       inline=True,
+    )
+
+    self._fan_curve_btn = button_item_sp(
+      title=lambda: tr("Fan Curve"),
+      button_text=lambda: tr("EDIT"),
+      description=lambda: tr("How fast the fan runs at each temperature. Starting it earlier keeps the device cooler, but it is heard more often " +
+                             "and uses more power while parked."),
+      callback=lambda: self._show_fan_curve(True),
     )
 
     self._quiet_mode_and_dcam = dual_button_item_sp(
@@ -122,6 +133,8 @@ class DeviceLayoutSP(DeviceLayout):
       self._device_wake_mode,
       LineSeparator(),
       self._max_time_offroad,
+      LineSeparator(),
+      self._fan_curve_btn,
       LineSeparator(height=10),
       self._quiet_mode_and_dcam,
       self._reg_and_training,
@@ -135,6 +148,21 @@ class DeviceLayoutSP(DeviceLayout):
 
   def _offroad_transition(self):
     self._power_buttons.action_item.right_button.set_visible(ui_state.is_offroad())
+
+  def _show_fan_curve(self, show: bool):
+    self._fan_curve_shown = show
+    if show:
+      self._fan_curve_layout.show_event()
+
+  def show_event(self):
+    self._show_fan_curve(False)
+    super().show_event()
+
+  def _render(self, rect):
+    if self._fan_curve_shown:
+      self._fan_curve_layout.render(rect)
+    else:
+      super()._render(rect)
 
   @staticmethod
   def wake_mode_description() -> str:

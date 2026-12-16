@@ -225,6 +225,10 @@ msgstr "항상 켜짐"
 msgid "Always keep hands on wheel and eyes on road"
 msgstr "항상 핸들을 잡고 전방을 주시하세요"
 
+#: openpilot/selfdrive/ui/sunnypilot/layouts/settings/fan_curve.py
+msgid "Always runs at 30% or more."
+msgstr "항상 30% 이상으로 돕니다."
+
 #: openpilot/selfdrive/ui/layouts/settings/toggles.py
 msgid "Always-On Driver Monitoring"
 msgstr "운전자 모니터링 항상 켜기"
@@ -322,6 +326,7 @@ msgstr "브레이크!"
 #: openpilot/selfdrive/ui/sunnypilot/layouts/onboarding.py
 #: openpilot/selfdrive/ui/sunnypilot/layouts/settings/cruise_sub_layouts/speed_limit_policy.py
 #: openpilot/selfdrive/ui/sunnypilot/layouts/settings/cruise_sub_layouts/speed_limit_settings.py
+#: openpilot/selfdrive/ui/sunnypilot/layouts/settings/fan_curve.py
 #: openpilot/selfdrive/ui/sunnypilot/layouts/settings/steering_sub_layouts/lane_change_settings.py
 #: openpilot/selfdrive/ui/sunnypilot/layouts/settings/steering_sub_layouts/mads_settings.py
 #: openpilot/selfdrive/ui/sunnypilot/layouts/settings/steering_sub_layouts/torque_settings.py
@@ -519,6 +524,10 @@ msgstr "카메라 오작동"
 #: openpilot/selfdrive/selfdrived/events.py
 msgid "Camera Malfunction: Reboot Your Device"
 msgstr "카메라 오작동: 장치를 재부팅하세요"
+
+#: openpilot/selfdrive/ui/sunnypilot/layouts/settings/fan_curve.py
+msgid "Can exceed the curve when hot."
+msgstr "뜨거우면 커브보다 더 빨리 돌 수 있습니다."
 
 #: openpilot/selfdrive/ui/sunnypilot/layouts/settings/bluetooth.py
 #: openpilot/selfdrive/ui/sunnypilot/layouts/settings/models.py
@@ -767,6 +776,10 @@ msgstr "시작할 때 크루즈가 켜져 있었음"
 msgid "Current Version"
 msgstr "현재 버전"
 
+#: openpilot/selfdrive/ui/sunnypilot/layouts/settings/fan_curve.py
+msgid "Custom"
+msgstr "직접 조정"
+
 #: openpilot/selfdrive/ui/sunnypilot/layouts/settings/cruise.py
 msgid "Custom ACC Speed Increments"
 msgstr "ACC 속도 조절 단위 사용자 지정"
@@ -833,6 +846,7 @@ msgstr "거부, sunnypilot 제거"
 
 #: openpilot/selfdrive/ui/sunnypilot/layouts/settings/device.py
 #: openpilot/selfdrive/ui/sunnypilot/layouts/settings/display.py
+#: openpilot/selfdrive/ui/sunnypilot/layouts/settings/fan_curve.py
 msgid "Default"
 msgstr "기본값"
 
@@ -1018,6 +1032,10 @@ msgstr "지도 다운로드 중"
 msgid "Downloading Maps..."
 msgstr "지도 다운로드 중..."
 
+#: openpilot/selfdrive/ui/sunnypilot/layouts/settings/fan_curve.py
+msgid "Drag the points up or down. The gray area is the default, and the lowest you can set."
+msgstr "점을 위아래로 끌어 조절하세요. 회색 영역은 기본값이며, 그보다 낮출 수 없습니다."
+
 #: openpilot/selfdrive/selfdrived/events.py
 msgid "Drive Above {}"
 msgstr "{} 이상으로 주행하세요"
@@ -1071,6 +1089,7 @@ msgstr "주행 성향: {}"
 msgid "Dynamic"
 msgstr "동적"
 
+#: openpilot/selfdrive/ui/sunnypilot/layouts/settings/device.py
 #: openpilot/system/ui/widgets/network.py
 msgid "EDIT"
 msgstr "편집"
@@ -1328,6 +1347,10 @@ msgstr "삭제 중..."
 msgid "Failed to get available branches. Ensure you're connected to the internet and try again."
 msgstr "사용 가능한 브랜치 목록을 불러오지 못했습니다. 인터넷 연결을 확인한 뒤 다시 시도해 주세요."
 
+#: openpilot/selfdrive/ui/sunnypilot/layouts/settings/device.py
+msgid "Fan Curve"
+msgstr "팬 커브"
+
 #: openpilot/selfdrive/selfdrived/events.py
 msgid "Fan Malfunction"
 msgstr "팬 오작동"
@@ -1495,6 +1518,10 @@ msgstr "숨겨진 네트워크"
 msgid "Hours"
 msgstr "시간"
 
+#: openpilot/selfdrive/ui/sunnypilot/layouts/settings/device.py
+msgid "How fast the fan runs at each temperature. Starting it earlier keeps the device cooler, but it is heard more often and uses more power while parked."
+msgstr "온도마다 팬이 얼마나 빨리 돌지 정합니다. 더 낮은 온도에서 돌기 시작하면 장치가 시원해지지만, 팬 소리가 자주 나고 주차 중에 전력을 더 씁니다."
+
 #: openpilot/selfdrive/ui/sunnypilot/layouts/settings/display.py
 msgid "How long the screen saver runs before the screen turns off."
 msgstr "화면이 꺼지기 전까지 화면 보호기가 켜져 있는 시간입니다."
@@ -1562,6 +1589,10 @@ msgstr "20mph(32km/h)보다 빠르게 주행 중이면 openpilot이 차선을 �
 #: openpilot/selfdrive/ui/sunnypilot/layouts/settings/models.py
 msgid "If you're driving at 20 mph (32 km/h) or below and have your blinker on, the car will plan a turn in that direction at the nearest drivable path. This prevents situations (like at red lights) where the car might plan the wrong turn direction."
 msgstr "20mph(32km/h) 이하로 주행하면서 방향지시등을 켜면, 차량이 가장 가까운 주행 가능 경로에서 그 방향으로 회전하도록 계획합니다. 빨간불에서 대기할 때처럼 차량이 회전 방향을 잘못 계획할 수 있는 상황을 방지합니다."
+
+#: openpilot/selfdrive/ui/sunnypilot/layouts/settings/fan_curve.py
+msgid "Ignition On"
+msgstr "시동 켜짐"
 
 #: openpilot/selfdrive/ui/layouts/training_guide.py
 msgid "Improve Driver Monitoring"
@@ -1808,6 +1839,10 @@ msgstr "openpilot을 작동시킬 때 설정되는 최대 속도입니다. 이�
 msgid "Maximize your training data uploads to improve openpilot's driving models."
 msgstr "학습 데이터 업로드를 최대로 늘려 openpilot의 주행 모델 개선에 기여하세요."
 
+#: openpilot/selfdrive/ui/sunnypilot/layouts/settings/fan_curve.py
+msgid "Maximum"
+msgstr "최대"
+
 #: openpilot/selfdrive/ui/sunnypilot/layouts/settings/trips.py
 msgid "Miles"
 msgstr "마일"
@@ -1932,6 +1967,10 @@ msgstr "참고: UEM으로 조향 제어가 작동되면 MADS 버튼으로 직접
 #: openpilot/selfdrive/ui/sunnypilot/layouts/settings/vehicle/brands/tesla.py
 msgid "Note: Setting this to Off will reset your MADS settings to default."
 msgstr "참고: 이 설정을 끄면 MADS 설정이 기본값으로 초기화됩니다."
+
+#: openpilot/selfdrive/ui/sunnypilot/layouts/settings/fan_curve.py
+msgid "Now: {}°C, fan at {}%"
+msgstr "현재 {}°C, 팬 {}%"
 
 #: openpilot/selfdrive/ui/sunnypilot/layouts/settings/steering_sub_layouts/lane_change_settings.py
 msgid "Nudge"
@@ -2088,6 +2127,10 @@ msgstr "comma connect(connect.comma.ai)에서 장치를 페어링하고 comma pr
 #: openpilot/selfdrive/ui/sunnypilot/layouts/settings/sunnylink.py
 msgid "Paired"
 msgstr "페어링됨"
+
+#: openpilot/selfdrive/ui/sunnypilot/layouts/settings/fan_curve.py
+msgid "Parked"
+msgstr "주차 중"
 
 #: openpilot/selfdrive/selfdrived/events.py
 #: openpilot/sunnypilot/selfdrive/selfdrived/events.py
@@ -2805,6 +2848,10 @@ msgstr "차량 호환 여부를 확인하려면 시동을 걸어 주세요."
 msgid "Starting Bluetooth"
 msgstr "블루투스 시작 중"
 
+#: openpilot/selfdrive/ui/sunnypilot/layouts/settings/fan_curve.py
+msgid "Starts at"
+msgstr "작동 온도"
+
 #: openpilot/selfdrive/ui/sunnypilot/layouts/settings/osm.py
 msgid "State"
 msgstr "주"
@@ -2888,6 +2935,10 @@ msgstr "정차 후 재출발 우회 기능 (알파)"
 #: openpilot/selfdrive/ui/sunnypilot/layouts/settings/vehicle/brands/subaru.py
 msgid "Stop and Go for Manual Parking Brake (Beta)"
 msgstr "수동식 주차 브레이크 차량용 정차 후 재출발 (베타)"
+
+#: openpilot/selfdrive/ui/sunnypilot/layouts/settings/fan_curve.py
+msgid "Strong"
+msgstr "강하게"
 
 #: openpilot/selfdrive/selfdrived/events.py
 msgid "Switch to Traffic-Aware Cruise Control to engage"
